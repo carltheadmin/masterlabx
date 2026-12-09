@@ -27,10 +27,20 @@ function merge<T>(base: T, patch: unknown): T {
   return (patch as T) ?? base;
 }
 
-async function readSetting<T>(key: SettingsKey, fallback: T): Promise<T> {
+/**
+ * Reads one settings row.
+ *
+ * `privileged` uses the service-role client. Only the `content` row is readable
+ * by anonymous visitors (see the `content settings read` policy), so anything
+ * else — payment instructions in particular — would silently fall back to
+ * defaults on a public page and leave checkout with no payment method at all.
+ * Nothing sensitive lives in these rows: they are the copy and account details
+ * the site is meant to display.
+ */
+async function readSetting<T>(key: SettingsKey, fallback: T, privileged = false): Promise<T> {
   if (!supabaseConfigured) return fallback;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = privileged ? createSupabaseAdminClient() : await createSupabaseServerClient();
     if (!supabase) return fallback;
     const { data } = await supabase.from("app_settings").select("value").eq("key", key).maybeSingle();
     return merge(fallback, data?.value);
@@ -44,7 +54,8 @@ export async function getSiteContent(): Promise<SiteContent> {
 }
 
 export async function getPaymentSettings(): Promise<PaymentSettings> {
-  const settings = await readSetting<PaymentSettings>("payments", defaultPaymentSettings);
+  // Guests must see the account details they are asked to pay into.
+  const settings = await readSetting<PaymentSettings>("payments", defaultPaymentSettings, true);
   const known = defaultPaymentSettings.methods;
   const merged = known.map((method) => {
     const stored = settings.methods?.find((item) => item.id === method.id);

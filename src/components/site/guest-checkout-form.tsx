@@ -95,7 +95,7 @@ export function GuestCheckoutForm({
       {/* 1 — who is ordering */}
       <fieldset className="panel p-4 sm:p-5">
         <legend className="sr-only">{locale === "fil" ? "Iyong detalye" : "Your details"}</legend>
-        <SectionHeading step="1" title={locale === "fil" ? "Iyong detalye" : "Your details"} />
+        <SectionHeading title={locale === "fil" ? "Iyong detalye" : "Your details"} />
         <div className="mt-4 grid-stack gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
@@ -146,7 +146,7 @@ export function GuestCheckoutForm({
       {!isFree && (
         <fieldset className="panel p-4 sm:p-5">
           <legend className="sr-only">{locale === "fil" ? "Paraan ng pagbabayad" : "Payment method"}</legend>
-          <SectionHeading step="2" title={t(locale, "checkout.method")} />
+          <SectionHeading title={t(locale, "checkout.method")} />
 
           <div className="mt-4 grid-stack gap-2 sm:grid-cols-2">
             {methods.map((method) => (
@@ -227,7 +227,7 @@ export function GuestCheckoutForm({
       {!isFree && (
         <fieldset className="panel p-4 sm:p-5">
           <legend className="sr-only">{t(locale, "checkout.receiptTitle")}</legend>
-          <SectionHeading step={isFree ? "2" : "3"} title={t(locale, "checkout.receiptTitle")} required />
+          <SectionHeading title={t(locale, "checkout.receiptTitle")} required />
           <p className="mt-1.5 text-[11.5px] leading-relaxed text-faint">{t(locale, "checkout.receiptHelp")}</p>
 
           <input
@@ -332,7 +332,7 @@ export function GuestCheckoutForm({
       {/* 4 — review + submit */}
       <fieldset className="panel p-4 sm:p-5">
         <legend className="sr-only">{locale === "fil" ? "Repasuhin ang order" : "Review your order"}</legend>
-        <SectionHeading step={isFree ? "2" : "4"} title={locale === "fil" ? "Repasuhin at i-order" : "Review and order"} />
+        <SectionHeading title={locale === "fil" ? "Repasuhin at i-order" : "Review and order"} />
 
         <dl className="mt-4 space-y-2 rounded-xl border border-line bg-ink-2 p-3.5 text-[12px]">
           <div className="flex items-center justify-between gap-3">
@@ -401,12 +401,10 @@ export function GuestCheckoutForm({
   );
 }
 
-function SectionHeading({ step, title, required }: { step: string; title: string; required?: boolean }) {
+function SectionHeading({ title, required }: { title: string; required?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line-strong bg-elevated text-[11px] font-bold text-lilac">
-        {step}
-      </span>
+      <span className="h-5 w-[3px] shrink-0 rounded-full bg-purple-bright" aria-hidden />
       <h2 className="text-[14px] tracking-[-0.02em] text-white">
         {title} {required && <span className="text-purple-bright">*</span>}
       </h2>
