@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { getAuthContext, clientFingerprint, consumeRateLimit, logAudit } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { receiptMetaSchema, fieldErrors } from "@/lib/validation";
-import { addOrderEvent, notifyUser } from "@/lib/orders";
+import { addOrderEvent, notifyUser, trackingTokenMatches } from "@/lib/orders";
 import { sniffFileType, safeReceiptExtension } from "@/lib/uploads";
 
 export const runtime = "nodejs";
@@ -13,7 +13,6 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
   const auth = await getAuthContext();
-  if (!auth) return NextResponse.json({ error: "Please log in to upload a receipt." }, { status: 401 });
 
   const identity = await clientFingerprint("receipt");
   if (!(await consumeRateLimit("receipt", 8, 3600, identity))) {
@@ -52,11 +51,16 @@ export async function POST(request: NextRequest) {
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,user_id,status,order_code,payment_method,product_name,currency")
+    .select("id,user_id,status,order_code,payment_method,product_name,currency,tracking_token")
     .eq("id", parsed.data.orderId)
     .maybeSingle();
 
-  if (!order || order.user_id !== auth.user.id) {
+  // Resubmission is allowed from the account (owner) or from the private
+  // tracking link (guest). Both prove the caller holds the order.
+  const suppliedToken = String(formData.get("token") ?? "").trim();
+  const isOwner = Boolean(auth && order?.user_id === auth.user.id);
+  const holdsToken = Boolean(order && trackingTokenMatches(order.tracking_token as string | null, suppliedToken));
+  if (!order || (!isOwner && !holdsToken)) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
   }
   if (!["pending", "rejected"].includes(order.status)) {
@@ -71,7 +75,7 @@ export async function POST(request: NextRequest) {
   }
 
   const ext = safeReceiptExtension(file.name, sniffed);
-  const path = `${auth.user.id}/${order.id}/${randomUUID()}.${ext}`;
+  const path = `${order.user_id ?? "guest"}/${order.id}/${randomUUID()}.${ext}`;
 
   const { error: uploadError } = await admin.storage.from("receipts").upload(path, file, {
     contentType: sniffed,
@@ -86,7 +90,7 @@ export async function POST(request: NextRequest) {
     .from("receipts")
     .insert({
       order_id: order.id,
-      user_id: auth.user.id,
+      user_id: order.user_id ?? null,
       file_path: path,
       file_name: file.name.slice(0, 180),
       mime_type: sniffed,
@@ -128,14 +132,14 @@ export async function POST(request: NextRequest) {
 
   await addOrderEvent({
     orderId: order.id,
-    actorId: auth.user.id,
+    actorId: auth?.user.id ?? null,
     actorRole: "customer",
     event: "receipt_submitted",
     detail: { receipt_id: receipt.id, amount: parsed.data.amount, currency: parsed.data.currency },
   });
 
-  await notifyUser({
-    userId: auth.user.id,
+  if (order.user_id) await notifyUser({
+    userId: order.user_id,
     title: "Receipt submitted",
     body: `We received your receipt for ${order.order_code}. The admin reviews payments manually.`,
     titleFil: "Naisumite ang resibo",
@@ -146,8 +150,8 @@ export async function POST(request: NextRequest) {
   });
 
   await logAudit({
-    actorId: auth.user.id,
-    actorEmail: auth.user.email,
+    actorId: auth?.user.id ?? null,
+    actorEmail: auth?.user.email ?? "guest",
     action: "order.receipt_submitted",
     entity: "order",
     entityId: order.id,

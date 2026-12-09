@@ -35,7 +35,7 @@ export default async function AdminOrderPage({
 
   if (!order) notFound();
 
-  const receipts = ((order.receipts ?? []) as { id: string; file_name: string; amount: number; currency: string; reference_id: string; paid_on: string; status: string; admin_note: string | null; created_at: string; file_path: string }[]).sort(
+  const receipts = ((order.receipts ?? []) as { id: string; file_name: string; mime_type: string; amount: number; currency: string; reference_id: string; paid_on: string; status: string; admin_note: string | null; created_at: string; file_path: string }[]).sort(
     (a, b) => (a.created_at < b.created_at ? 1 : -1)
   );
   const currentReceipt = receipts.find((receipt) => receipt.id === order.current_receipt_id) ?? receipts[0] ?? null;
@@ -51,7 +51,14 @@ export default async function AdminOrderPage({
     ].map(async (file) => ({ ...file, url: file.path ? await signedUrl("product-files", file.path, 900) : null }))
   );
 
-  const canReview = ["receipt_submitted", "rejected"].includes(order.status) && Boolean(currentReceipt);
+  // Any order that has not been decided yet can be reviewed. A decline then
+  // re-upload lands back in `receipt_submitted`; free products have no receipt
+  // but still need an admin to approve and deliver them by hand.
+  const canReview = !["verified", "delivered", "cancelled"].includes(order.status);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const trackingUrl = order.tracking_token
+    ? `${siteUrl}/order/${order.order_code}?t=${encodeURIComponent(order.tracking_token)}`
+    : null;
 
   return (
     <div>
@@ -81,24 +88,24 @@ export default async function AdminOrderPage({
             <h2 className="text-[13.5px] text-white">Customer & delivery</h2>
             <dl className="mt-3 grid-stack gap-3 text-[12px] sm:grid-cols-2">
               <div>
-                <dt className="text-faint">Customer</dt>
+                <dt className="text-faint">Full name</dt>
                 <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">
-                  <User size={12} className="text-purple-bright" /> {profile?.full_name || "—"}
+                  <User size={12} className="text-purple-bright" /> {order.customer_name || profile?.full_name || "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-faint">Registered Gmail</dt>
+                <dt className="text-faint">Gmail {order.user_id ? "(account)" : "(guest checkout)"}</dt>
                 <dd className="mt-0.5 flex items-center gap-1.5 break-all font-semibold text-white">
-                  <Mail size={12} className="text-purple-bright" /> {order.customer_email || profile?.email}
+                  <Mail size={12} className="text-purple-bright" /> {order.customer_email || profile?.email || "—"}
                 </dd>
-              </div>
-              <div>
-                <dt className="text-faint">Country</dt>
-                <dd className="mt-0.5 text-white">{profile?.country || "—"}</dd>
               </div>
               <div>
                 <dt className="text-faint">Payment method</dt>
                 <dd className="mt-0.5 text-white">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>
+              </div>
+              <div>
+                <dt className="text-faint">Reference ID</dt>
+                <dd className="mt-0.5 break-all text-white">{order.reference_id || "—"}</dd>
               </div>
               <div>
                 <dt className="text-faint">Expected amount</dt>
@@ -106,7 +113,17 @@ export default async function AdminOrderPage({
               </div>
               <div>
                 <dt className="text-faint">Receipt amount</dt>
-                <dd className="mt-0.5 text-white">{order.amount_paid ? formatMoney(order.amount_paid, order.currency as "PHP" | "USD") : "—"}</dd>
+                <dd className={`mt-0.5 ${order.amount_paid !== null && Number(order.amount_paid) < Number(order.amount_expected) ? "text-amber-300" : "text-white"}`}>
+                  {order.amount_paid !== null ? formatMoney(order.amount_paid, order.currency as "PHP" | "USD") : "—"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-faint">Date paid</dt>
+                <dd className="mt-0.5 text-white">{order.paid_on || "—"}</dd>
+              </div>
+              <div>
+                <dt className="text-faint">Submitted</dt>
+                <dd className="mt-0.5 text-white">{formatDateTime(order.created_at, locale)}</dd>
               </div>
               <div>
                 <dt className="text-faint">Verified</dt>
@@ -116,7 +133,36 @@ export default async function AdminOrderPage({
                 <dt className="text-faint">Delivered</dt>
                 <dd className="mt-0.5 text-white">{order.delivered_at ? formatDateTime(order.delivered_at, locale) : "—"}</dd>
               </div>
+              {order.user_id && (
+                <div>
+                  <dt className="text-faint">Country</dt>
+                  <dd className="mt-0.5 text-white">{profile?.country || "—"}</dd>
+                </div>
+              )}
             </dl>
+
+            {order.admin_message && (
+              <div className="mt-3 rounded-lg border border-[rgba(52,211,153,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-2.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300/80">Message sent to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-emerald-50/90">{order.admin_message}</p>
+              </div>
+            )}
+            {order.rejection_reason && (
+              <div className="mt-3 rounded-lg border border-[rgba(248,113,113,0.25)] bg-[rgba(239,68,68,0.05)] px-3 py-2.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-red-300/80">Decline reason shown to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-red-50/90">{order.rejection_reason}</p>
+              </div>
+            )}
+
+            <div className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-faint">Customer tracking link</p>
+              <p className="mt-1 break-all font-mono text-[10.5px] leading-relaxed text-lilac/90">
+                {trackingUrl ?? "—"}
+              </p>
+              <p className="mt-1 text-[10.5px] leading-relaxed text-faint">
+                Private: it needs the order code and the order&apos;s tracking token. Only share it with this customer.
+              </p>
+            </div>
           </section>
 
           <section className="card p-5">
@@ -161,9 +207,21 @@ export default async function AdminOrderPage({
                       </p>
                       {receipt.admin_note && <p className="mt-1 text-[11px] text-red-200/80">Note: {receipt.admin_note}</p>}
                       {url && (
-                        <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm mt-2">
-                          <FileText size={12} /> Open file (5 min link)
-                        </a>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          {/^image\//.test(receipt.mime_type) ? (
+                            <a href={url} target="_blank" rel="noopener noreferrer" title="Open full size">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={url}
+                                alt={`Receipt ${receipt.file_name}`}
+                                className="h-24 w-36 rounded-lg border border-line object-cover"
+                              />
+                            </a>
+                          ) : null}
+                          <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                            <FileText size={12} /> {/^image\//.test(receipt.mime_type) ? "Open full size" : "Open file"} (5 min link)
+                          </a>
+                        </div>
                       )}
                     </div>
                   );
@@ -195,7 +253,12 @@ export default async function AdminOrderPage({
           <section className="card p-4">
             <h2 className="text-[13.5px] text-white">Payment review</h2>
             <div className="mt-3">
-              <ApproveRejectControls orderId={order.id} receiptId={currentReceipt?.id ?? null} canReview={canReview} />
+              <ApproveRejectControls
+                orderId={order.id}
+                receiptId={currentReceipt?.id ?? null}
+                canReview={canReview}
+                trackingUrl={trackingUrl}
+              />
             </div>
           </section>
           <section className="card p-4">

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin, logAudit } from "@/lib/auth";
-import { rejectionSchema, deliverySchema, fieldErrors } from "@/lib/validation";
+import { approvalMessageSchema, declineReasonSchema, deliverySchema, fieldErrors } from "@/lib/validation";
 import { addOrderEvent, notifyUser } from "@/lib/orders";
 import type { FormState } from "@/lib/actions/auth";
 
@@ -18,138 +18,196 @@ function refreshOrder(orderId: string) {
   revalidatePath("/account");
 }
 
-export async function approvePaymentAction(formData: FormData) {
+/**
+ * Approve a receipt. The admin writes the message the customer will read on the
+ * tracking page; nothing is generated automatically and no email/Drive link is
+ * sent by the site. The message is saved on the order and the customer is
+ * notified inside their account when they have one.
+ */
+export async function approvePaymentAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
   const auth = await requireAdmin();
-  if (!auth.ok) redirect("/admin");
-  const orderId = String(formData.get("orderId") ?? "");
-  if (!/^[0-9a-f-]{36}$/i.test(orderId)) redirect("/admin/verification");
+  if (!auth.ok) return { ok: false, message: "Admin access is required." };
+
+  const orderId = formData.get("orderId");
+  const message = String(formData.get("message") ?? "").replace(/\r\n/g, "\n").replace(/\u0000/g, "").trim();
+  if (typeof orderId !== "string" || !/^[0-9a-f-]{36}$/i.test(orderId)) {
+    return { ok: false, message: "Order not found." };
+  }
+  const parsedMessage = approvalMessageSchema.safeParse(message);
+  if (!parsedMessage.success) {
+    return {
+      ok: false,
+      message: "Write the message the customer should see (at least 10 characters).",
+      errors: { message: parsedMessage.error.issues[0]?.message ?? "Message required" },
+    };
+  }
 
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,order_code,user_id,status,amount_paid,amount_expected,currency,payment_method,product_name,current_receipt_id")
+    .select("id,order_code,user_id,status,amount_paid,amount_expected,currency,current_receipt_id,customer_name,customer_email")
     .eq("id", orderId)
     .maybeSingle();
 
-  if (!order) redirect("/admin/verification");
-  if (!["receipt_submitted", "rejected"].includes(order.status) || !order.current_receipt_id) {
-    redirect(`/admin/orders/${orderId}?error=not_reviewable`);
+  if (!order) return { ok: false, message: "Order not found." };
+  if (!["receipt_submitted", "rejected", "pending"].includes(order.status)) {
+    return { ok: false, message: "This order has already been approved." };
   }
 
-  await admin
+  const now = new Date().toISOString();
+  const { error } = await admin
     .from("orders")
     .update({
       status: "verified",
-      verified_at: new Date().toISOString(),
+      verified_at: now,
       verified_by: auth.context.user.id,
+      approved_at: now,
+      admin_message: parsedMessage.data,
       rejection_reason: null,
+      declined_at: null,
     })
     .eq("id", orderId);
+  if (error) return { ok: false, message: "The order could not be approved. Please try again." };
 
-  await admin
-    .from("receipts")
-    .update({ status: "approved", reviewed_by: auth.context.user.id, reviewed_at: new Date().toISOString() })
-    .eq("id", order.current_receipt_id);
+  if (order.current_receipt_id) {
+    await admin
+      .from("receipts")
+      .update({ status: "approved", reviewed_by: auth.context.user.id, reviewed_at: now })
+      .eq("id", order.current_receipt_id);
+  }
 
   await addOrderEvent({
     orderId,
     actorId: auth.context.user.id,
     actorRole: "admin",
-    event: "payment_verified",
-    detail: { receipt_id: order.current_receipt_id, amount_paid: order.amount_paid, expected: order.amount_expected },
+    event: "payment_approved",
+    detail: {
+      receipt_id: order.current_receipt_id,
+      amount_paid: order.amount_paid,
+      expected: order.amount_expected,
+      message: parsedMessage.data,
+    },
   });
 
-  await notifyUser({
-    userId: order.user_id,
-    title: "Payment verified",
-    body: `Your payment for ${order.order_code} was verified. Your product will be sent manually to your registered Gmail. Check Inbox, Spam, and Promotions.`,
-    titleFil: "Na-verify ang bayad",
-    bodyFil: `Na-verify ang bayad mo para sa ${order.order_code}. Manu-manong ipapadala ang produkto sa iyong rehistradong Gmail. Tingnan ang Inbox, Spam, at Promotions.`,
-    type: "payment",
-    orderId,
-    link: `/account/orders/${orderId}`,
-  });
+  if (order.user_id) {
+    await notifyUser({
+      userId: order.user_id,
+      title: "Payment approved",
+      body: parsedMessage.data,
+      titleFil: "Aprubado ang bayad",
+      bodyFil: parsedMessage.data,
+      type: "payment",
+      orderId,
+      link: `/account/orders/${orderId}`,
+    });
+  }
 
   await logAudit({
     actorId: auth.context.user.id,
     actorEmail: auth.context.user.email,
-    action: "order.payment_verified",
+    action: "order.payment_approved",
     entity: "order",
     entityId: orderId,
-    detail: { receipt_id: order.current_receipt_id },
+    detail: { receipt_id: order.current_receipt_id, email: order.customer_email },
   });
 
   refreshOrder(orderId);
-  redirect(`/admin/orders/${orderId}?verified=1`);
+  return { ok: true, message: `Approved. ${order.customer_name || "The customer"} will see your message on the tracking page.` };
 }
 
-export async function rejectPaymentAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
+/**
+ * Decline a receipt. The reason is required, saved on the order, and shown to
+ * the customer on their tracking page, where they can upload a corrected
+ * receipt and put the order back in the queue.
+ */
+export async function declineReceiptAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
   const auth = await requireAdmin();
   if (!auth.ok) return { ok: false, message: "Admin access is required." };
-  const parsed = rejectionSchema.safeParse({
-    orderId: formData.get("orderId"),
-    receiptId: formData.get("receiptId"),
-    reason: formData.get("reason"),
-  });
-  if (!parsed.success) return { ok: false, message: "Give the customer a clear reason (at least 10 characters).", errors: fieldErrors(parsed.error) };
+
+  const orderId = formData.get("orderId");
+  const reason = String(formData.get("reason") ?? "").replace(/\r\n/g, "\n").replace(/\u0000/g, "").trim();
+  if (typeof orderId !== "string" || !/^[0-9a-f-]{36}$/i.test(orderId)) {
+    return { ok: false, message: "Order not found." };
+  }
+  const parsedReason = declineReasonSchema.safeParse(reason);
+  if (!parsedReason.success) {
+    return {
+      ok: false,
+      message: "Explain why the payment could not be verified (at least 10 characters).",
+      errors: { reason: parsedReason.error.issues[0]?.message ?? "Reason required" },
+    };
+  }
 
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,order_code,user_id,status,current_receipt_id")
-    .eq("id", parsed.data.orderId)
+    .select("id,order_code,user_id,status,current_receipt_id,customer_name")
+    .eq("id", orderId)
     .maybeSingle();
   if (!order) return { ok: false, message: "Order not found." };
-  if (order.current_receipt_id !== parsed.data.receiptId) return { ok: false, message: "That receipt is not the current one for this order." };
-  if (!["receipt_submitted", "rejected"].includes(order.status)) {
-    return { ok: false, message: "This order is not waiting for payment review." };
+  if (!["receipt_submitted", "rejected", "pending"].includes(order.status)) {
+    return { ok: false, message: "Only an order that is still awaiting verification can be declined." };
   }
 
-  await admin
+  const now = new Date().toISOString();
+  const { error } = await admin
     .from("orders")
-    .update({ status: "rejected", rejection_reason: parsed.data.reason, verified_at: null, verified_by: null })
-    .eq("id", order.id);
-
-  await admin
-    .from("receipts")
     .update({
       status: "rejected",
-      admin_note: parsed.data.reason,
-      reviewed_by: auth.context.user.id,
-      reviewed_at: new Date().toISOString(),
+      rejection_reason: parsedReason.data,
+      declined_at: now,
+      verified_at: null,
+      verified_by: null,
+      approved_at: null,
+      admin_message: null,
     })
-    .eq("id", parsed.data.receiptId);
+    .eq("id", order.id);
+  if (error) return { ok: false, message: "The order could not be declined. Please try again." };
+
+  if (order.current_receipt_id) {
+    await admin
+      .from("receipts")
+      .update({
+        status: "rejected",
+        admin_note: parsedReason.data,
+        reviewed_by: auth.context.user.id,
+        reviewed_at: now,
+      })
+      .eq("id", order.current_receipt_id);
+  }
 
   await addOrderEvent({
     orderId: order.id,
     actorId: auth.context.user.id,
     actorRole: "admin",
-    event: "receipt_rejected",
-    detail: { receipt_id: parsed.data.receiptId, reason: parsed.data.reason },
+    event: "payment_declined",
+    detail: { receipt_id: order.current_receipt_id, reason: parsedReason.data },
   });
 
-  await notifyUser({
-    userId: order.user_id,
-    title: "Receipt needs attention",
-    body: `Your receipt for ${order.order_code} was rejected. Reason: ${parsed.data.reason}. Please submit a corrected receipt.`,
-    titleFil: "Kailangan ng atensyon ang resibo",
-    bodyFil: `Tinanggihan ang resibo mo para sa ${order.order_code}. Dahilan: ${parsed.data.reason}. Mangyaring magsumite ng tamang resibo.`,
-    type: "payment",
-    orderId: order.id,
-    link: `/account/orders/${order.id}`,
-  });
+  if (order.user_id) {
+    await notifyUser({
+      userId: order.user_id,
+      title: "Payment could not be verified",
+      body: parsedReason.data,
+      titleFil: "Hindi ma-verify ang bayad",
+      bodyFil: parsedReason.data,
+      type: "payment",
+      orderId: order.id,
+      link: `/account/orders/${order.id}`,
+    });
+  }
 
   await logAudit({
     actorId: auth.context.user.id,
     actorEmail: auth.context.user.email,
-    action: "order.receipt_rejected",
+    action: "order.payment_declined",
     entity: "order",
     entityId: order.id,
-    detail: { receipt_id: parsed.data.receiptId },
+    detail: { receipt_id: order.current_receipt_id, reason: parsedReason.data },
   });
 
   refreshOrder(order.id);
-  return { ok: true, message: "Receipt rejected. The customer can now submit a corrected receipt." };
+  return { ok: true, message: "Declined. The customer can see your reason and upload a corrected receipt." };
 }
 
 export async function markDeliveredAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {

@@ -219,9 +219,18 @@ export function ProductDetail({
                   <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-lg mt-5 w-full">
                     {product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={16} />
                   </Link>
-                  <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-faint">
-                    <CreditCard size={12} /> {t(locale, "checkout.onePerOrder")}{" "}
-                    {authenticated ? "" : locale === "fil" ? "Mag-log in muna." : "Log in to order."}
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-faint">
+                    <CreditCard size={12} className="shrink-0" />{" "}
+                    {locale === "fil" ? "Walang account na kailangan. Gmail at resibo lang." : "No account needed. Just your Gmail and receipt."}
+                  </p>
+                  <p className="mt-1 text-center text-[10.5px] text-faint/80">
+                    {authenticated
+                      ? locale === "fil"
+                        ? "Naka-log in ka — makikita rin ang order sa account mo."
+                        : "You're signed in — this order also appears in your account."
+                      : locale === "fil"
+                        ? "Makakakuha ka ng pribadong link para sa status."
+                        : "You'll get a private link to track it."}
                   </p>
                 </div>
               </div>

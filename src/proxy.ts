@@ -5,6 +5,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * Refreshes the Supabase session cookies on navigation. Authorization is always
  * re-checked on the server in layouts/actions; this file only keeps the session
  * alive and adds a cheap redirect for unauthenticated account/admin visits.
+ * Checkout is deliberately public: guests order with only a name, Gmail, and a
+ * receipt, and read their status through a private tracking link.
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -35,7 +37,7 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  if (!user && (pathname.startsWith("/account") || pathname.startsWith("/admin") || pathname.startsWith("/checkout"))) {
+  if (!user && (pathname.startsWith("/account") || pathname.startsWith("/admin"))) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/login";
     redirect.search = `?next=${encodeURIComponent(pathname)}`;

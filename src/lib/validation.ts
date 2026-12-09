@@ -50,6 +50,45 @@ export const updatePasswordSchema = z
     path: ["confirmPassword"],
   });
 
+/**
+ * Public checkout. The customer does not need an account, but the Gmail address
+ * they type is where the product is delivered, so it is required and validated.
+ */
+export const newOrderSchema = z.object({
+  productId: z.string().uuid("That product could not be found"),
+  fullName: fullNameSchema,
+  email: emailSchema,
+  paymentMethod: z.string().trim().max(40).optional().default(""),
+  amount: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform((value) => {
+      if (value === undefined || value === null || value === "") return null;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) && parsed >= 0 && parsed <= 9_999_999 ? parsed : null;
+    }),
+  referenceId: z.string().trim().max(120).optional().default(""),
+  // Free products have no payment date, so it is validated only when present.
+  paidOn: z
+    .string()
+    .optional()
+    .transform((value) => (value === "" ? undefined : value))
+    .refine((value) => value === undefined || /^\d{4}-\d{2}-\d{2}$/.test(value), "Choose the date you paid")
+    .refine((value) => {
+      if (value === undefined) return true;
+      const date = new Date(`${value}T00:00:00Z`);
+      const now = new Date();
+      const oneYearAgo = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+      return date.getTime() <= now.getTime() + 86_400_000 && date.getTime() >= oneYearAgo.getTime();
+    }, "Choose a date within the last year"),
+});
+
+/** Admin approval: the message the customer will read on the tracking page. */
+export const approvalMessageSchema = z.string().trim().min(10, "Write at least 10 characters").max(4000);
+
+/** Admin decline reason. Shown to the customer, who can then resubmit. */
+export const declineReasonSchema = z.string().trim().min(10, "Write at least 10 characters").max(2000);
+
 export const profileSchema = z.object({
   fullName: fullNameSchema,
   country: countrySchema,

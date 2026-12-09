@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, BadgeCheck, Gift, Info, Lock, Mail, ShoppingBag, Video } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeft, BadgeCheck, Gift, Info, Lock, ShieldCheck, ShoppingBag, Video } from "lucide-react";
 import { getProductById } from "@/lib/data";
-import { getAuthContext } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
 import { getPaymentSettings, getSiteContent } from "@/lib/settings";
 import { t } from "@/lib/i18n";
 import { bannerUrl, formatMoney } from "@/lib/format";
-import { CheckoutForm } from "@/components/site/checkout-form";
-import { createOrderAction } from "@/lib/actions/checkout";
+import { GuestCheckoutForm } from "@/components/site/guest-checkout-form";
+import { placeOrderAction } from "@/lib/actions/checkout";
 import { Logo } from "@/components/site/logo";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
 export default async function CheckoutPage({ params }: { params: Promise<{ productId: string }> }) {
   const { productId } = await params;
-  const [product, auth, locale, payments, content] = await Promise.all([
+  const [product, locale, payments, content] = await Promise.all([
     getProductById(productId),
-    getAuthContext(),
     getLocale(),
     getPaymentSettings(),
     getSiteContent(),
   ]);
 
   if (!product || product.status !== "published") notFound();
-  if (!auth) redirect(`/login?next=${encodeURIComponent(`/checkout/${product.id}`)}`);
 
   const enabledMethods = payments.methods.filter((method) => method.enabled);
   const title = locale === "fil" && product.name_fil ? product.name_fil : product.name;
@@ -56,13 +53,18 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
         <div className="mt-8 grid-stack gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
           <div className="space-y-5">
             <section className="panel p-5 sm:p-6">
-              <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "checkout.method")}</h2>
-              {product.is_free ? (
+              <h2 className="text-[15px] tracking-[-0.02em] text-white">
+                {product.is_free
+                  ? locale === "fil" ? "I-claim ang libreng produkto" : "Claim this free product"
+                  : t(locale, "checkout.method")}
+              </h2>
+              {product.is_free && (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.06)] px-4 py-3">
                   <BadgeCheck size={15} className="mt-0.5 shrink-0 text-emerald-300" />
                   <p className="text-[12.5px] leading-relaxed text-emerald-100/90">{t(locale, "checkout.freeProduct")}</p>
                 </div>
-              ) : enabledMethods.length === 0 ? (
+              )}
+              {!product.is_free && enabledMethods.length === 0 ? (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.06)] px-4 py-3">
                   <Info size={15} className="mt-0.5 shrink-0 text-amber-300" />
                   <div>
@@ -73,9 +75,11 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                   </div>
                 </div>
               ) : (
-                <CheckoutForm
-                  action={createOrderAction}
+                <GuestCheckoutForm
+                  action={placeOrderAction}
                   productId={product.id}
+                  isFree={product.is_free}
+                  priceLabel={product.is_free ? t(locale, "common.free") : phpPrice ?? usdPrice}
                   methods={enabledMethods.map((method) => ({
                     id: method.id,
                     label: method.label,
@@ -93,19 +97,43 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
             </section>
 
             <section className="panel p-5 sm:p-6">
-              <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "account.delivery")}</h2>
-              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-ink-2 px-4 py-3">
-                <Mail size={15} className="mt-0.5 shrink-0 text-purple-bright" />
-                <div>
-                  <p className="text-[12px] font-semibold text-white">{auth.user.email}</p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{t(locale, "order.deliveryInstruction")}</p>
-                </div>
-              </div>
-              <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-relaxed text-faint">
+              <h2 className="text-[15px] tracking-[-0.02em] text-white">
+                {locale === "fil" ? "Paano ito gumagana" : "How this works"}
+              </h2>
+              <ol className="mt-3 space-y-2.5">
+                {[
+                  {
+                    en: "Fill in your name and Gmail, then pay with the method above.",
+                    fil: "Ilagay ang pangalan at Gmail, tapos magbayad gamit ang paraan sa itaas.",
+                  },
+                  {
+                    en: "Attach your receipt. It is stored privately — no public links.",
+                    fil: "Ilakip ang resibo. Pribado itong nakaimbak — walang pampublikong link.",
+                  },
+                  {
+                    en: "An admin verifies the payment by hand. You get a private status link to check anytime.",
+                    fil: "Manu-manong ine-verify ng admin ang bayad. Makakakuha ka ng pribadong link para sa status.",
+                  },
+                ].map((item, index) => (
+                  <li key={index} className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-elevated text-[10px] font-bold text-lilac">
+                      {index + 1}
+                    </span>
+                    <p className="text-[11.5px] leading-relaxed text-muted">{locale === "fil" ? item.fil : item.en}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3.5 flex items-start gap-2 border-t border-white/[0.06] pt-3 text-[11.5px] leading-relaxed text-faint">
                 <Lock size={13} className="mt-0.5 shrink-0 text-faint" />
                 {locale === "fil"
                   ? "Pribadong ipinapadala ang mga file. Walang pampublikong download link."
                   : "Files are delivered privately. There are no public download links."}
+              </p>
+              <p className="mt-2 flex items-start gap-2 text-[11.5px] leading-relaxed text-faint">
+                <ShieldCheck size={13} className="mt-0.5 shrink-0 text-faint" />
+                {locale === "fil"
+                  ? "Walang awtomatikong pag-apruba. Sinusuri ng tao ang bawat resibo."
+                  : "Nothing is auto-approved. A person reviews every receipt."}
               </p>
             </section>
           </div>

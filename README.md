@@ -96,18 +96,45 @@ npm run build && npm start     # production build
 ## Routes
 
 **Public:** `/` · `/store` · `/product/[slug]` · `/how-it-works` · `/faq` · `/contact`
+**Ordering:** `/checkout/[productId]` (no account needed) · `/order/[code]?t=<token>` (private status page)
 **Legal:** `/legal/terms` · `/legal/privacy` · `/legal/refund` · `/legal/license`
 **Auth:** `/login` · `/register` · `/forgot-password` · `/reset-password` · `/verify-email` · `/auth/callback` · `/auth/logout`
 **Customer:** `/account` · `/account/orders` · `/account/orders/[id]` · `/account/products` · `/account/notifications` · `/account/settings`
 **Admin:** `/admin` · `/admin/products` · `/admin/categories` · `/admin/faqs` · `/admin/content` · `/admin/orders` · `/admin/verification` · `/admin/customers` · `/admin/notifications` · `/admin/payments` · `/admin/email` · `/admin/settings` · `/admin/audit`
 
+## How an order works
+
+1. **Checkout** — the customer types their full name and Gmail, picks a payment method, sees that
+   method's instructions/QR/account details, uploads a receipt, reviews the total, and presses
+   *Proceed to order*. No account is created and nothing is auto-approved.
+2. **Confirmation** — a page titled *Your order is pending verification* shows the reference
+   (`MLX-YYYY-#####`), the status, and a private link to `/order/[code]?t=<token>`. The token is
+   generated server-side (24 random bytes, base64url) and is the only thing that can open the order.
+3. **Admin review** — every order lands in **Admin → Orders** and **Admin → Payment verification** with
+   the customer's name, Gmail, product, amount, method, reference, time and a clickable receipt preview.
+   *Approve* requires the admin to type the message the customer will read; *Decline* requires a reason.
+4. **Status** — the tracking page shows *Pending verification*, *Approved* (with the admin's message), or
+   *Declined* (with the reason and a form to upload a corrected receipt, which puts the order back in the
+   queue). Receipts are served through five-minute signed URLs; the page sends `no-referrer` so the token
+   never leaks through a Referer header.
+
+Emails are masked on the tracking page, receipt files stay in the private `receipts` bucket, and guest
+orders have `user_id = NULL` so the owner-only RLS policies can never match them — every guest read goes
+through the service-role client after the tracking token checks out (`src/lib/orders.ts`).
+
 ## Database
 
-Single migration: `supabase/migrations/20261209120000_masterlabx_store.sql`.
+Migrations: `supabase/migrations/20261209120000_masterlabx_store.sql` (core schema) and
+`20261209210000_guest_checkout_and_tracking.sql` (guest checkout + tracking).
 
 Tables: `categories`, `products`, `product_versions`, `orders`, `receipts`, `order_events`, `faqs`,
 `notifications`, `profiles`, `app_settings`, `rate_limits`, `audit_logs`, `upload_sessions`.
-Helpers: `is_admin()`, `has_purchased()`, `consume_rate_limit()`, `assign_order_code()`.
+Helpers: `is_admin()`, `has_purchased()`, `consume_rate_limit()`, `assign_order_code()`,
+`new_order_tracking_token()`.
+
+`orders` carries the checkout facts (`customer_name`, `customer_email`, `reference_id`, `paid_on`), the
+private `tracking_token`, and the admin-facing `admin_message` / `rejection_reason`. `user_id` and
+`receipts.user_id` are nullable so guest orders can exist without a profile.
 
 Buckets: `banners` (public, 5 MB), `product-files` (private, 50 MB), `receipts` (private, 10 MB).
 

@@ -10,7 +10,20 @@ import { formatBytes } from "@/lib/format";
 const ACCEPTED = ["image/jpeg", "image/png", "application/pdf"];
 const MAX_BYTES = 10 * 1024 * 1024;
 
-export function ReceiptResubmit({ orderId, currency, locale }: { orderId: string; currency: "PHP" | "USD"; locale: Locale }) {
+export function ReceiptResubmit({
+  orderId,
+  currency,
+  locale,
+  token,
+  defaultAmount,
+}: {
+  orderId: string;
+  currency: "PHP" | "USD";
+  locale: Locale;
+  /** Private tracking token — lets a guest resubmit without an account. */
+  token?: string;
+  defaultAmount?: number;
+}) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -73,6 +86,8 @@ export function ReceiptResubmit({ orderId, currency, locale }: { orderId: string
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4" encType="multipart/form-data">
+      {/* Guests have no session: the tracking token is what proves they own this order. */}
+      {token && <input type="hidden" name="token" value={token} />}
       <div>
         <h3 className="text-[14px] text-white">
           {locale === "fil" ? "Magsumite ng resibo" : "Submit a receipt"}

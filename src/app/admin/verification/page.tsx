@@ -14,7 +14,7 @@ export default async function VerificationPage() {
   const admin = createSupabaseAdminClient();
   const { data: orders } = await admin
     .from("orders")
-    .select("id,order_code,customer_email,amount_expected,amount_paid,currency,status,payment_method,created_at,current_receipt_id,receipts(id,file_name,amount,currency,reference_id,paid_on,created_at,status)")
+    .select("id,order_code,customer_name,customer_email,amount_expected,amount_paid,currency,status,payment_method,created_at,current_receipt_id,receipts(id,file_name,amount,currency,reference_id,paid_on,created_at,status)")
     .in("status", ["receipt_submitted", "rejected", "pending"])
     .order("created_at", { ascending: true });
 
@@ -37,7 +37,7 @@ export default async function VerificationPage() {
     <div>
       <AdminPageHeader
         title="Payment verification"
-        description="Open the actual receipt, compare it with the real payment, then approve or reject. Receipts never approve an order automatically."
+        description="Open the actual receipt, compare it with the real payment, then approve with a message or decline with a reason. Receipts never approve an order automatically."
       />
 
       <section>
@@ -55,7 +55,8 @@ export default async function VerificationPage() {
                     <Link href={`/admin/orders/${order.id}`} className="text-[13.5px] font-semibold text-white hover:text-lilac">
                       {order.order_code}
                     </Link>
-                    <p className="mt-0.5 break-all text-[11.5px] text-faint">{order.customer_email}</p>
+                    <p className="mt-0.5 truncate text-[12px] font-semibold text-white">{order.customer_name || "—"}</p>
+                    <p className="break-all text-[11.5px] text-faint">{order.customer_email}</p>
                   </div>
                   <StatusBadge status={order.status} locale={locale} />
                 </div>
