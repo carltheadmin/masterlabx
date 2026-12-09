@@ -1,0 +1,108 @@
+import Link from "next/link";
+import { Mail, MessageCircle } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import type { SiteContent } from "@/lib/types";
+import { discordUrl, supportEmail } from "@/lib/env";
+
+export function SiteFooter({ locale, content }: { locale: Locale; content: SiteContent }) {
+  const year = new Date().getFullYear();
+  const explore = [
+    { href: "/", label: t(locale, "nav.home") },
+    { href: "/store", label: t(locale, "nav.store") },
+    { href: "/how-it-works", label: t(locale, "nav.howItWorks") },
+    { href: "/faq", label: t(locale, "nav.faq") },
+    { href: "/contact", label: t(locale, "nav.contact") },
+  ];
+  const legal = [
+    { href: "/legal/terms", label: locale === "fil" ? "Mga Tuntunin ng Serbisyo" : "Terms of Service" },
+    { href: "/legal/privacy", label: locale === "fil" ? "Patakaran sa Privacy" : "Privacy Policy" },
+    { href: "/legal/refund", label: locale === "fil" ? "Patakaran sa Refund" : "Refund Policy" },
+    { href: "/legal/license", label: locale === "fil" ? "Lisensya ng Digital Product" : "Digital Product License" },
+  ];
+
+  return (
+    <footer className="relative overflow-hidden border-t border-line bg-[#07060a]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-72 w-[820px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(ellipse at center, rgba(112,40,232,0.25), transparent 70%)" }}
+      />
+      <div className="container-x relative">
+        <div className="grid gap-12 py-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link href="/" aria-label="MasterLabX home">
+              <img
+                src="/brand/masterlabx-wordmark.png"
+                alt="MasterLabX"
+                width={1188}
+                height={330}
+                className="h-[46px] w-auto"
+              />
+            </Link>
+            <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-muted">
+              {content.footer.description[locale] || content.footer.description.en}
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5 text-[13.5px]">
+              <a href={`mailto:${supportEmail}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white">
+                <Mail size={15} className="text-purple-bright" /> {supportEmail}
+              </a>
+              <a
+                href={discordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+              >
+                <MessageCircle size={15} className="text-purple-bright" /> discord.gg/JDd8y8dxzn
+              </a>
+            </div>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">{t(locale, "footer.explore")}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {explore.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-[13.5px] text-muted transition-colors hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">{t(locale, "footer.legal")}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {legal.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-[13.5px] text-muted transition-colors hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">{t(locale, "footer.support")}</h3>
+            <p className="mt-4 text-[13.5px] leading-relaxed text-muted">
+              {locale === "fil"
+                ? "Kailangan ng tulong sa order o produkto? Sumulat sa aming support email o sumali sa Discord."
+                : "Need help with an order or a product? Email support or join the community."}
+            </p>
+            <Link href="/contact" className="btn btn-secondary btn-sm mt-4">
+              {t(locale, "nav.contact")}
+            </Link>
+          </div>
+        </div>
+
+        <div className="glow-line" />
+        <div className="flex flex-col items-start justify-between gap-3 py-6 text-[12px] text-faint sm:flex-row sm:items-center">
+          <p>© {year} MasterLabX. {t(locale, "footer.rights")}</p>
+          <p>{t(locale, "footer.madeFor")}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

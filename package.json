@@ -1,0 +1,42 @@
+{
+  "name": "masterlabx",
+  "version": "1.0.0",
+  "description": "MasterLabX — Your Hub for AI Mastery.",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "assets": "tsx scripts/prepare-assets.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carltheadmin/masterlabx.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "private": "true"
+}

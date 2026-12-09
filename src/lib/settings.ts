@@ -1,0 +1,80 @@
+import { defaultContent, defaultEmailSettings, defaultGeneralSettings, defaultPaymentSettings } from "@/content/defaults";
+import type { EmailSettings, GeneralSettings, PaymentSettings, SiteContent } from "@/lib/types";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { supabaseConfigured } from "@/lib/env";
+
+type SettingsKey = "content" | "payments" | "email" | "general";
+
+function merge<T>(base: T, patch: unknown): T {
+  if (!patch || typeof patch !== "object") return base;
+  if (Array.isArray(base)) {
+    return (Array.isArray(patch) ? patch : base) as T;
+  }
+  if (typeof base === "object" && base !== null) {
+    const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [key, value] of Object.entries(patch as Record<string, unknown>)) {
+      if (value === undefined || value === null) continue;
+      const current = (base as Record<string, unknown>)[key];
+      if (current && typeof current === "object" && !Array.isArray(current)) {
+        result[key] = merge(current, value);
+      } else if (current !== undefined) {
+        result[key] = value;
+      }
+    }
+    return result as T;
+  }
+  return (patch as T) ?? base;
+}
+
+async function readSetting<T>(key: SettingsKey, fallback: T): Promise<T> {
+  if (!supabaseConfigured) return fallback;
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return fallback;
+    const { data } = await supabase.from("app_settings").select("value").eq("key", key).maybeSingle();
+    return merge(fallback, data?.value);
+  } catch {
+    return fallback;
+  }
+}
+
+export async function getSiteContent(): Promise<SiteContent> {
+  return readSetting<SiteContent>("content", defaultContent);
+}
+
+export async function getPaymentSettings(): Promise<PaymentSettings> {
+  const settings = await readSetting<PaymentSettings>("payments", defaultPaymentSettings);
+  const known = defaultPaymentSettings.methods;
+  const merged = known.map((method) => {
+    const stored = settings.methods?.find((item) => item.id === method.id);
+    return {
+      ...method,
+      ...stored,
+      instructions: { ...method.instructions, ...(stored?.instructions ?? {}) },
+      note: { ...method.note, ...(stored?.note ?? {}) },
+      enabled: Boolean(stored?.enabled),
+    };
+  });
+  return { methods: merged };
+}
+
+export async function getEmailSettings(): Promise<EmailSettings> {
+  return readSetting<EmailSettings>("email", defaultEmailSettings);
+}
+
+export async function getGeneralSettings(): Promise<GeneralSettings> {
+  return readSetting<GeneralSettings>("general", defaultGeneralSettings);
+}
+
+/** Server-side write helper used by admin actions only. */
+export async function writeSetting(key: SettingsKey, value: unknown) {
+  const admin = createSupabaseAdminClient();
+  const { error } = await admin.from("app_settings").upsert({ key, value }, { onConflict: "key" });
+  if (error) throw new Error(`Could not save ${key} settings: ${error.message}`);
+}
+
+export function sanitizePlanText(value: unknown, max = 2000): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\u0000/g, "").trim().slice(0, max);
+}
