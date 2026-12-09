@@ -58,7 +58,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
         </div>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid-stack gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((tile) => (
           <Link key={tile.label} href={tile.href} className="card card-hover group p-4">
             <div className="flex items-center justify-between">
@@ -75,7 +75,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid-stack gap-5 lg:grid-cols-[1fr_320px]">
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[15px] tracking-[-0.02em] text-white">{locale === "fil" ? "Kamakailang order" : "Recent orders"}</h2>

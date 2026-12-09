@@ -51,7 +51,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
           <input type="hidden" name={`${method.id}_label`} value={method.label} />
           <input type="hidden" name={`${method.id}_region`} value={method.region} />
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid-stack gap-3 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor={`${method.id}_accountName`}>Account name</label>
               <input id={`${method.id}_accountName`} name={`${method.id}_accountName`} defaultValue={method.accountName} maxLength={120} className="field" placeholder="Full name on the account" />

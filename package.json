@@ -1,7 +1,7 @@
 {
   "name": "masterlabx",
   "version": "1.0.0",
-  "description": "MasterLabX — Your Hub for AI Mastery.",
+  "description": "MasterLabX \u2014 Your Hub for AI Mastery.",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",
     "dev": "next dev --hostname 0.0.0.0",
@@ -9,7 +9,8 @@
     "start": "next start --hostname 0.0.0.0",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "assets": "tsx scripts/prepare-assets.ts"
+    "assets": "tsx scripts/prepare-assets.ts",
+    "audit:mobile": "node scripts/audit-mobile.mjs"
   },
   "repository": {
     "type": "git",

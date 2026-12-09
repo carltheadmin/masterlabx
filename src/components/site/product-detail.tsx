@@ -47,7 +47,7 @@ export function ProductDetail({
   const directVideo = product.sample_video_url && !embed ? product.sample_video_url : null;
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[460px]">
         <div className="grid-bg absolute inset-0" />
         <div
@@ -68,12 +68,12 @@ export function ProductDetail({
           )}
         </nav>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid-stack mt-6 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div className="group overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#0a0810] shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)]">
               {banner ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={banner} alt={product.banner_alt || title} className="aspect-video w-full object-cover" />
+                <img src={banner} alt={product.banner_alt || title} className="aspect-video h-auto w-full max-w-full object-cover" />
               ) : (
                 <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(122,43,240,0.2),transparent_65%)]">
                   <Logo height={22} className="opacity-90" />
@@ -93,13 +93,13 @@ export function ProductDetail({
               )}
             </div>
 
-            <h1 className="mt-4 text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.038em] text-white">{title}</h1>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">{shortDesc}</p>
+            <h1 className="break-token mt-4 text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.038em] text-white">{title}</h1>
+            <p className="break-token mt-4 text-[14.5px] leading-relaxed text-muted">{shortDesc}</p>
 
-            <div className="prose-mlx mt-8 whitespace-pre-line border-t border-white/[0.06] pt-8">{fullDesc}</div>
+            <div className="prose-mlx break-token mt-8 whitespace-pre-line border-t border-white/[0.06] pt-8">{fullDesc}</div>
 
             {(features.length > 0 || benefits.length > 0) && (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="grid-stack mt-8 gap-4 sm:grid-cols-2">
                 {features.length > 0 && (
                   <div className="card p-5">
                     <h2 className="flex items-center gap-2 text-[14px] text-white">
@@ -107,7 +107,7 @@ export function ProductDetail({
                     </h2>
                     <ul className="mt-3 space-y-2">
                       {features.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
+                        <li key={item} className="break-token flex items-start gap-2 text-[13px] leading-relaxed text-muted">
                           <Check size={14} className="mt-0.5 shrink-0 text-purple-bright" /> {item}
                         </li>
                       ))}
@@ -121,7 +121,7 @@ export function ProductDetail({
                     </h2>
                     <ul className="mt-3 space-y-2">
                       {benefits.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
+                        <li key={item} className="break-token flex items-start gap-2 text-[13px] leading-relaxed text-muted">
                           <Check size={14} className="mt-0.5 shrink-0 text-purple-bright" /> {item}
                         </li>
                       ))}
@@ -133,7 +133,7 @@ export function ProductDetail({
 
             {product.sample_video_url && (
               <section className="mt-10" aria-labelledby="sample-video">
-                <h2 id="sample-video" className="flex items-center gap-2 text-[17px] tracking-[-0.025em] text-white">
+                <h2 id="sample-video" className="break-token flex items-center gap-2 text-[17px] tracking-[-0.025em] text-white">
                   <PlayCircle size={18} className="text-purple-bright" />
                   {product.sample_video_title || (locale === "fil" ? "Public sample video" : "Public sample video")}
                 </h2>
@@ -142,7 +142,7 @@ export function ProductDetail({
                     ? "Isang pampublikong sample lamang kada produkto. Ang kumpletong video guide ay pribadong ipinapadala pagkatapos ng bayad."
                     : "One public sample per product. The full video guide is delivered privately after purchase."}
                 </p>
-                <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-black">
+                <div className="mt-4 w-full overflow-hidden rounded-2xl border border-line bg-black">
                   {embed ? (
                     <iframe
                       src={embed}
@@ -203,7 +203,7 @@ export function ProductDetail({
                         ? [{ icon: PlayCircle, label: locale === "fil" ? "Isang public sample video" : "One public sample video" }]
                         : []),
                     ].map((item) => (
-                      <li key={item.label} className="flex items-start gap-2.5 text-[13px] text-muted">
+                      <li key={item.label} className="break-token flex items-start gap-2.5 text-[13px] text-muted">
                         <item.icon size={14} className="mt-0.5 shrink-0 text-purple-bright" />
                         {item.label}
                       </li>
@@ -211,7 +211,7 @@ export function ProductDetail({
                   </ul>
 
                   {product.requires_skill_note && (
-                    <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
+                    <p className="break-token mt-4 flex items-start gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
                       <Info size={13} className="mt-0.5 shrink-0 text-purple-bright" /> {product.requires_skill_note}
                     </p>
                   )}
@@ -254,7 +254,7 @@ export function ProductDetail({
                 {t(locale, "common.exploreStore")} <ArrowRight size={13} />
               </Link>
             </div>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid-stack mt-8 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} locale={locale} />
               ))}

@@ -18,7 +18,7 @@ export function GeneralSettingsForm({ settings }: { settings: GeneralSettings })
           {state.message}
         </p>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid-stack gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="storeName">Store name</label>
           <input id="storeName" name="storeName" defaultValue={settings.storeName} maxLength={80} className="field" />

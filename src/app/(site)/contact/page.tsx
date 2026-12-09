@@ -20,7 +20,7 @@ export default async function ContactPage() {
       <PageHero eyebrow={content.contact.eyebrow[locale]} title={page.title[locale]} description={page.description[locale]} />
 
       <section className="section">
-        <div className="container-x grid gap-5 lg:grid-cols-2">
+        <div className="container-x grid-stack gap-5 lg:grid-cols-2">
           <div className="card card-glow relative overflow-hidden p-7 sm:p-8">
             <div
               aria-hidden
@@ -53,7 +53,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="card p-7 sm:p-8 lg:col-span-2">
-            <div className="grid gap-7 sm:grid-cols-2">
+            <div className="grid-stack gap-7 sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
                   <Clock size={16} />

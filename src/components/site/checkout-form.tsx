@@ -56,7 +56,7 @@ export function CheckoutForm({
         </p>
       )}
 
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid-stack gap-2 sm:grid-cols-2">
         {methods.map((method) => (
           <label
             key={method.id}
@@ -88,7 +88,7 @@ export function CheckoutForm({
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "checkout.instructions")}</p>
           <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{active.instructions}</p>
 
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="grid-stack mt-3 gap-2 sm:grid-cols-2">
             <div className="rounded-lg border border-line bg-elevated px-3 py-2">
               <p className="text-[10px] uppercase tracking-wider text-faint">{locale === "fil" ? "Pangalan ng account" : "Account name"}</p>
               <p className="mt-0.5 break-all text-[12.5px] font-semibold text-white">{active.accountName}</p>

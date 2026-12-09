@@ -51,6 +51,10 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--sticky-offset);
+  /* Decorative blooms intentionally bleed past the edge; clip them here so the
+     page itself can never be dragged sideways. Real content overflow is fixed
+     at the source below (tracks, min-widths, wrapping) — never masked by this. */
+  overflow-x: clip;
 }
 
 body {
@@ -63,7 +67,10 @@ body {
   font-feature-settings: "ss01" 1, "cv11" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* Admin-entered names, slugs and descriptions arrive from the database as a
+     single unbroken token (no spaces). Without this, one long word is wider
+     than the viewport and drags every surrounding track with it. */
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -88,6 +95,20 @@ h5 {
   line-height: 1.12;
   text-wrap: balance;
   color: var(--color-paper);
+  /* `balance` is capped by the browser on long strings; long single tokens must
+     still be able to break rather than overflow the column. */
+  overflow-wrap: break-word;
+}
+
+p,
+li,
+dd,
+dt,
+td,
+th,
+figcaption,
+blockquote {
+  overflow-wrap: break-word;
 }
 
 p {
@@ -134,6 +155,22 @@ p {
     .section {
       padding-block: 108px;
     }
+  }
+
+  /*
+   * Stacked grids must state their single column.
+   *
+   * A `grid` with no `grid-template-columns` gets one `auto` track, and an auto
+   * track is sized to *max-content*: one unbreakable word (an admin-typed
+   * product name, a long slug) then widens the track far past the viewport and
+   * every child — images and headings included — is drawn at that width and
+   * clipped at the right edge. Declaring `minmax(0, 1fr)` pins the track to the
+   * container and only then lets `overflow-wrap` do its job. This is the fix
+   * for the phone layout; it removes the cause instead of clipping the result.
+   */
+  .grid-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* ── Typography ─────────────────────────────────────────────────────── */
@@ -186,6 +223,13 @@ p {
     font-size: clamp(0.975rem, 1.2vw, 1.0625rem);
     line-height: 1.7;
     letter-spacing: -0.008em;
+  }
+
+  /* Product copy: titles, descriptions and video titles are admin-entered and
+     can arrive as one huge token. Break anywhere instead of widening the page. */
+  .break-token {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .text-title-sm {

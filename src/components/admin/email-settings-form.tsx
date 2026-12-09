@@ -18,7 +18,7 @@ export function EmailSettingsForm({ settings }: { settings: EmailSettings }) {
           {state.message}
         </p>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid-stack gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="senderName">Sender name</label>
           <input id="senderName" name="senderName" defaultValue={settings.senderName} maxLength={120} className="field" />
@@ -37,7 +37,7 @@ export function EmailSettingsForm({ settings }: { settings: EmailSettings }) {
         </div>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid-stack gap-2 sm:grid-cols-3">
         {[
           { name: "verificationEnabled", label: "Account verification", value: settings.verificationEnabled },
           { name: "resetEnabled", label: "Password reset", value: settings.resetEnabled },

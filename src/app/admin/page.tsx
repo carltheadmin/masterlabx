@@ -53,7 +53,7 @@ export default async function AdminOverviewPage() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid-stack gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
           <Link
             key={stat.label}
@@ -72,7 +72,7 @@ export default async function AdminOverviewPage() {
         ))}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="mt-4 grid-stack gap-4 lg:grid-cols-[1fr_320px]">
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-line/70 px-4 py-3">
             <h2 className="text-[13.5px] text-white">Recent orders</h2>

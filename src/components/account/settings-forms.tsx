@@ -33,7 +33,7 @@ export function ProfileSettingsForm({
           {state.message}
         </p>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid-stack gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="fullName">
             {t(locale, "common.fullName")}

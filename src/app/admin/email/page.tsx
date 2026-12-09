@@ -16,7 +16,7 @@ export default async function AdminEmailPage() {
         description="Transactional email is handled by Supabase Auth; product delivery stays manual through Gmail."
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid-stack gap-3 sm:grid-cols-3">
         <div className="card p-4">
           <p className="text-[10.5px] font-bold uppercase tracking-wider text-faint">Email auth</p>
           <p className="mt-1 text-[13px] font-semibold text-white">{status.emailEnabled ? "Enabled" : "Unavailable"}</p>

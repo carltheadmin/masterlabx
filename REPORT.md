@@ -132,10 +132,67 @@ deployment:
 - **Visual pass (current branch, pending redeploy).** A headless Chromium (Playwright-download blocked,
   so `@sparticuz/chromium` + the AL2023 NSS libs were used instead) was run against the production build:
   screenshots at 320/360/390/768/1024/1440 px for the homepage, store, FAQ, how-it-works, contact, legal,
-  auth, product-detail, account-shell and admin-shell surfaces; a scripted overflow check
-  (`scrollWidth > clientWidth`) across 13 routes × 5 widths found **no horizontal overflow**; the
-  Filipino locale was captured too. That pass drove the type scale, spacing rhythm, logo sizing, sticky
-  offsets, mobile purchase bar and the empty-state layout fixes now in the branch.
+  auth, product-detail, account-shell and admin-shell surfaces; a scripted overflow check across 13
+  routes × 5 widths; the Filipino locale was captured too. That pass drove the type scale, spacing
+  rhythm, logo sizing, sticky offsets, mobile purchase bar and the empty-state layout fixes.
+
+  **Correction (mobile pass).** That first overflow check reported a false all-clear: it compared
+  `scrollWidth` to `clientWidth`, but `body { overflow-x: hidden }` clamped `scrollWidth`, so the check
+  could not see anything. It also ran against an empty catalogue, so no long product copy was rendered.
+  Once a real product existed, the phone layout broke exactly as the owner reported: content laid out at
+  ~1135px inside a 354px viewport and clipped on the right. See §4a.
+
+---
+
+## 4a. Mobile responsiveness pass (every route)
+
+**What the owner saw:** on an Android phone, the hero headline, product title, description, feature and
+benefit rows, delivery note, sample-video block and the store cards all ran off the right edge; nothing
+scrolled, everything was simply cut off.
+
+**What actually caused it** (three separate causes, all reproduced locally before fixing):
+
+1. **A bare `grid` sizes its single `auto` track to max-content.** Admin-typed content — the live product
+   name, tagline, description, feature, benefit, delivery note and video title are all one 63-character
+   token with no spaces — has a huge min-content width. `grid` without `grid-template-columns` (product
+   detail, the feature/benefit pair, the home sections, the store results, the admin forms, the account
+   and checkout layouts) stretched that track to **1135px inside a 354px viewport**, and every child,
+   including the banner image, was drawn at that width and clipped.
+2. **A flex child cannot shrink below its min-content width.** The admin product-form header (breadcrumb,
+   title, "Editing <slug>" line) sat in a `flex` row with default `min-width: auto`, so the same long
+   token pushed the whole page to 813px at 320px wide.
+3. **`body { overflow-x: hidden }` hid the symptom but not the cause**, and it made every earlier
+   `scrollWidth > clientWidth` audit report a false all-clear. It also clipped content that could have
+   been scrolled to.
+4. **`overflow: hidden` was also doing two jobs it should not.** On the product and checkout roots it
+   silently disabled `position: sticky` (the desktop buy card had never actually pinned), and while
+   removing it, the un-clipped decorative bloom widened the *initial containing block*, so
+   `window.innerWidth` reported 560px in a 360px viewport and the fixed mobile buy bar stretched to 560px.
+
+**Fixes, at the source:**
+
+- New `.grid-stack` utility (`grid-template-columns: minmax(0, 1fr)`) applied to all 36 bare stacks;
+  responsive `sm:` / `lg:` columns still layer on top.
+- New `.break-token` utility (`overflow-wrap: anywhere`) on product names, taglines, descriptions,
+  feature/benefit items, video titles, delivery notes, order product names, category names and admin
+  header copy; `overflow-wrap: break-word` globally for body copy, headings, list and table cells.
+- `min-w-0` on the flex column that refused to shrink; product header reflowed to its own row on phones.
+- `html { overflow-x: clip }` replaces the `body` clip so only the aria-hidden violet blooms bleed past
+  the edge; nothing else is hidden.
+- Replaced the root `overflow-hidden` on the product and checkout pages with **`overflow-x: clip`**, which
+  contains the decorative bloom without creating a scroll container. That restores `position: sticky` on
+  the buy column (it now pins at its `lg` offset and stops with its column), and keeps the initial
+  containing block, `window.innerWidth` and the fixed mobile buy bar at the true viewport width.
+- Product detail h1 trimmed to `clamp(1.6rem, 3.4vw, 2.6rem)` so the smallest phones get a comfortable
+  title instead of a wall of 25px+ text.
+
+**Verification:** every public, auth, legal, product, account-form and admin-form surface is rendered at
+320 / 360 / 390 / 414 / 768 / 1024 / 1440 px and checked element by element (each node's rect against the
+viewport, `aria-hidden` decoration excluded): **0 offenders, `scrollWidth == clientWidth` everywhere**.
+Desktop at 1440px is unchanged (same hero, type scale, 12-column rows, multi-column card grids).
+`tsc` clean, `next build` succeeds, `npm test` 19/19, mobile sheet navigation and the fixed mobile buy bar
+re-verified. The regression fixture (`/qa-fixture`, `/qa-fixture/admin`, 404 unless `QA_FIXTURE=1`) and
+`scripts/audit-mobile.mjs` make this repeatable; the rules are documented in README → *Mobile layout rules*.
 
 ---
 

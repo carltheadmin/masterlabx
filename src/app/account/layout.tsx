@@ -60,7 +60,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <p className="text-[11.5px] text-faint">{auth.user.email}</p>
         </div>
 
-        <div className="grid gap-7 md:grid-cols-[220px_1fr]">
+        <div className="grid-stack gap-7 md:grid-cols-[220px_1fr]">
           <aside>
             <AccountNav locale={locale} unread={unread} />
             <div className="mt-5 hidden rounded-xl border border-line bg-card p-4 md:block">

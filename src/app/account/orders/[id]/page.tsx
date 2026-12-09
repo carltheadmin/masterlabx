@@ -58,14 +58,14 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           <StatusBadge status={order.status} locale={locale} />
         </div>
 
-        <div className="grid gap-6 p-5 lg:grid-cols-[1fr_300px]">
+        <div className="grid-stack gap-6 p-5 lg:grid-cols-[1fr_300px]">
           <div>
             <h1 className="text-[19px] text-white">{order.product_name || order.products?.name}</h1>
             <p className="mt-1 text-[12px] text-faint">
               {locale === "fil" ? "Nag-order noong" : "Placed on"} {formatDateTime(order.created_at, locale)}
             </p>
 
-            <dl className="mt-5 grid gap-3 text-[12.5px] sm:grid-cols-2">
+            <dl className="mt-5 grid-stack gap-3 text-[12.5px] sm:grid-cols-2">
               <div>
                 <dt className="text-faint">{t(locale, "checkout.method")}</dt>
                 <dd className="mt-0.5 font-semibold text-white">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>

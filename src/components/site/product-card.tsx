@@ -50,12 +50,12 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
         {categoryName && (
           <p className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-faint">{categoryName}</p>
         )}
-        <h3 className="text-[16px] font-bold leading-snug tracking-[-0.022em] text-white">
+        <h3 className="break-token text-[16px] font-bold leading-snug tracking-[-0.022em] text-white">
           <Link href={`/product/${product.slug}`} className="transition-colors hover:text-lilac">
             {title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-muted">{shortDesc}</p>
+        <p className="break-token mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-muted">{shortDesc}</p>
 
         {!product.is_free && (
           <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-faint">
@@ -99,7 +99,7 @@ export function ProductBanner({ path, alt, className = "" }: { path: string; alt
       src={src}
       alt={alt}
       loading="lazy"
-      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${className}`}
+      className={`h-full w-full max-w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${className}`}
     />
   );
 }

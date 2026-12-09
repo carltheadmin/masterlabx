@@ -25,11 +25,11 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
         <StatusBadge status={order.status} locale={locale} />
       </div>
 
-      <div className="grid gap-5 p-5 sm:grid-cols-[1fr_auto]">
+      <div className="grid-stack gap-5 p-5 sm:grid-cols-[1fr_auto]">
         <div>
           <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "common.product")}</p>
-          <p className="mt-1 text-[15.5px] font-semibold tracking-[-0.02em] text-white">{order.product_name || order.products?.name || "—"}</p>
-          <div className="mt-3 grid gap-2 text-[12.5px] text-muted sm:grid-cols-2">
+          <p className="break-token mt-1 text-[15.5px] font-semibold tracking-[-0.02em] text-white">{order.product_name || order.products?.name || "—"}</p>
+          <div className="mt-3 grid-stack gap-2 text-[12.5px] text-muted sm:grid-cols-2">
             <p>
               <span className="text-faint">{t(locale, "common.amount")}:</span>{" "}
               <strong className="font-semibold text-white">{formatMoney(order.amount_expected ?? order.amount_paid, order.currency as "PHP" | "USD")}</strong>
@@ -53,7 +53,7 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
           {order.status === "rejected" && order.rejection_reason && (
             <div className="mt-3 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] px-3 py-2.5">
               <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-red-300">{t(locale, "order.rejectionReason")}</p>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-red-100/90">{order.rejection_reason}</p>
+              <p className="break-token mt-1 text-[12.5px] leading-relaxed text-red-100/90">{order.rejection_reason}</p>
             </div>
           )}
 

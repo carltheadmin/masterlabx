@@ -39,7 +39,7 @@ export default async function MyProductsPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid-stack gap-3 sm:grid-cols-2">
           {products.map((item) => (
             <div key={item.id} className="card p-5">
               <div className="flex items-start justify-between gap-3">

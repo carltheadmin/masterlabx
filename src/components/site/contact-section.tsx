@@ -17,14 +17,14 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
               style={{ background: "radial-gradient(circle, rgba(122,43,240,0.32), transparent 70%)" }}
             />
           </div>
-          <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="relative grid-stack gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               {showHeading && <p className="eyebrow mb-3.5">{content.contact.eyebrow[locale]}</p>}
               <h2 className="h2 text-white">{content.contact.title[locale]}</h2>
               <p className="lede mt-4 max-w-lg">{content.contact.description[locale]}</p>
               <p className="mt-4 max-w-lg text-[12.5px] leading-relaxed text-faint">{content.contact.responseNote[locale]}</p>
             </div>
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-6">
+            <div className="grid-stack gap-3.5 sm:grid-cols-2 lg:col-span-6">
               <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
                   <MessageCircle size={16} />

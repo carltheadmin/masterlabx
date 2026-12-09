@@ -62,7 +62,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           </Link>
         </div>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid-stack gap-3">
           {(products ?? []).map((product) => {
             const banner = bannerUrl(product.banner_path);
             return (

@@ -27,7 +27,7 @@ export default async function FaqPage() {
       />
 
       <section className="section pt-12! md:pt-14!">
-        <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="container-x grid-stack gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             {faqs.length > 0 ? (
               <FaqAccordion faqs={faqs} locale={locale} groupByCategory />

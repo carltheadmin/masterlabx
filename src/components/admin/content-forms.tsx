@@ -29,7 +29,7 @@ export function BilingualField({
   return (
     <div>
       <label className="label" htmlFor={`${base}En`}>{label}</label>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid-stack gap-2 sm:grid-cols-2">
         <div>
           <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-faint">English</span>
           {textarea ? (
@@ -73,26 +73,26 @@ export function HomepageContentForm({ content }: { content: SiteContent }) {
     <form action={formAction} className="space-y-5">
       <input type="hidden" name="section" value="homepage" />
       <BilingualField label="Announcement bar" base="announcement" en={content.announcement.en} fil={content.announcement.fil} maxLength={300} />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <BilingualField label="Hero eyebrow" base="heroEyebrow" en={content.hero.eyebrow.en} fil={content.hero.eyebrow.fil} maxLength={120} />
         <BilingualField label="Highlighted heading words" base="heroTitleHighlight" en={content.hero.titleHighlight.en} fil={content.hero.titleHighlight.fil} maxLength={160} />
       </div>
       <BilingualField label="Hero heading (before the highlighted words)" base="heroTitleTop" en={content.hero.titleTop.en} fil={content.hero.titleTop.fil} maxLength={160} />
       <BilingualField label="Hero description" base="heroDescription" en={content.hero.description.en} fil={content.hero.description.fil} textarea maxLength={800} />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid-stack gap-4 md:grid-cols-3">
         <BilingualField label="Primary button" base="heroPrimary" en={content.hero.primaryLabel.en} fil={content.hero.primaryLabel.fil} maxLength={60} />
         <BilingualField label="Secondary button" base="heroSecondary" en={content.hero.secondaryLabel.en} fil={content.hero.secondaryLabel.fil} maxLength={60} />
         <BilingualField label="Included list title" base="heroIncludedTitle" en={content.hero.includedTitle.en} fil={content.hero.includedTitle.fil} maxLength={120} />
       </div>
       <div className="rounded-xl border border-line bg-ink-2 p-4">
         <h3 className="text-[12.5px] font-semibold text-white">Featured and latest sections</h3>
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
+        <div className="mt-3 grid-stack gap-4 md:grid-cols-2">
           <BilingualField label="Featured eyebrow" base="featuredEyebrow" en={content.featured.eyebrow.en} fil={content.featured.eyebrow.fil} maxLength={80} />
           <BilingualField label="Featured heading" base="featuredTitle" en={content.featured.title.en} fil={content.featured.title.fil} maxLength={160} />
           <BilingualField label="Featured description" base="featuredDescription" en={content.featured.description.en} fil={content.featured.description.fil} textarea maxLength={400} />
           <BilingualField label="Latest description" base="latestDescription" en={content.latest.description.en} fil={content.latest.description.fil} textarea maxLength={400} />
         </div>
-        <div className="mt-3 grid gap-4 md:grid-cols-3">
+        <div className="mt-3 grid-stack gap-4 md:grid-cols-3">
           <BilingualField label="Latest eyebrow" base="latestEyebrow" en={content.latest.eyebrow.en} fil={content.latest.eyebrow.fil} maxLength={80} />
           <BilingualField label="Latest heading" base="latestTitle" en={content.latest.title.en} fil={content.latest.title.fil} maxLength={160} />
           <div>
@@ -118,7 +118,7 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="section" value="trust" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <div>
           <label className="label" htmlFor="ordersValue">Orders milestone</label>
           <input id="ordersValue" name="ordersValue" defaultValue={content.trust.ordersValue} maxLength={40} className="field" />
@@ -140,7 +140,7 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
             <input type="radio" name="ratingMode" value="confirmed" defaultChecked={content.trust.ratingMode === "confirmed"} className="h-3.5 w-3.5 accent-[#7028E8]" /> Show confirmed rating
           </label>
         </div>
-        <div className="mt-3 grid gap-4 md:grid-cols-3">
+        <div className="mt-3 grid-stack gap-4 md:grid-cols-3">
           <div>
             <label className="label" htmlFor="ratingValue">Rating value (e.g. 4.5)</label>
             <input id="ratingValue" name="ratingValue" defaultValue={content.trust.ratingValue} maxLength={10} className="field" placeholder="4.5" />
@@ -154,7 +154,7 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <div>
           <label className="label" htmlFor="verificationValue">Verification value</label>
           <input id="verificationValue" name="verificationValue" defaultValue={content.trust.verificationValue} maxLength={40} className="field" />
@@ -177,7 +177,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
   return (
     <form action={formAction} className="space-y-5">
       <input type="hidden" name="section" value="how-it-works" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <BilingualField label="How It Works heading" base="howTitle" en={content.howItWorks.title.en} fil={content.howItWorks.title.fil} maxLength={160} />
         <BilingualField label="How It Works intro" base="howDescription" en={content.howItWorks.description.en} fil={content.howItWorks.description.fil} textarea maxLength={500} />
       </div>
@@ -206,7 +206,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
       </div>
       <div className="space-y-3">
         <h3 className="text-[12.5px] font-semibold text-white">Bonus section</h3>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid-stack gap-4 md:grid-cols-2">
           <BilingualField label="Bonus heading" base="bonusTitle" en={content.bonuses.title.en} fil={content.bonuses.title.fil} maxLength={160} />
           <BilingualField label="Bonus intro" base="bonusDescription" en={content.bonuses.description.en} fil={content.bonuses.description.fil} textarea maxLength={500} />
         </div>
@@ -232,7 +232,7 @@ export function ContactContentForm({ content }: { content: SiteContent }) {
       <BilingualField label="Homepage contact heading" base="contactTitle" en={content.contact.title.en} fil={content.contact.title.fil} maxLength={160} />
       <BilingualField label="Homepage contact description" base="contactDescription" en={content.contact.description.en} fil={content.contact.description.fil} textarea maxLength={500} />
       <BilingualField label="Support response note" base="contactNote" en={content.contact.responseNote.en} fil={content.contact.responseNote.fil} textarea maxLength={400} />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <BilingualField label="Contact page heading" base="contactPageTitle" en={content.contactPage.title.en} fil={content.contactPage.title.fil} maxLength={160} />
         <BilingualField label="Contact page intro" base="contactPageDescription" en={content.contactPage.description.en} fil={content.contactPage.description.fil} textarea maxLength={500} />
         <BilingualField label="Discord card body" base="contactDiscordBody" en={content.contactPage.discordBody.en} fil={content.contactPage.discordBody.fil} textarea maxLength={400} />
@@ -251,7 +251,7 @@ export function LegalContentForm({ content }: { content: SiteContent }) {
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="section" value="legal" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid-stack gap-4 md:grid-cols-2">
         <div>
           <label className="label" htmlFor="businessName">Registered business name</label>
           <input id="businessName" name="businessName" defaultValue={content.legal.businessName} maxLength={160} className="field" />

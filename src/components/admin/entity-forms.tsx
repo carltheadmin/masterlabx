@@ -95,7 +95,7 @@ function CategoryForm({ category, onDone }: { category: Category | null; onDone:
       </div>
       <Notice state={state} />
       {category && <input type="hidden" name="id" value={category.id} />}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid-stack gap-3 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="nameEn">Name (English) *</label>
           <input id="nameEn" name="nameEn" required defaultValue={category?.name_en ?? ""} className="field" />
@@ -184,7 +184,7 @@ function FaqForm({ faq, onDone }: { faq: Faq | null; onDone: () => void }) {
       </div>
       <Notice state={state} />
       {faq && <input type="hidden" name="id" value={faq.id} />}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid-stack gap-3 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="categoryEn">Category (English) *</label>
           <input id="categoryEn" name="categoryEn" required defaultValue={faq?.category_en ?? "General"} className="field" />

@@ -41,14 +41,14 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
   return (
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0 flex-1 basis-full sm:basis-auto">
           <Link href="/admin/products" className="inline-flex items-center gap-1.5 text-[11.5px] text-faint hover:text-white">
             <ArrowLeft size={12} /> Products
           </Link>
-          <h1 className="mt-1 text-[clamp(1.3rem,2.2vw,1.65rem)] text-white">
+          <h1 className="break-token mt-1 text-[clamp(1.3rem,2.2vw,1.65rem)] text-white">
             {mode === "new" ? "Add a Claude Skill" : product?.name}
           </h1>
-          <p className="mt-1 text-[12px] text-muted">
+          <p className="break-token mt-1 text-[12px] text-muted">
             {mode === "new"
               ? "Publish a new product without touching code. Save a draft as many times as you need."
               : `Editing ${product?.slug} · last updated ${product ? new Date(product.updated_at).toLocaleString() : ""}`}
@@ -87,7 +87,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
         </div>
       )}
 
-      <form id="product-form" action={formAction} className="grid gap-4 lg:grid-cols-[1fr_340px]">
+      <form id="product-form" action={formAction} className="grid-stack gap-4 lg:grid-cols-[1fr_340px]">
         {product?.id && <input type="hidden" name="id" value={product.id} />}
         <input type="hidden" name="status" value={status} />
         <input type="hidden" name="isFree" value={isFree} />
@@ -97,7 +97,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <h2 className="text-[14px] text-white">Product details</h2>
             <p className="mt-0.5 text-[11.5px] text-faint">English is required. Filipino is optional and falls back to English.</p>
             <div className="mt-4 space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid-stack gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="name">Product name (English) *</label>
                   <input
@@ -139,7 +139,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 {state.errors?.slug && <p className="error-text">{state.errors.slug}</p>}
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid-stack gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="shortDesc">Short description (English) *</label>
                   <textarea id="shortDesc" name="shortDesc" required minLength={20} maxLength={300} defaultValue={product?.short_desc ?? ""} className="field min-h-[90px]!" placeholder="One or two sentences shown on product cards." />
@@ -151,7 +151,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid-stack gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="fullDesc">Full description (English) *</label>
                   <textarea id="fullDesc" name="fullDesc" required minLength={40} maxLength={8000} defaultValue={product?.full_desc ?? ""} className="field min-h-[190px]!" placeholder="What the skill does, who it is for, and what the customer can expect." />
@@ -163,7 +163,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid-stack gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="features">Features (English)</label>
                   <textarea id="features" name="features" maxLength={2000} defaultValue={(product?.features ?? []).join("\n")} className="field min-h-[110px]!" placeholder={"One per line\nWorks with Claude Projects\nIncludes examples"} />
@@ -222,7 +222,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <p className="mt-0.5 text-[11.5px] text-faint">
               Stored in a private bucket. Never exposed publicly — delivered manually through Gmail. Paid products cannot be published without all three.
             </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid-stack gap-4 sm:grid-cols-3">
               <UploadField
                 purpose="product-skill"
                 productId={product?.id}
@@ -270,7 +270,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               <Film size={15} className="text-purple-bright" /> Public sample video
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Exactly one optional public sample per product. The private full video guide above is separate.</p>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-3 grid-stack gap-3">
               <div>
                 <label className="label" htmlFor="sampleVideoUrl">Video URL</label>
                 <input

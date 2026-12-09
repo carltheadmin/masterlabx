@@ -55,7 +55,7 @@ export function LegalShell({
       </div>
 
       <div className="container-x pb-16 pt-8 md:pb-24 md:pt-10">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid-stack gap-10 lg:grid-cols-12 lg:gap-12">
           <aside className="order-2 lg:order-1 lg:col-span-3">
             <div className="surface sticky top-[calc(var(--sticky-offset)+8px)] p-5">
               <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">

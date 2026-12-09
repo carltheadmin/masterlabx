@@ -43,7 +43,7 @@ export default async function SettingsPage() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid-stack gap-5 lg:grid-cols-2">
         <div className="card p-5">
           <h2 className="flex items-center gap-2 text-[15px] text-white">
             <MailCheck size={16} className="text-purple-bright" /> {locale === "fil" ? "Email verification" : "Email verification"}

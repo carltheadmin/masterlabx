@@ -34,7 +34,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
   const usdPrice = formatMoney(product.price_usd, "USD");
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[380px]">
         <div className="grid-bg absolute inset-0" />
         <div
@@ -53,7 +53,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
           <p className="mt-2 text-[12.5px] text-faint">{t(locale, "checkout.onePerOrder")}</p>
         </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
+        <div className="mt-8 grid-stack gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
           <div className="space-y-5">
             <section className="panel p-5 sm:p-6">
               <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "checkout.method")}</h2>

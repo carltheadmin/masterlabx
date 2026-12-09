@@ -47,7 +47,7 @@ export default async function VerificationPage() {
         {awaiting.length === 0 ? (
           <div className="surface px-5 py-10 text-center text-[12.5px] text-muted">No receipts are waiting for review.</div>
         ) : (
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="grid-stack gap-3 lg:grid-cols-2">
             {awaiting.map((order) => (
               <div key={order.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">

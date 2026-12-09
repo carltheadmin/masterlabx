@@ -19,7 +19,7 @@ export function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid-stack min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden border-r border-white/[0.06] bg-shell lg:block">
         <div
           aria-hidden

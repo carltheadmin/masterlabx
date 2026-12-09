@@ -75,11 +75,11 @@ export default async function AdminOrderPage({
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="grid-stack gap-4 lg:grid-cols-[1fr_320px]">
         <div className="space-y-4">
           <section className="card p-5">
             <h2 className="text-[13.5px] text-white">Customer & delivery</h2>
-            <dl className="mt-3 grid gap-3 text-[12px] sm:grid-cols-2">
+            <dl className="mt-3 grid-stack gap-3 text-[12px] sm:grid-cols-2">
               <div>
                 <dt className="text-faint">Customer</dt>
                 <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">

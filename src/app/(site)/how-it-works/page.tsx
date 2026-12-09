@@ -42,7 +42,7 @@ export default async function HowItWorksPage() {
       </div>
 
       <section className="section">
-        <div className="container-x grid gap-5 lg:grid-cols-2">
+        <div className="container-x grid-stack gap-5 lg:grid-cols-2">
           <div className="card card-glow p-6 sm:p-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
               <Wallet size={19} />

@@ -30,7 +30,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
         style={{ background: "radial-gradient(ellipse at center, rgba(122,43,240,0.28), transparent 70%)" }}
       />
       <div className="container-x relative">
-        <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8 md:py-16">
+        <div className="grid-stack gap-10 py-14 md:grid-cols-12 md:gap-8 md:py-16">
           <div className="md:col-span-5 lg:col-span-4">
             <Link href="/" aria-label="MasterLabX home" className="inline-flex">
               <Logo height={25} />

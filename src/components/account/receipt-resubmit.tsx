@@ -91,7 +91,7 @@ export function ReceiptResubmit({ orderId, currency, locale }: { orderId: string
         </p>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid-stack gap-3 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="resubmit-amount">
             {t(locale, "checkout.amountPaid")} ({currency})

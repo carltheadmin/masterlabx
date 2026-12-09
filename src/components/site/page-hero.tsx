@@ -37,7 +37,7 @@ export function PageHero({
         <div
           className={
             aside
-              ? "grid items-end gap-10 lg:grid-cols-12 lg:gap-14"
+              ? "grid-stack items-end gap-10 lg:grid-cols-12 lg:gap-14"
               : "max-w-3xl"
           }
         >
@@ -93,7 +93,7 @@ export function HeroFacts({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <ul className="grid gap-2.5">
+    <ul className="grid-stack gap-2.5">
       {facts.map((fact) => (
         <li
           key={fact.title}

@@ -203,7 +203,7 @@ export function StoreBrowser({
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid-stack mt-4 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} locale={locale} />
           ))}

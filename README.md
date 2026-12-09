@@ -29,10 +29,44 @@ Full architecture, security decisions and the honest verification status live in
   `.eyebrow`, `.accent`), controls (`.btn*`, `.field`, `.chip`, `.badge*`, `.table-wrap`, `.data-table`)
   and the `.grid-bg` / `.glow-line` hero treatments. New UI should compose these classes instead of
   hardcoding hex values.
-- **Responsiveness:** layouts are verified from 360px up (mobile sheet navigation, single-column stacks,
-  horizontally scrollable account tabs, sticky filters, sticky spec panels from `lg`).
+- **Responsiveness:** verified from **320px** up on every route (see *Mobile layout rules* below).
 
 ---
+
+## Mobile layout rules
+
+The storefront is audited at 320 / 360 / 390 / 414 / 768 / 1024 / 1440 px on every route. Three rules
+keep it that way, and each one exists because a phone screenshot proved the failure:
+
+1. **Never stack with a bare `grid`.** A `grid` without `grid-template-columns` gets one `auto` track,
+   which is sized to *max-content*. One unbreakable word (the owner can type a 60-character product name
+   with no spaces) then widens that track past the viewport, and every child — headings, images, cards —
+   is laid out at that width and clipped at the right edge. Use **`.grid-stack`** (it declares
+   `grid-template-columns: minmax(0, 1fr)`) and add `sm:` / `lg:` columns on top.
+2. **Break admin-entered strings.** `body`, headings and list/table text get `overflow-wrap: break-word`
+   globally; product names, taglines, descriptions, feature/benefit items, video titles and order lines
+   also carry **`.break-token`** (`overflow-wrap: anywhere`) because those come straight from the admin
+   console. Flex children that hold such text need `min-w-0` — a flex item's default `min-width: auto`
+   refuses to shrink below its min-content width.
+3. **Clip only decoration, with `clip`.** `html` has `overflow-x: clip` so the aria-hidden violet blooms
+   can bleed off the edge without the page scrolling sideways. Prefer `overflow-x-clip` over `overflow-
+   hidden` on any section holding a glow: `hidden` creates a scroll container (so `position: sticky`
+   inside it stops working), and an un-clipped wide bloom widens the initial containing block, which
+   makes `window.innerWidth` and `fixed inset-x-0` bars wider than the phone. Never use either to hide a
+   layout bug — content overflow must be fixed at the source.
+
+Verify a change with the regression fixture and the audit:
+
+```bash
+npm run build
+QA_FIXTURE=1 npx next start -p 3000      # /qa-fixture renders every surface with hostile content
+node scripts/audit-mobile.mjs            # every route × 7 widths, reports each element outside the viewport
+```
+
+`/qa-fixture` and `/qa-fixture/admin` render the real components with a 63-character unbroken product
+name, tagline, description, list item, video title, category, FAQ and profile name. They answer **404**
+unless `QA_FIXTURE=1` is set, so they ship inert. The audit needs a Chromium binary
+(`puppeteer-core` + `@sparticuz/chromium`); it is a manual QA tool and is not part of `npm test`.
 
 ## Quick start
 

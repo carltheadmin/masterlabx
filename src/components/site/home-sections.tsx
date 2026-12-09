@@ -45,7 +45,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
       </div>
 
       <div className="container-x relative">
-        <div className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+        <div className="grid-stack items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
           <div className="lg:col-span-7">
             <p className="eyebrow animate-rise mb-5">{content.hero.eyebrow[locale]}</p>
             <h1 className="h1 animate-rise text-white" style={{ animationDelay: "60ms" }}>
@@ -282,7 +282,7 @@ export function FeaturedProducts({
             </Link>
           }
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid-stack mt-10 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.length > 0 ? (
             products.map((product) => <ProductCard key={product.id} product={product} locale={locale} />)
           ) : (
@@ -319,7 +319,7 @@ export function LatestProducts({
             </Link>
           }
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid-stack mt-10 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.length > 0 ? (
             products.map((product) => <ProductCard key={product.id} product={product} locale={locale} />)
           ) : (
@@ -350,7 +350,7 @@ export function TrendingNiches({
           title={content.categories.title[locale]}
           description={content.categories.description[locale]}
         />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid-stack mt-10 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categories.length > 0 ? (
             categories.map((category) => (
               <Link
@@ -359,7 +359,7 @@ export function TrendingNiches({
                 className="group card-hover flex items-start justify-between gap-4 overflow-hidden rounded-2xl border border-line bg-card p-5"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-[family-name:var(--font-display)] text-[14.5px] font-semibold tracking-[-0.02em] text-white">
+                  <p className="break-token font-[family-name:var(--font-display)] text-[14.5px] font-semibold tracking-[-0.02em] text-white">
                     {locale === "fil" && category.name_fil ? category.name_fil : category.name_en}
                   </p>
                   <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-faint">
@@ -398,7 +398,7 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
   return (
     <section className="section border-y border-white/[0.06] bg-ink-2">
       <div className="container-x">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid-stack items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-offset)+12px)]">
             <p className="eyebrow mb-3.5">{content.bonuses.eyebrow[locale]}</p>
             <h2 className="h2 text-white">{content.bonuses.title[locale]}</h2>
@@ -410,7 +410,7 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
               </span>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid-stack gap-4 sm:grid-cols-2 lg:col-span-7">
             {content.bonuses.items.map((item, index) => (
               <div key={item.number} className="card relative overflow-hidden p-6">
                 <span
@@ -499,7 +499,7 @@ export function WhyChooseUs({ locale, content }: { locale: Locale; content: Site
           title={content.why.title[locale]}
           description={content.why.description[locale]}
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid-stack mt-10 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {content.why.items.map((item, index) => {
             const Icon = icons[index % icons.length];
             return (
@@ -521,7 +521,7 @@ export function WhyChooseUs({ locale, content }: { locale: Locale; content: Site
 export function FaqPreview({ locale, content, faqs }: { locale: Locale; content: SiteContent; faqs: Faq[] }) {
   return (
     <section className="section">
-      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="container-x grid-stack gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-3.5">{content.faqPreview.eyebrow[locale]}</p>
           <h2 className="h2 text-white">{content.faqPreview.title[locale]}</h2>
