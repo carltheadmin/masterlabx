@@ -260,7 +260,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 hiddenName="videoGuideUpload"
               />
             </div>
-            <p className="mt-3 rounded-lg border border-line bg-[#0b0910] px-3 py-2 text-[11px] leading-relaxed text-faint">
+            <p className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">
               A large video may not fit file limits. Keep the delivered guide within 50 MB, or upload a PDF guide with a private link that only you email manually. Never put a Google Drive link on the public product page.
             </p>
           </section>
@@ -423,7 +423,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
           <section className="card p-5">
             <h2 className="text-[14px] text-white">Live preview</h2>
-            <div className="mt-3 overflow-hidden rounded-xl border border-line bg-[#0d0b13]">
+            <div className="mt-3 overflow-hidden rounded-xl border border-line bg-panel">
               <div className="aspect-video w-full bg-[#0a0810]">
                 {banner?.publicUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element

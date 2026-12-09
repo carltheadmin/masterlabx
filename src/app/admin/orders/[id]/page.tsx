@@ -124,7 +124,7 @@ export default async function AdminOrderPage({
             <p className="mt-0.5 text-[11px] text-faint">Signed links expire in 15 minutes and are never shown to customers.</p>
             <div className="mt-3 space-y-2">
               {privateFiles.map((file) => (
-                <div key={file.label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-[#0b0910] px-3 py-2">
+                <div key={file.label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2">
                   <span className="text-[12px] text-white">{file.label}</span>
                   {file.url ? (
                     <a href={file.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
@@ -149,7 +149,7 @@ export default async function AdminOrderPage({
                 {receipts.map((receipt) => {
                   const url = receiptUrls.find((item) => item.id === receipt.id)?.url;
                   return (
-                    <div key={receipt.id} className="rounded-xl border border-line bg-[#0b0910] px-3.5 py-3">
+                    <div key={receipt.id} className="rounded-xl border border-line bg-ink-2 px-3.5 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-[12px] font-semibold text-white">{receipt.file_name || "receipt"}</p>
                         <span className={`badge ${receipt.status === "approved" ? "badge-success" : receipt.status === "rejected" ? "badge-danger" : "badge-warn"}`}>

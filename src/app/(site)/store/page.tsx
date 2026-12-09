@@ -3,6 +3,7 @@ import { getLocale } from "@/lib/locale";
 import { getCategories, getPublishedProducts } from "@/lib/data";
 import { getSiteContent } from "@/lib/settings";
 import { StoreBrowser } from "@/components/site/store-browser";
+import { HeroFacts, PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
   title: "Store",
@@ -22,28 +23,23 @@ export default async function StorePage({ searchParams }: { searchParams: Search
     : "newest";
 
   return (
-    <div className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full opacity-40 blur-[110px]"
-        style={{ background: "radial-gradient(ellipse, rgba(112,40,232,0.22), transparent 70%)" }}
+    <>
+      <PageHero
+        eyebrow={locale === "fil" ? "Tindahan ng MasterLabX" : "MasterLabX Store"}
+        title={content.store.title[locale]}
+        description={content.store.description[locale]}
+        aside={<HeroFacts locale={locale} />}
       />
-      <div className="container-x relative py-12 md:py-16">
-        <div className="max-w-2xl">
-          <p className="eyebrow mb-3">MasterLabX Store</p>
-          <h1 className="h1 text-white">{content.store.title[locale]}</h1>
-          <p className="lede mt-4">{content.store.description[locale]}</p>
-        </div>
-        <div className="mt-10">
-          <StoreBrowser
-            products={products}
-            categories={categories}
-            locale={locale}
-            initialCategory={initialCategory}
-            initialSort={initialSort}
-          />
-        </div>
+
+      <div className="container-x py-8 md:py-10">
+        <StoreBrowser
+          products={products}
+          categories={categories}
+          locale={locale}
+          initialCategory={initialCategory}
+          initialSort={initialSort}
+        />
       </div>
-    </div>
+    </>
   );
 }

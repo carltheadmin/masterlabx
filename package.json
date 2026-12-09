@@ -17,8 +17,8 @@
   },
   "license": "ISC",
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.4",
     "clsx": "^2.1.1",

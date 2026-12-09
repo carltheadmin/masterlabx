@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight, LayoutDashboard, UserRound } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Menu, Sparkles, UserRound, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
-import type { SiteContent } from "@/lib/types";
+import { Logo } from "@/components/site/logo";
+import { LanguageSwitcher } from "@/components/site/language-switcher";
 
 type Props = {
   locale: Locale;
@@ -38,6 +39,7 @@ const navItems = [
 export function SiteHeader({ locale, authenticated, isAdmin, labels, announcement }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
@@ -50,21 +52,49 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
     };
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="border-b border-line/70 bg-[#08070c]/90 backdrop-blur-xl">
+      {/* Announcement strip */}
+      <div className="hidden border-b border-white/[0.06] bg-[#07060b] lg:block">
+        <div className="container-x flex h-[38px] items-center justify-between gap-6">
+          <p className="flex min-w-0 items-center gap-2 text-[11.5px] text-muted">
+            <Sparkles size={12} className="shrink-0 text-purple-bright" aria-hidden />
+            <span className="truncate">{announcement[locale]}</span>
+          </p>
+          <div className="flex shrink-0 items-center gap-4">
+            <a
+              href="/how-it-works"
+              className="text-[11px] font-medium text-faint transition-colors hover:text-white"
+            >
+              {locale === "fil" ? "Paano mag-order" : "How ordering works"}
+            </a>
+            <LanguageSwitcher locale={locale} />
+          </div>
+        </div>
+      </div>
+
+      {/* Main bar */}
+      <div
+        className={`border-b transition-colors duration-300 ${
+          scrolled
+            ? "border-white/[0.08] bg-[#060509]/85 backdrop-blur-xl"
+            : "border-white/[0.05] bg-[#060509]/60 backdrop-blur-md"
+        }`}
+      >
         <div className="container-x">
-          <div className="flex h-[72px] items-center justify-between gap-4">
-            <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="MasterLabX home">
-              <img
-                src="/brand/masterlabx-wordmark.png"
-                alt="MasterLabX"
-                width={1188}
-                height={330}
-                className="h-[40px] w-auto sm:h-[44px]"
-              />
+          <div className="flex h-[64px] items-center justify-between gap-4 lg:h-[76px]">
+            <Link href="/" className="group flex shrink-0 items-center" aria-label="MasterLabX home">
+              <Logo height={19} priority className="transition-opacity group-hover:opacity-85 sm:hidden" />
+              <Logo height={23} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
             </Link>
 
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
@@ -81,16 +111,16 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
               ))}
             </nav>
 
-            <div className="hidden items-center gap-2.5 lg:flex">
+            <div className="hidden items-center gap-2 lg:flex">
               {authenticated ? (
                 <>
                   {isAdmin && (
                     <Link href="/admin" className="btn btn-ghost btn-sm" title={labels.admin}>
-                      <LayoutDashboard size={15} /> {labels.admin}
+                      <LayoutDashboard size={14} /> {labels.admin}
                     </Link>
                   )}
                   <Link href="/account" className="btn btn-secondary btn-sm">
-                    <UserRound size={15} /> {labels.account}
+                    <UserRound size={14} /> {labels.account}
                   </Link>
                 </>
               ) : (
@@ -99,16 +129,16 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
                     {labels.login}
                   </Link>
                   <Link href="/register" className="btn btn-primary btn-sm">
-                    {labels.signup} <ArrowUpRight size={14} />
+                    {labels.signup} <ArrowUpRight size={13} />
                   </Link>
                 </>
               )}
             </div>
 
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-1.5 lg:hidden">
               {!authenticated && (
-                <Link href="/login" className="btn btn-ghost btn-sm">
-                  {labels.login}
+                <Link href="/register" className="btn btn-primary btn-sm">
+                  {labels.signup}
                 </Link>
               )}
               <button
@@ -127,42 +157,64 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       </div>
 
       {open && (
-        <div id="mobile-nav" className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-[#070609]/98 backdrop-blur-xl lg:hidden">
+        <div
+          id="mobile-nav"
+          className="fixed inset-x-0 bottom-0 top-[64px] z-40 overflow-y-auto border-t border-white/[0.06] bg-[#060509]/[0.98] backdrop-blur-xl lg:hidden"
+        >
           <div className="container-x flex min-h-full flex-col py-6">
             <nav className="flex flex-col" aria-label="Mobile">
               {navItems.map((item) => (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="flex items-center justify-between border-b border-line/70 py-4 font-[family-name:var(--font-display)] text-[19px] font-semibold text-white"
+                  className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
+                  aria-current={isActive(item.href) ? "page" : undefined}
                 >
-                  {labels[item.key]}
-                  <ArrowUpRight size={17} className="text-faint" />
+                  <span className={isActive(item.href) ? "text-lilac" : undefined}>{labels[item.key]}</span>
+                  <ArrowUpRight size={16} className="text-faint" />
                 </Link>
               ))}
               <Link
                 href={authenticated ? "/account" : "/login"}
-                className="flex items-center justify-between border-b border-line/70 py-4 font-[family-name:var(--font-display)] text-[19px] font-semibold text-white"
+                className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
               >
                 {authenticated ? labels.account : labels.login}
-                <ArrowUpRight size={17} className="text-faint" />
+                <ArrowUpRight size={16} className="text-faint" />
               </Link>
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="flex items-center justify-between border-b border-line/70 py-4 font-[family-name:var(--font-display)] text-[19px] font-semibold text-white"
+                  className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
                 >
                   {labels.admin}
-                  <ArrowUpRight size={17} className="text-faint" />
+                  <ArrowUpRight size={16} className="text-faint" />
                 </Link>
               )}
             </nav>
-            {!authenticated && (
-              <Link href="/register" className="btn btn-primary btn-lg mt-7 w-full">
-                {labels.signup} <ArrowUpRight size={16} />
-              </Link>
-            )}
-            <p className="mt-auto pt-8 text-[12.5px] leading-relaxed text-faint">{announcement[locale]}</p>
+
+            <div className="mt-6 flex flex-col gap-3">
+              {!authenticated ? (
+                <>
+                  <Link href="/register" className="btn btn-primary btn-lg w-full">
+                    {labels.signup} <ArrowUpRight size={15} />
+                  </Link>
+                  <Link href="/login" className="btn btn-secondary btn-lg w-full">
+                    {labels.login}
+                  </Link>
+                </>
+              ) : (
+                <Link href="/account" className="btn btn-secondary btn-lg w-full">
+                  {labels.account}
+                </Link>
+              )}
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-line bg-ink-2 px-3.5 py-3">
+              <span className="text-[10.5px] uppercase tracking-[0.16em] text-faint">Language</span>
+              <LanguageSwitcher locale={locale} />
+            </div>
+
+            <p className="mt-auto pt-8 text-[11.5px] leading-relaxed text-faint">{announcement[locale]}</p>
           </div>
         </div>
       )}

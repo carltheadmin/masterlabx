@@ -81,7 +81,7 @@ export function SecuritySettings({ locale, email }: { locale: Locale; email: str
     <form action={formAction}>
       <input type="hidden" name="email" value={email} />
       {state.message && (
-        <p className="mb-3 rounded-lg border border-line bg-[#0b0910] px-3 py-2 text-[11.5px] leading-relaxed text-lilac" role="status">
+        <p className="mb-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11.5px] leading-relaxed text-lilac" role="status">
           {state.message}
         </p>
       )}

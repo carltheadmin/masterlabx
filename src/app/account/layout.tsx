@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import { AccountNav } from "@/components/account/account-nav";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { signOutAction } from "@/lib/actions/auth";
+import { Logo } from "@/components/site/logo";
 
 export const dynamic = "force-dynamic";
 
@@ -20,11 +21,11 @@ export default async function AccountLayout({ children }: { children: React.Reac
 
   return (
     <div className="min-h-screen bg-ink">
-      <header className="border-b border-line/70 bg-[#08070c]/95 backdrop-blur">
-        <div className="container-x flex h-[68px] items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-shell/90 backdrop-blur-xl">
+        <div className="container-x flex h-[64px] items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" aria-label="MasterLabX home">
-              <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-[34px] w-auto" />
+              <Logo height={18} />
             </Link>
             <span className="hidden h-5 w-px bg-line sm:block" />
             <span className="hidden text-[12px] font-medium text-muted sm:block">{t(locale, "account.title")}</span>

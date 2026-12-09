@@ -61,7 +61,7 @@ export default async function AdminOverviewPage() {
             className={`card card-hover p-4 ${stat.highlight ? "border-[rgba(251,191,36,0.4)]!" : ""}`}
           >
             <div className="flex items-center justify-between">
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-[#0e0c14] ${stat.highlight ? "text-amber-300" : "text-purple-bright"}`}>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated ${stat.highlight ? "text-amber-300" : "text-purple-bright"}`}>
                 <stat.icon size={15} />
               </span>
               <ArrowRight size={12} className="text-faint" />

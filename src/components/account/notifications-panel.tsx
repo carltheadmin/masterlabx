@@ -42,11 +42,11 @@ export function NotificationsPanel({
         <div
           key={item.id}
           className={`rounded-xl border px-4 py-3.5 transition-colors ${
-            item.read ? "border-line bg-card" : "border-[#3c3152] bg-[#15111f]"
+            item.read ? "border-line bg-card" : "border-line-strong bg-elevated"
           }`}
         >
           <div className="flex items-start gap-3">
-            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-[#0e0c14] text-faint" : "bg-[rgba(112,40,232,0.16)] text-lilac"}`}>
+            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-elevated text-faint" : "bg-[rgba(112,40,232,0.16)] text-lilac"}`}>
               <Bell size={13} />
             </span>
             <div className="min-w-0 flex-1">

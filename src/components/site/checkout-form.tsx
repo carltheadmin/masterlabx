@@ -61,7 +61,7 @@ export function CheckoutForm({
           <label
             key={method.id}
             className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 transition-colors ${
-              selected === method.id ? "border-purple-bright bg-[rgba(112,40,232,0.1)]" : "border-line bg-[#0b0910] hover:border-[#3f3454]"
+              selected === method.id ? "border-purple-bright bg-[rgba(112,40,232,0.1)]" : "border-line bg-ink-2 hover:border-line-strong"
             }`}
           >
             <input
@@ -89,11 +89,11 @@ export function CheckoutForm({
           <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{active.instructions}</p>
 
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg border border-line bg-[#0f0c16] px-3 py-2">
+            <div className="rounded-lg border border-line bg-elevated px-3 py-2">
               <p className="text-[10px] uppercase tracking-wider text-faint">{locale === "fil" ? "Pangalan ng account" : "Account name"}</p>
               <p className="mt-0.5 break-all text-[12.5px] font-semibold text-white">{active.accountName}</p>
             </div>
-            <div className="rounded-lg border border-line bg-[#0f0c16] px-3 py-2">
+            <div className="rounded-lg border border-line bg-elevated px-3 py-2">
               <p className="text-[10px] uppercase tracking-wider text-faint">{locale === "fil" ? "Account number" : "Account number"}</p>
               <div className="mt-0.5 flex items-center justify-between gap-2">
                 <p className="break-all text-[12.5px] font-semibold text-white">{active.accountNumber || "—"}</p>
@@ -112,7 +112,7 @@ export function CheckoutForm({
           </div>
 
           {active.qrPath && (
-            <details className="group mt-3 rounded-lg border border-line bg-[#0f0c16]">
+            <details className="group mt-3 rounded-lg border border-line bg-elevated">
               <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[12px] font-semibold text-white [&::-webkit-details-marker]:hidden">
                 {locale === "fil" ? "Ipakita ang payment QR" : "Show payment QR"}
                 <ChevronDown size={14} className="text-faint transition-transform group-open:rotate-180" />

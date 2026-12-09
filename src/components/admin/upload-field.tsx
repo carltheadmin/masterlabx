@@ -86,7 +86,7 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
       )}
 
       {currentName ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-[#0b0910] px-3 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5">
           <p className="flex min-w-0 items-center gap-2 text-[12px] text-white">
             {current ? <Check size={13} className="shrink-0 text-emerald-300" /> : <FileText size={13} className="shrink-0 text-purple-bright" />}
             <span className="truncate">{currentName}</span>
@@ -116,7 +116,7 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#3a3049] bg-[#0b0910] px-4 py-5 text-center transition-colors hover:border-purple-bright disabled:opacity-60"
+          className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line-strong bg-ink-2 px-4 py-5 text-center transition-colors hover:border-purple-bright disabled:opacity-60"
         >
           {uploading ? <Loader2 size={18} className="animate-spin text-purple-bright" /> : <UploadCloud size={18} className="text-purple-bright" />}
           <span className="text-[12px] font-semibold text-white">{uploading ? "Uploading…" : "Choose a file"}</span>

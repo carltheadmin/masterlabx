@@ -8,6 +8,30 @@ verification and manual Gmail delivery.
 
 Full architecture, security decisions and the honest verification status live in [REPORT.md](./REPORT.md).
 
+## Brand and design system
+
+- **Logo:** `public/brand/masterlabx-official-logo.png` is the owner-supplied artwork and the only brand
+  mark in the product. It is never recoloured, cropped, redrawn or placed on a hardcoded light surface.
+  Every surface renders it through `src/components/site/logo.tsx` (`Logo`, `LogoByWidth`, `LogoLockup`),
+  which scales the untouched square PNG down and positions the lockup inside a fixed-height box, so the
+  mark stays pixel-identical in the header, footer, auth screens, account area, admin console, product
+  cards, checkout and empty states. The white "Master" half of the lockup means the mark is always shown
+  on the dark ink surfaces.
+- **Icons / social cards:** `npm run assets` derives `src/app/icon.png`, `src/app/apple-icon.png`,
+  `src/app/opengraph-image.png` and `public/favicon.png` from the same PNG (cropped to the transparent
+  margin, never redrawn). Re-run it only if the source file changes; the script asserts the 900×900
+  canvas it was measured against.
+- **Type:** Plus Jakarta Sans Variable for UI and display, Instrument Serif italic for the short accent
+  phrases that echo the italic wordmark. Both are self-hosted via Fontsource, so there is no render-blocking
+  Google Fonts request.
+- **Tokens:** `src/app/globals.css` holds the whole system — ink/surface palette, one violet brand ramp
+  sampled from the logo, spacing rhythm (`.container-x`, `.section`), type scale (`.h1`, `.h2`, `.lede`,
+  `.eyebrow`, `.accent`), controls (`.btn*`, `.field`, `.chip`, `.badge*`, `.table-wrap`, `.data-table`)
+  and the `.grid-bg` / `.glow-line` hero treatments. New UI should compose these classes instead of
+  hardcoding hex values.
+- **Responsiveness:** layouts are verified from 360px up (mobile sheet navigation, single-column stacks,
+  horizontally scrollable account tabs, sticky filters, sticky spec panels from `lg`).
+
 ---
 
 ## Quick start
@@ -21,6 +45,7 @@ npm run dev                    # http://localhost:3000
 ```bash
 npm run typecheck              # tsc --noEmit
 npm test                       # node:test suite (validation, format, security, i18n)
+npm run assets                 # regenerate icons + social card from the official logo
 npm run build && npm start     # production build
 ```
 

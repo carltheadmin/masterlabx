@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/locale";
 import { getFaqs } from "@/lib/data";
 import { getSiteContent } from "@/lib/settings";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { HeroFacts, PageHero } from "@/components/site/page-hero";
 import { ContactSection } from "@/components/site/contact-section";
 
 export const metadata: Metadata = {
@@ -18,21 +19,15 @@ export default async function FaqPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line/60">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 left-1/4 h-[360px] w-[600px] rounded-full opacity-40 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(112,40,232,0.24), transparent 70%)" }}
-        />
-        <div className="container-x relative py-14 md:py-20">
-          <p className="eyebrow mb-4">FAQ</p>
-          <h1 className="h1 max-w-3xl text-white">{content.faqPage.title[locale]}</h1>
-          <p className="lede mt-5 max-w-2xl">{content.faqPage.description[locale]}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="FAQ"
+        title={content.faqPage.title[locale]}
+        description={content.faqPage.description[locale]}
+        aside={<HeroFacts locale={locale} />}
+      />
 
-      <section className="section">
-        <div className="container-x grid gap-8 lg:grid-cols-12">
+      <section className="section pt-12! md:pt-14!">
+        <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             {faqs.length > 0 ? (
               <FaqAccordion faqs={faqs} locale={locale} groupByCategory />
@@ -43,9 +38,9 @@ export default async function FaqPage() {
             )}
           </div>
           <aside className="lg:col-span-4">
-            <div className="sticky top-[132px] space-y-4">
+            <div className="space-y-3.5 lg:sticky lg:top-[calc(var(--sticky-offset)+8px)]">
               <div className="card p-5">
-                <h2 className="text-[15px] text-white">{locale === "fil" ? "Hindi nasagot ang tanong mo?" : "Still have a question?"}</h2>
+                <h2 className="text-[14px] tracking-[-0.02em] text-white">{locale === "fil" ? "Hindi nasagot ang tanong mo?" : "Still have a question?"}</h2>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                   {locale === "fil"
                     ? "Sumulat sa support o sumali sa Discord. Isama ang Order ID kung tungkol ito sa isang order."
@@ -56,7 +51,7 @@ export default async function FaqPage() {
                 </Link>
               </div>
               <div className="card p-5">
-                <h2 className="text-[15px] text-white">{locale === "fil" ? "Tungkol sa delivery" : "About delivery"}</h2>
+                <h2 className="text-[14px] tracking-[-0.02em] text-white">{locale === "fil" ? "Tungkol sa delivery" : "About delivery"}</h2>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                   {locale === "fil"
                     ? "Manu-manong ipinapadala ang produkto sa rehistradong Gmail. Tingnan ang Inbox, Spam, at Promotions bago mag-report ng missing delivery."

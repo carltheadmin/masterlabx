@@ -129,6 +129,13 @@ deployment:
   aliased to `masterlabx.vercel.app`.
 - Supabase auth URLs updated: site URL `https://masterlabx.vercel.app`, redirect allow-list covers the
   production domain, the team preview pattern, and `http://localhost:3000/**`.
+- **Visual pass (current branch, pending redeploy).** A headless Chromium (Playwright-download blocked,
+  so `@sparticuz/chromium` + the AL2023 NSS libs were used instead) was run against the production build:
+  screenshots at 320/360/390/768/1024/1440 px for the homepage, store, FAQ, how-it-works, contact, legal,
+  auth, product-detail, account-shell and admin-shell surfaces; a scripted overflow check
+  (`scrollWidth > clientWidth`) across 13 routes × 5 widths found **no horizontal overflow**; the
+  Filipino locale was captured too. That pass drove the type scale, spacing rhythm, logo sizing, sticky
+  offsets, mobile purchase bar and the empty-state layout fixes now in the branch.
 
 ---
 
@@ -136,9 +143,10 @@ deployment:
 
 These are stated plainly because they could not be exercised from here:
 
-1. **No browser-based visual QA.** No headless Chromium could be installed in the sandbox (download
-   blocked). All UI verification is server-rendered HTML, CSS-class audits, and TypeScript/build checks.
-   Layout, hover states, mobile breakpoints, and animation only exist as code — please eyeball them.
+1. **Browser-based visual QA was done with a Lambda Chromium build, not a full desktop browser.** Static
+   screenshots at seven widths plus an automated overflow audit cover layout, spacing and breakpoints;
+   hover, focus and animation states were reviewed in code only, and the screenshots were taken before
+   the final copy tweaks. A human pass in a real browser is still worth the two minutes.
 2. **No live payment leg.** There is no card processor by design — all five methods are manual
    (GCash, Maya, GoTyme, Wise, PayPal) and every one ships disabled with empty account fields. No real
    payment → receipt → approval → delivery cycle has been run end-to-end.
@@ -152,8 +160,9 @@ These are stated plainly because they could not be exercised from here:
    client ID/secret has been supplied; the button stays hidden.
 6. **Legal copy has owner placeholders** — `[Registered business name]`, `[Registered business address]`,
    `[Jurisdiction]` — plus "intended policy" wording that must be reviewed before going live.
-7. **No real products yet.** Product cards, detail pages, file delivery, updates, and the storefront SEO
-   entries have only been tested against the empty state and the type layer.
+7. **No real products yet.** Product cards and the storefront SEO entries are exercised through the empty
+   state and a temporary render-only fixture for the product detail page (removed again); file delivery,
+   product updates and admin publishing are still untested against real records.
 8. **Uploads not exercised with real 50 MB files** (network-restricted sandbox); size and signature logic
    is unit-tested, but the storage round-trip is untested.
 9. **Admin UI actions not clicked through.** Approve/reject/deliver flows are verified by code review,

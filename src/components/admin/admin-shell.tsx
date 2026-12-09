@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Logo } from "@/components/site/logo";
 import {
   Activity, Bell, ChevronLeft, CreditCard, FileQuestion, FolderTree, Globe2, LayoutDashboard, LogOut, Mail,
   Menu, Package, Settings, ShoppingCart, Users, X, BadgeCheck,
@@ -49,8 +50,10 @@ export function AdminSidebar({
     <div className="flex h-full flex-col">
       <div className="flex h-[64px] items-center justify-between border-b border-line/70 px-4">
         <Link href="/admin" className="flex items-center gap-2">
-          <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-[28px] w-auto" />
-          <span className="rounded-md border border-[#3a2f50] bg-[rgba(112,40,232,0.14)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-lilac">Admin</span>
+          <Logo height={14} />
+          <span className="rounded-md border border-purple-bright/25 bg-purple/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-lilac">
+            Admin
+          </span>
         </Link>
         <button type="button" onClick={() => setOpen(false)} className="rounded-md p-1 text-faint hover:text-white lg:hidden" aria-label="Close menu">
           <X size={18} />
@@ -60,7 +63,7 @@ export function AdminSidebar({
       <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Admin">
         {groups.map((group) => (
           <div key={group.title} className="mb-5">
-            <p className="px-2.5 pb-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#6b6379]">{group.title}</p>
+            <p className="px-2.5 pb-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-faint/80">{group.title}</p>
             <ul className="space-y-0.5">
               {group.keys.map((key) => {
                 const item = items.find((entry) => entry.icon === key);
@@ -73,11 +76,11 @@ export function AdminSidebar({
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors ${
-                        active ? "bg-[rgba(112,40,232,0.16)] text-white" : "text-muted hover:bg-[#14111d] hover:text-white"
+                        active ? "bg-purple/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon size={15} className={active ? "text-lilac" : "text-[#7a7189]"} /> {item.label}
+                        <Icon size={15} className={active ? "text-lilac" : "text-faint"} /> {item.label}
                       </span>
                       {item.badge ? <span className="rounded-full bg-purple px-1.5 text-[10px] font-bold text-white">{item.badge}</span> : null}
                     </Link>
@@ -91,11 +94,11 @@ export function AdminSidebar({
 
       <div className="border-t border-line/70 p-3">
         <p className="truncate px-2 text-[11px] text-faint">{adminEmail}</p>
-        <Link href={storeUrl} className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-[#14111d] hover:text-white">
+        <Link href={storeUrl} className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-white">
           <ChevronLeft size={13} /> {storeUrl === "/store" ? "Back to store" : "View store"}
         </Link>
         <form action="/logout" method="post">
-          <button type="submit" className="mt-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-[#14111d] hover:text-white">
+          <button type="submit" className="mt-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-white">
             <LogOut size={13} /> Sign out
           </button>
         </form>
@@ -105,9 +108,9 @@ export function AdminSidebar({
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-line/70 bg-[#08070c] px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line/70 bg-shell/95 px-4 py-3 backdrop-blur-xl lg:hidden">
         <Link href="/admin" className="flex items-center gap-2">
-          <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-[26px] w-auto" />
+          <Logo height={14} />
           <span className="text-[9px] font-bold uppercase tracking-wider text-lilac">Admin</span>
         </Link>
         <button type="button" onClick={() => setOpen(true)} className="btn btn-secondary btn-sm px-2.5!" aria-label="Open admin menu">
@@ -115,12 +118,12 @@ export function AdminSidebar({
         </button>
       </div>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[236px] border-r border-line/70 bg-[#08070c] lg:block">{Nav}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[236px] border-r border-line/70 bg-shell lg:block">{Nav}</aside>
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" className="absolute inset-0 bg-black/70" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-[280px] border-r border-line bg-[#08070c]">{Nav}</div>
+          <div className="absolute inset-y-0 left-0 w-[280px] border-r border-line bg-shell">{Nav}</div>
         </div>
       )}
     </>

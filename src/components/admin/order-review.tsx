@@ -20,7 +20,7 @@ export function ApproveRejectControls({
 
   if (!canReview || !receiptId) {
     return (
-      <p className="rounded-lg border border-line bg-[#0b0910] px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
+      <p className="rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
         This order is not awaiting receipt review. Approve and reject controls appear only for a submitted receipt.
       </p>
     );
@@ -101,7 +101,7 @@ export function DeliveryConfirmation({
 
   if (status !== "verified") {
     return (
-      <div className="rounded-xl border border-line bg-[#0b0910] p-4">
+      <div className="rounded-xl border border-line bg-ink-2 p-4">
         <p className="text-[12.5px] font-semibold text-white">Delivery is locked</p>
         <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
           Approve the payment first. The delivery confirmation only unlocks after a receipt is verified.
@@ -129,7 +129,7 @@ export function DeliveryConfirmation({
         <ExternalLink size={12} /> Open Gmail compose
       </a>
 
-      <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#3a2f50] bg-[#0d0a14] px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
+      <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-line-strong bg-[#0d0a14] px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
         <input
           type="checkbox"
           name="confirmed"

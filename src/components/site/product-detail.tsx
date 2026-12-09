@@ -18,6 +18,7 @@ import { t } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
 import { formatMoney, productPriceLabel, toYouTubeEmbed, bannerUrl } from "@/lib/format";
 import { ProductCard } from "@/components/site/product-card";
+import { Logo } from "@/components/site/logo";
 
 export function ProductDetail({
   product,
@@ -47,30 +48,40 @@ export function ProductDetail({
 
   return (
     <div className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-0 h-[420px] w-[560px] rounded-full opacity-40 blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(112,40,232,0.25), transparent 70%)" }}
-      />
-      <div className="container-x relative py-8 md:py-12">
-        <Link href="/store" className="inline-flex items-center gap-1.5 text-[12.5px] text-faint transition-colors hover:text-white">
-          <ArrowLeft size={14} /> {t(locale, "common.backToStore")}
-        </Link>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[460px]">
+        <div className="grid-bg absolute inset-0" />
+        <div
+          className="absolute -top-40 left-1/2 h-[400px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
+          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.3), transparent 70%)" }}
+        />
+      </div>
+      <div className="container-x relative pb-28 pt-6 md:pb-20 md:pt-8 lg:pb-20">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[11.5px] text-faint">
+          <Link href="/store" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+            <ArrowLeft size={13} /> {t(locale, "common.backToStore")}
+          </Link>
+          {category && (
+            <>
+              <span className="text-white/20">/</span>
+              <span className="truncate text-muted">{category}</span>
+            </>
+          )}
+        </nav>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-line bg-[#0d0b13]">
+            <div className="group overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#0a0810] shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)]">
               {banner ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={banner} alt={product.banner_alt || title} className="aspect-video w-full object-cover" />
               ) : (
-                <div className="flex aspect-video w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(112,40,232,0.18),transparent_65%)]">
-                  <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-12 w-auto opacity-80" />
+                <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(122,43,240,0.2),transparent_65%)]">
+                  <Logo height={22} className="opacity-90" />
                 </div>
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               {category && <span className="badge badge-neutral">{category}</span>}
               {product.is_featured && <span className="badge badge-purple">{t(locale, "common.featured")}</span>}
               {product.is_new && <span className="badge badge-neutral">{t(locale, "common.new")}</span>}
@@ -82,10 +93,10 @@ export function ProductDetail({
               )}
             </div>
 
-            <h1 className="mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] text-white">{title}</h1>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">{shortDesc}</p>
+            <h1 className="mt-4 text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.038em] text-white">{title}</h1>
+            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">{shortDesc}</p>
 
-            <div className="prose-mlx mt-8 whitespace-pre-line">{fullDesc}</div>
+            <div className="prose-mlx mt-8 whitespace-pre-line border-t border-white/[0.06] pt-8">{fullDesc}</div>
 
             {(features.length > 0 || benefits.length > 0) && (
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -122,7 +133,7 @@ export function ProductDetail({
 
             {product.sample_video_url && (
               <section className="mt-10" aria-labelledby="sample-video">
-                <h2 id="sample-video" className="flex items-center gap-2 text-[18px] text-white">
+                <h2 id="sample-video" className="flex items-center gap-2 text-[17px] tracking-[-0.025em] text-white">
                   <PlayCircle size={18} className="text-purple-bright" />
                   {product.sample_video_title || (locale === "fil" ? "Public sample video" : "Public sample video")}
                 </h2>
@@ -150,7 +161,7 @@ export function ProductDetail({
               </section>
             )}
 
-            <section className="mt-10 rounded-2xl border border-line bg-[#0b0910] p-5">
+            <section className="mt-10 rounded-2xl border border-line bg-ink-2 p-5">
               <h2 className="flex items-center gap-2 text-[15px] text-white">
                 <ShieldCheck size={16} className="text-purple-bright" />
                 {locale === "fil" ? "Paano ito dumarating" : "How this is delivered"}
@@ -164,17 +175,17 @@ export function ProductDetail({
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="sticky top-[132px] space-y-4">
+            <div className="space-y-3.5 lg:sticky lg:top-[calc(var(--sticky-offset)+8px)]">
               <div className="card overflow-hidden">
-                <div className="border-b border-line/80 bg-[#15111f] px-5 py-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.price")}</p>
-                  <p className="mt-1 font-[family-name:var(--font-display)] text-[30px] font-bold leading-none text-white">{price}</p>
+                <div className="border-b border-white/[0.06] bg-white/[0.02] px-5 py-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.price")}</p>
+                  <p className="mt-1.5 font-[family-name:var(--font-display)] text-[30px] font-bold leading-none tracking-[-0.04em] text-white">{price}</p>
                   {!product.is_free && product.price_php !== null && product.price_usd > 0 && (
-                    <p className="mt-1 text-[11.5px] text-faint">USD {formatMoney(product.price_usd, "USD")}</p>
+                    <p className="mt-1.5 text-[11.5px] text-faint">USD {formatMoney(product.price_usd, "USD")}</p>
                   )}
                 </div>
                 <div className="p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lilac">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-lilac">
                     {product.is_free
                       ? locale === "fil"
                         ? "Libreng produkto"
@@ -200,7 +211,7 @@ export function ProductDetail({
                   </ul>
 
                   {product.requires_skill_note && (
-                    <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-[#0b0910] px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
+                    <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
                       <Info size={13} className="mt-0.5 shrink-0 text-purple-bright" /> {product.requires_skill_note}
                     </p>
                   )}
@@ -215,7 +226,7 @@ export function ProductDetail({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-line bg-[#0b0910] px-4 py-3.5">
+              <div className="rounded-xl border border-white/[0.07] bg-ink-2 px-4 py-3.5">
                 <p className="text-[11.5px] font-semibold text-white">
                   {locale === "fil" ? "Personal use na lisensya" : "Personal-use license"}
                 </p>
@@ -233,23 +244,38 @@ export function ProductDetail({
         </div>
 
         {related.length > 0 && (
-          <section className="mt-16 border-t border-line/70 pt-10">
+          <section className="mt-16 border-t border-white/[0.07] pt-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow mb-2">{locale === "fil" ? "Kaugnay" : "More to explore"}</p>
+                <p className="eyebrow mb-3">{locale === "fil" ? "Kaugnay" : "More to explore"}</p>
                 <h2 className="h2 text-white">{locale === "fil" ? "Iba pang Claude Skills" : "Other Claude Skills"}</h2>
               </div>
               <Link href="/store" className="btn btn-secondary btn-sm">
-                {t(locale, "common.exploreStore")} <ArrowRight size={14} />
+                {t(locale, "common.exploreStore")} <ArrowRight size={13} />
               </Link>
             </div>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} locale={locale} />
               ))}
             </div>
           </section>
         )}
+      </div>
+
+      {/* Mobile purchase bar: keeps the price and the buying action reachable at any scroll depth. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-ink/[0.94] backdrop-blur-xl lg:hidden">
+        <div className="container-x flex items-center justify-between gap-3 py-3">
+          <div className="min-w-0">
+            <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.price")}</p>
+            <p className="truncate font-[family-name:var(--font-display)] text-[18px] font-bold leading-tight tracking-[-0.03em] text-white">
+              {price}
+            </p>
+          </div>
+          <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-sm shrink-0 px-4!">
+            {product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={13} />
+          </Link>
+        </div>
       </div>
     </div>
   );

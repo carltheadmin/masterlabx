@@ -3,7 +3,7 @@ import { Mail, MessageCircle, Clock, ShieldAlert } from "lucide-react";
 import { getLocale } from "@/lib/locale";
 import { getSiteContent } from "@/lib/settings";
 import { supportEmail, discordUrl } from "@/lib/env";
-import { ContactSection } from "@/components/site/contact-section";
+import { PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,32 +17,21 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line/60">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 right-1/4 h-[360px] w-[600px] rounded-full opacity-40 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(112,40,232,0.24), transparent 70%)" }}
-        />
-        <div className="container-x relative py-14 md:py-20">
-          <p className="eyebrow mb-4">{content.contact.eyebrow[locale]}</p>
-          <h1 className="h1 max-w-3xl text-white">{page.title[locale]}</h1>
-          <p className="lede mt-5 max-w-2xl">{page.description[locale]}</p>
-        </div>
-      </section>
+      <PageHero eyebrow={content.contact.eyebrow[locale]} title={page.title[locale]} description={page.description[locale]} />
 
       <section className="section">
         <div className="container-x grid gap-5 lg:grid-cols-2">
-          <div className="card relative overflow-hidden p-7 sm:p-9">
+          <div className="card card-glow relative overflow-hidden p-7 sm:p-8">
             <div
               aria-hidden
-              className="absolute -right-16 -top-16 h-52 w-52 rounded-full opacity-60 blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%)" }}
+              className="absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-70 blur-[70px]"
+              style={{ background: "radial-gradient(circle, rgba(122,43,240,0.3), transparent 70%)" }}
             />
             <div className="relative">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(139,92,246,0.32)] bg-[rgba(112,40,232,0.12)] text-lilac">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
                 <MessageCircle size={21} />
               </span>
-              <h2 className="mt-5 text-[21px] text-white">{locale === "fil" ? "Suporta sa Discord" : "Discord Support"}</h2>
+              <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Discord" : "Discord Support"}</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{page.discordBody[locale]}</p>
               <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5">
                 {locale === "fil" ? "Sumali sa Aming Discord" : "Join Our Discord"}
@@ -51,11 +40,11 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <div className="card p-7 sm:p-9">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(139,92,246,0.32)] bg-[rgba(112,40,232,0.12)] text-lilac">
+          <div className="card card-glow p-7 sm:p-8">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
               <Mail size={21} />
             </span>
-            <h2 className="mt-5 text-[21px] text-white">{locale === "fil" ? "Suporta sa Email" : "Email Support"}</h2>
+            <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Email" : "Email Support"}</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{page.emailBody[locale]}</p>
             <a href={`mailto:${supportEmail}?subject=MasterLabX%20support%20request`} className="btn btn-secondary mt-5">
               {locale === "fil" ? "Magpadala ng Email" : "Send an Email"}
@@ -63,10 +52,10 @@ export default async function ContactPage() {
             <p className="mt-3 break-all text-[11.5px] text-faint">{supportEmail}</p>
           </div>
 
-          <div className="card p-7 sm:p-9 lg:col-span-2">
+          <div className="card p-7 sm:p-8 lg:col-span-2">
             <div className="grid gap-7 sm:grid-cols-2">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-[#0b0910] text-purple-bright">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
                   <Clock size={16} />
                 </span>
                 <div>
@@ -79,7 +68,7 @@ export default async function ContactPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-[#0b0910] text-purple-bright">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
                   <ShieldAlert size={16} />
                 </span>
                 <div>
@@ -95,8 +84,6 @@ export default async function ContactPage() {
           </div>
         </div>
       </section>
-
-      <ContactSection locale={locale} content={content} showHeading={false} />
     </>
   );
 }

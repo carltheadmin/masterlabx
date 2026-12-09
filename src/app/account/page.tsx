@@ -60,15 +60,17 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((tile) => (
-          <Link key={tile.label} href={tile.href} className="card card-hover p-4">
+          <Link key={tile.label} href={tile.href} className="card card-hover group p-4">
             <div className="flex items-center justify-between">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-[#0e0c14] text-purple-bright">
-                <tile.icon size={15} />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-purple-bright">
+                <tile.icon size={14} />
               </span>
-              <ArrowRight size={13} className="text-faint" />
+              <ArrowRight size={13} className="text-faint transition-transform group-hover:translate-x-0.5" />
             </div>
-            <p className={`mt-3 font-[family-name:var(--font-display)] text-[26px] font-bold leading-none ${tile.tone}`}>{tile.value}</p>
-            <p className="mt-1.5 text-[11.5px] text-faint">{tile.label}</p>
+            <p className={`mt-3.5 font-[family-name:var(--font-display)] text-[26px] font-bold leading-none tracking-[-0.04em] ${tile.tone}`}>
+              {tile.value}
+            </p>
+            <p className="mt-1.5 text-[11px] font-medium text-faint">{tile.label}</p>
           </Link>
         ))}
       </div>
@@ -76,7 +78,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[16px] text-white">{locale === "fil" ? "Kamakailang order" : "Recent orders"}</h2>
+            <h2 className="text-[15px] tracking-[-0.02em] text-white">{locale === "fil" ? "Kamakailang order" : "Recent orders"}</h2>
             {orders.length > 0 && (
               <Link href="/account/orders" className="text-[12px] text-lilac hover:text-white">
                 {locale === "fil" ? "Lahat" : "View all"}
@@ -105,12 +107,12 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
         <aside>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[16px] text-white">{t(locale, "account.notifications")}</h2>
+            <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "account.notifications")}</h2>
             <Link href="/account/notifications" className="text-[12px] text-lilac hover:text-white">
               {unread > 0 ? `${unread} ${t(locale, "account.unread")}` : locale === "fil" ? "Lahat" : "View all"}
             </Link>
           </div>
-          <div className="card divide-y divide-line/70">
+          <div className="card divide-y divide-white/[0.06]">
             {notifications.length === 0 ? (
               <div className="px-5 py-8 text-center">
                 <Bell size={18} className="mx-auto text-faint" />
@@ -130,8 +132,8 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
               ))
             )}
           </div>
-          <div className="mt-4 rounded-xl border border-line bg-card p-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{locale === "fil" ? "Paalala sa delivery" : "Delivery reminder"}</p>
+          <div className="mt-4 rounded-xl border border-white/[0.07] bg-[#0a0910] p-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-faint">{locale === "fil" ? "Paalala sa delivery" : "Delivery reminder"}</p>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{t(locale, "order.deliveryInstruction")}</p>
           </div>
         </aside>

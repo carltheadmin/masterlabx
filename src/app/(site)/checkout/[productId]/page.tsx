@@ -10,6 +10,7 @@ import { t } from "@/lib/i18n";
 import { bannerUrl, formatMoney } from "@/lib/format";
 import { CheckoutForm } from "@/components/site/checkout-form";
 import { createOrderAction } from "@/lib/actions/checkout";
+import { Logo } from "@/components/site/logo";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
@@ -33,15 +34,17 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
   const usdPrice = formatMoney(product.price_usd, "USD");
 
   return (
-    <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[560px] rounded-full opacity-40 blur-[110px]"
-        style={{ background: "radial-gradient(circle, rgba(112,40,232,0.2), transparent 70%)" }}
-      />
-      <div className="container-x relative py-8 md:py-12">
-        <Link href={`/product/${product.slug}`} className="inline-flex items-center gap-1.5 text-[12.5px] text-faint hover:text-white">
-          <ArrowLeft size={14} /> {t(locale, "common.back")}
+    <div className="relative overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[380px]">
+        <div className="grid-bg absolute inset-0" />
+        <div
+          className="absolute -top-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
+          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.3), transparent 70%)" }}
+        />
+      </div>
+      <div className="container-x relative pb-14 pt-6 md:pb-20 md:pt-8">
+        <Link href={`/product/${product.slug}`} className="inline-flex items-center gap-1.5 text-[11.5px] text-faint transition-colors hover:text-white">
+          <ArrowLeft size={13} /> {t(locale, "common.back")}
         </Link>
 
         <div className="mt-6">
@@ -50,10 +53,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
           <p className="mt-2 text-[12.5px] text-faint">{t(locale, "checkout.onePerOrder")}</p>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
+        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
           <div className="space-y-5">
-            <section className="card p-5">
-              <h2 className="text-[15px] text-white">{t(locale, "checkout.method")}</h2>
+            <section className="panel p-5 sm:p-6">
+              <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "checkout.method")}</h2>
               {product.is_free ? (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.06)] px-4 py-3">
                   <BadgeCheck size={15} className="mt-0.5 shrink-0 text-emerald-300" />
@@ -89,9 +92,9 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
               )}
             </section>
 
-            <section className="card p-5">
-              <h2 className="text-[15px] text-white">{t(locale, "account.delivery")}</h2>
-              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-[#0b0910] px-4 py-3">
+            <section className="panel p-5 sm:p-6">
+              <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "account.delivery")}</h2>
+              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-ink-2 px-4 py-3">
                 <Mail size={15} className="mt-0.5 shrink-0 text-purple-bright" />
                 <div>
                   <p className="text-[12px] font-semibold text-white">{auth.user.email}</p>
@@ -108,9 +111,11 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
           </div>
 
           <aside>
-            <div className="card sticky top-[132px] overflow-hidden">
-              <div className="border-b border-line/70 bg-[#15111f] px-5 py-3.5">
-                <h2 className="text-[14px] text-white">{t(locale, "checkout.summary")}</h2>
+            <div className="card overflow-hidden lg:sticky lg:top-[calc(var(--sticky-offset)+8px)]">
+              <div className="border-b border-white/[0.06] bg-white/[0.02] px-5 py-3.5">
+                <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">
+                  {t(locale, "checkout.summary")}
+                </h2>
               </div>
               <div className="p-5">
                 <div className="flex gap-3">
@@ -120,7 +125,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                       <img src={banner} alt={product.banner_alt || title} className="h-full w-full object-cover" />
                     ) : (
                       <div className="flex h-full items-center justify-center">
-                        <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-4 w-auto opacity-70" />
+                        <Logo height={11} className="opacity-85" />
                       </div>
                     )}
                   </div>
@@ -130,7 +135,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px] text-muted">
+                <div className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3 text-[12px] text-muted">
                   <p className="flex items-center gap-2">
                     <Gift size={12} className="text-purple-bright" /> {locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt"}
                   </p>
@@ -139,10 +144,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-line pt-4">
+                <div className="mt-4 border-t border-white/[0.06] pt-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[12px] text-faint">{t(locale, "common.total")}</span>
-                    <span className="font-[family-name:var(--font-display)] text-[21px] font-bold text-white">
+                    <span className="font-[family-name:var(--font-display)] text-[20px] font-bold tracking-[-0.03em] text-white">
                       {product.is_free ? t(locale, "common.free") : phpPrice ?? usdPrice}
                     </span>
                   </div>

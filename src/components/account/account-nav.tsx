@@ -18,7 +18,7 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
 
   return (
     <>
-      <nav className="flex gap-1 overflow-x-auto border-b border-line pb-2 md:hidden" aria-label="Account">
+      <nav className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-2 [scrollbar-width:none] md:hidden" aria-label="Account">
         {items.map((item) => {
           const active = pathname === item.href;
           return (
@@ -26,7 +26,7 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
               key={item.href}
               href={item.href}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[12.5px] font-semibold transition-colors ${
-                active ? "bg-[rgba(112,40,232,0.16)] text-white" : "text-muted hover:text-white"
+                active ? "bg-purple/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
               }`}
             >
               <item.icon size={14} /> {item.label}
@@ -45,7 +45,7 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
                 <Link
                   href={item.href}
                   className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition-colors ${
-                    active ? "border border-[#3a2f50] bg-[rgba(112,40,232,0.14)] text-white" : "border border-transparent text-muted hover:bg-[#14111d] hover:text-white"
+                    active ? "border border-purple-bright/25 bg-purple/14 text-white" : "border border-transparent text-muted hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">

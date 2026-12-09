@@ -135,8 +135,8 @@ export const defaultContent: SiteContent = {
   contactPage: {
     title: b("Let's Get You the Help You Need.", "Tulungan Ka Namin sa Kailangan Mo."),
     description: b("Whether you have a question about our Claude Skills, need assistance with an order, or want help with your purchase, our support team is ready to assist.", "Kung may tanong ka tungkol sa aming Claude Skill, kailangan ng tulong sa order, o gustong malaman ang tungkol sa binili, handa ang aming support team na tumulong."),
-    discordBody: b("Join the official MasterLabX Discord community for assistance and announcements.", "Sumali sa opisyal na MasterLabX Discord community para sa tulong at anunsyo."),
-    emailBody: b("For order concerns, product questions, and other inquiries, contact our official support email.", "Para sa mga usapin sa order, tanong sa produkto, at iba pang katanungan, makipag-ugnayan sa aming opisyal na support email."),
+    discordBody: b("Ask order questions, follow delivery updates, and read announcements in the official MasterLabX server.", "Magtanong tungkol sa order, sundan ang delivery updates, at basahin ang mga anunsyo sa opisyal na MasterLabX server."),
+    emailBody: b("Best for receipt problems and anything that needs a private reply. Include your Order ID so support can find it fast.", "Pinakamainam para sa problema sa resibo at anumang kailangan ng pribadong sagot. Isama ang Order ID para mabilis itong mahanap."),
   },
   footer: {
     description: b("Affordable Claude Skills for different workflows, tasks, and trending niches. Every paid purchase includes a bonus Masterprompt and a full video guide.", "Abot-kayang Claude Skills para sa iba't ibang workflow, gawain, at trending niche. Kasama sa bawat bayad na order ang bonus Masterprompt at kumpletong video guide."),

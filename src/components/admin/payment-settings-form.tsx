@@ -29,7 +29,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={method.qrPath} alt="" className="h-10 w-10 rounded-lg border border-line object-cover" />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-[#0b0910] text-[9px] font-bold text-faint">N/A</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-ink-2 text-[9px] font-bold text-faint">N/A</div>
               )}
               <div>
                 <p className="text-[13.5px] font-semibold text-white">{method.label}</p>

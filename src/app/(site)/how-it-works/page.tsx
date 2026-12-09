@@ -6,6 +6,7 @@ import { getSiteContent } from "@/lib/settings";
 import { HowItWorks } from "@/components/site/home-sections";
 import { ContactSection } from "@/components/site/contact-section";
 import { SecurityNote } from "@/components/site/home-sections";
+import { HeroFacts, PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
   title: "How It Works",
@@ -19,38 +20,34 @@ export default async function HowItWorksPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line/60">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 left-1/3 h-[380px] w-[620px] rounded-full opacity-40 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(112,40,232,0.25), transparent 70%)" }}
-        />
-        <div className="container-x relative py-14 md:py-20">
-          <p className="eyebrow mb-4">{content.howItWorks.eyebrow[locale]}</p>
-          <h1 className="h1 max-w-3xl text-white">{page.title[locale]}</h1>
-          <p className="lede mt-5 max-w-2xl">{page.description[locale]}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <PageHero
+        eyebrow={content.howItWorks.eyebrow[locale]}
+        title={page.title[locale]}
+        description={page.description[locale]}
+        actions={
+          <>
             <Link href="/store" className="btn btn-primary">
               {content.hero.primaryLabel[locale]} <ArrowRight size={15} />
             </Link>
             <Link href="/faq" className="btn btn-secondary">
               {locale === "fil" ? "Tingnan ang FAQ" : "Read the FAQ"}
             </Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        aside={<HeroFacts locale={locale} />}
+      />
 
-      <div className="border-b border-line/60">
-        <HowItWorks locale={locale} content={content} />
+      <div className="border-b border-white/[0.06]">
+        <HowItWorks locale={locale} content={content} showEyebrow={false} />
       </div>
 
       <section className="section">
         <div className="container-x grid gap-5 lg:grid-cols-2">
-          <div className="card p-6 sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.1)] text-lilac">
+          <div className="card card-glow p-6 sm:p-8">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
               <Wallet size={19} />
             </span>
-            <h2 className="mt-5 text-[20px] text-white">{page.paymentHeading[locale]}</h2>
+            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.paymentHeading[locale]}</h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{page.paymentBody[locale]}</p>
             <ul className="mt-4 space-y-2">
               {[
@@ -66,16 +63,16 @@ export default async function HowItWorksPage() {
             </ul>
           </div>
 
-          <div className="card p-6 sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.1)] text-lilac">
+          <div className="card card-glow p-6 sm:p-8">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
               <Mail size={19} />
             </span>
-            <h2 className="mt-5 text-[20px] text-white">{page.deliveryHeading[locale]}</h2>
+            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.deliveryHeading[locale]}</h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{page.deliveryBody[locale]}</p>
             <div className="mt-4">
               <SecurityNote locale={locale} />
             </div>
-            <div className="mt-4 rounded-xl border border-line bg-[#0b0910] px-4 py-3">
+            <div className="mt-4 rounded-xl border border-line bg-ink-2 px-4 py-3">
               <p className="text-[11.5px] font-semibold text-white">{locale === "fil" ? "Mga folder na dapat tingnan" : "Folders to check"}</p>
               <p className="mt-1 text-[12px] text-muted">Inbox · Spam · Promotions</p>
             </div>
@@ -83,7 +80,7 @@ export default async function HowItWorksPage() {
         </div>
 
         <div className="container-x mt-8">
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.07)] px-6 py-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-bright/25 bg-purple/[0.07] px-6 py-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-[18px] text-white">{locale === "fil" ? "Handa nang mag-order?" : "Ready to place an order?"}</h2>
               <p className="mt-1 text-[13px] text-muted">

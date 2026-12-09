@@ -84,7 +84,7 @@ export function HomepageContentForm({ content }: { content: SiteContent }) {
         <BilingualField label="Secondary button" base="heroSecondary" en={content.hero.secondaryLabel.en} fil={content.hero.secondaryLabel.fil} maxLength={60} />
         <BilingualField label="Included list title" base="heroIncludedTitle" en={content.hero.includedTitle.en} fil={content.hero.includedTitle.fil} maxLength={120} />
       </div>
-      <div className="rounded-xl border border-line bg-[#0b0910] p-4">
+      <div className="rounded-xl border border-line bg-ink-2 p-4">
         <h3 className="text-[12.5px] font-semibold text-white">Featured and latest sections</h3>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           <BilingualField label="Featured eyebrow" base="featuredEyebrow" en={content.featured.eyebrow.en} fil={content.featured.eyebrow.fil} maxLength={80} />
@@ -127,7 +127,7 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
         <BilingualField label="Orders label" base="ordersLabel" en={content.trust.ordersLabel.en} fil={content.trust.ordersLabel.fil} maxLength={120} />
       </div>
 
-      <div className="rounded-xl border border-line bg-[#0b0910] p-4">
+      <div className="rounded-xl border border-line bg-ink-2 p-4">
         <h3 className="text-[12.5px] font-semibold text-white">Customer rating</h3>
         <p className="mt-1 text-[11px] leading-relaxed text-faint">
           Only show a rating when you can support it with genuine customer feedback. It stays hidden otherwise.
@@ -184,7 +184,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
       <div className="space-y-3">
         <h3 className="text-[12.5px] font-semibold text-white">Eight ordering steps</h3>
         {content.howItWorks.steps.map((step, index) => (
-          <div key={index} className="rounded-xl border border-line bg-[#0b0910] p-3">
+          <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <p className="mb-2 text-[10.5px] font-bold uppercase tracking-wider text-lilac">Step {index + 1}</p>
             <BilingualField label={`Step ${index + 1} title`} base={`step${index}Title`} en={step.title.en} fil={step.title.fil} maxLength={120} />
             <div className="mt-2">
@@ -196,7 +196,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
       <div className="space-y-3">
         <h3 className="text-[12.5px] font-semibold text-white">Why Choose MasterLabX</h3>
         {content.why.items.map((item, index) => (
-          <div key={index} className="rounded-xl border border-line bg-[#0b0910] p-3">
+          <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <BilingualField label={`Card ${index + 1} title`} base={`why${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />
             <div className="mt-2">
               <BilingualField label={`Card ${index + 1} description`} base={`why${index}Body`} en={item.body.en} fil={item.body.fil} textarea maxLength={400} />
@@ -211,7 +211,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
           <BilingualField label="Bonus intro" base="bonusDescription" en={content.bonuses.description.en} fil={content.bonuses.description.fil} textarea maxLength={500} />
         </div>
         {content.bonuses.items.map((item, index) => (
-          <div key={item.number} className="rounded-xl border border-line bg-[#0b0910] p-3">
+          <div key={item.number} className="rounded-xl border border-line bg-ink-2 p-3">
             <BilingualField label={`Bonus ${item.number} title`} base={`bonus${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />
             <div className="mt-2">
               <BilingualField label={`Bonus ${item.number} description`} base={`bonus${index}Body`} en={item.body.en} fil={item.body.fil} textarea maxLength={500} />
@@ -273,7 +273,7 @@ export function LegalContentForm({ content }: { content: SiteContent }) {
           <input id="refundWindowNote" name="refundWindowNote" defaultValue={content.legal.refundWindowNote} maxLength={240} className="field" />
         </div>
       </div>
-      <p className="rounded-lg border border-line bg-[#0b0910] px-3 py-2 text-[11px] leading-relaxed text-faint">
+      <p className="rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">
         Leave anything you cannot verify in square brackets. These fields are placeholders, not legal advice — have a qualified professional review the final documents.
       </p>
       <SaveBar state={state} pending={pending} />

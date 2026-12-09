@@ -50,7 +50,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       </Link>
 
       <div className="card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 bg-[#15111f] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 bg-elevated px-5 py-4">
           <div>
             <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.orderId")}</p>
             <p className="mt-0.5 font-[family-name:var(--font-display)] text-[17px] font-bold text-white">{order.order_code}</p>
@@ -134,7 +134,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           </div>
 
           <aside className="space-y-3">
-            <div className="rounded-xl border border-line bg-[#0b0910] p-4">
+            <div className="rounded-xl border border-line bg-ink-2 p-4">
               <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">
                 <ReceiptText size={13} /> {locale === "fil" ? "Susunod na hakbang" : "Next step"}
               </p>
@@ -181,7 +181,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         ) : (
           <div className="mt-3 space-y-2">
             {receiptsWithUrls.map((receipt) => (
-              <div key={receipt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-[#0b0910] px-4 py-3">
+              <div key={receipt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-ink-2 px-4 py-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-2 text-[12.5px] font-semibold text-white">
                     {receipt.file_name || "receipt"}

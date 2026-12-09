@@ -19,191 +19,201 @@ import type { Category, Faq, Product, SiteContent } from "@/lib/types";
 import { EmptyProducts, ProductBanner, ProductCard } from "@/components/site/product-card";
 import { FaqAccordion, FaqPreviewFooter } from "@/components/site/faq-accordion";
 import { SectionHeading, StatCard } from "@/components/site/section";
+import { Logo } from "@/components/site/logo";
+
+const priceLabel = (product: Product, locale: Locale) => {
+  if (product.is_free) return t(locale, "common.free");
+  if (product.price_php !== null) return `₱${Number(product.price_php).toLocaleString("en-PH")}`;
+  return `$${Number(product.price_usd).toFixed(2)}`;
+};
 
 export function Hero({ locale, content, featured }: { locale: Locale; content: SiteContent; featured: Product[] }) {
   const showcase = featured.slice(0, 2);
 
   return (
-    <section className="relative overflow-hidden border-b border-line/60">
+    <section className="grid-bg relative overflow-hidden border-b border-white/[0.06]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[#050505]" />
         <div
-          className="absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full opacity-70 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(112,40,232,0.28), transparent 65%)" }}
+          className="absolute -top-52 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full opacity-[0.55] blur-[130px]"
+          style={{ background: "radial-gradient(ellipse at center, rgba(122,43,240,0.42), transparent 68%)" }}
         />
         <div
-          className="absolute -bottom-56 left-[-15%] h-[520px] w-[520px] rounded-full opacity-50 blur-[120px]"
-          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.18), transparent 65%)" }}
+          className="absolute -bottom-64 right-[-12%] h-[520px] w-[520px] rounded-full opacity-40 blur-[120px]"
+          style={{ background: "radial-gradient(circle, rgba(155,92,255,0.3), transparent 68%)" }}
         />
-        <svg className="absolute inset-x-0 bottom-0 h-[420px] w-full opacity-[0.55]" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
-          <path d="M-40 360C260 300 520 220 760 250C1010 282 1140 350 1490 300" stroke="url(#hero-line)" strokeWidth="1" />
-          <path d="M-40 400C300 330 560 260 820 292C1080 324 1200 384 1490 340" stroke="url(#hero-line-2)" strokeWidth="1" />
-          <defs>
-            <linearGradient id="hero-line" x1="0" y1="0" x2="1440" y2="0">
-              <stop stopColor="#7028E8" stopOpacity="0" />
-              <stop offset="0.45" stopColor="#8B5CF6" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#7028E8" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="hero-line-2" x1="0" y1="0" x2="1440" y2="0">
-              <stop stopColor="#7028E8" stopOpacity="0" />
-              <stop offset="0.6" stopColor="#C4B5FD" stopOpacity="0.25" />
-              <stop offset="1" stopColor="#7028E8" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
       </div>
 
       <div className="container-x relative">
-        <div className="grid items-center gap-14 py-16 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+        <div className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
           <div className="lg:col-span-7">
-            <p className="eyebrow mb-5">{content.hero.eyebrow[locale]}</p>
-            <h1 className="h1 text-white">
+            <p className="eyebrow animate-rise mb-5">{content.hero.eyebrow[locale]}</p>
+            <h1 className="h1 animate-rise text-white" style={{ animationDelay: "60ms" }}>
               {content.hero.titleTop[locale]}{" "}
-              <span className="relative inline-block text-lilac">
-                {content.hero.titleHighlight[locale]}
-                <svg aria-hidden className="absolute -bottom-2 left-0 h-3 w-full" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none">
-                  <path d="M2 9C70 3 150 2 298 6" stroke="url(#underline)" strokeWidth="2.5" strokeLinecap="round" />
-                  <defs>
-                    <linearGradient id="underline" x1="0" y1="0" x2="300" y2="0">
-                      <stop stopColor="#7028E8" />
-                      <stop offset="0.7" stopColor="#A78BFA" />
-                      <stop offset="1" stopColor="#7028E8" stopOpacity="0.2" />
-                    </linearGradient>
-                  </defs>
+              <span className="relative inline-block">
+                <span className="accent text-[1.04em] text-lilac">{content.hero.titleHighlight[locale]}</span>
+                <svg
+                  aria-hidden
+                  className="absolute -bottom-1.5 left-0 h-2.5 w-full text-purple-bright/70 sm:-bottom-2 sm:h-3"
+                  viewBox="0 0 320 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                >
+                  <path d="M2 9.5C70 3 152 2 318 6.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </span>
             </h1>
-            <p className="lede mt-6 max-w-xl">{content.hero.description[locale]}</p>
+            <p className="lede animate-rise mt-7 max-w-[34rem]" style={{ animationDelay: "120ms" }}>
+              {content.hero.description[locale]}
+            </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/store" className="btn btn-primary btn-lg">
-                {content.hero.primaryLabel[locale]} <ArrowRight size={16} />
+            <div
+              className="animate-rise mt-9 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
+              style={{ animationDelay: "180ms" }}
+            >
+              <Link href="/store" className="btn btn-primary btn-lg w-full sm:w-auto">
+                {content.hero.primaryLabel[locale]} <ArrowRight size={15} />
               </Link>
-              <Link href="/how-it-works" className="btn btn-secondary btn-lg">
+              <Link href="/how-it-works" className="btn btn-secondary btn-lg w-full sm:w-auto">
                 {content.hero.secondaryLabel[locale]}
               </Link>
             </div>
 
-            <div className="mt-10 max-w-lg">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-faint">{content.hero.includedTitle[locale]}</p>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-3">
-                {content.hero.included.map((item, index) => (
-                  <li key={index} className="flex items-start gap-2 rounded-xl border border-line/70 bg-[#0b0910]/70 px-3 py-2.5">
-                    {index === 0 ? (
-                      <FileText size={14} className="mt-0.5 shrink-0 text-purple-bright" />
-                    ) : index === 1 ? (
-                      <Gift size={14} className="mt-0.5 shrink-0 text-purple-bright" />
-                    ) : (
-                      <PlayCircle size={14} className="mt-0.5 shrink-0 text-purple-bright" />
-                    )}
-                    <span className="text-[11.5px] font-medium leading-snug text-muted">{item.title[locale]}</span>
-                  </li>
-                ))}
+            <div className="animate-rise mt-10" style={{ animationDelay: "240ms" }}>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                {content.hero.includedTitle[locale]}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {content.hero.included.map((item, index) => {
+                  const Icon = index === 0 ? FileText : index === 1 ? Gift : PlayCircle;
+                  return (
+                    <li
+                      key={index}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] py-1.5 pl-2 pr-3"
+                    >
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-purple/20 text-lilac">
+                        <Icon size={11} />
+                      </span>
+                      <span className="text-[11.5px] font-medium text-muted">{item.title[locale]}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <div className="relative mx-auto max-w-[460px]">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[440px]">
               <div
                 aria-hidden
-                className="absolute -inset-6 rounded-[32px] opacity-60 blur-2xl"
-                style={{ background: "radial-gradient(circle at 30% 20%, rgba(112,40,232,0.3), transparent 65%)" }}
+                className="absolute -inset-8 rounded-[36px] opacity-70 blur-2xl"
+                style={{ background: "radial-gradient(circle at 40% 20%, rgba(122,43,240,0.34), transparent 65%)" }}
               />
-              <div className="relative overflow-hidden rounded-[24px] border border-[#342a47] bg-[#0d0b13] shadow-[0_40px_120px_-50px_rgba(112,40,232,0.7)]">
-                <div className="flex items-center justify-between border-b border-line/80 px-4 py-3">
-                  <div className="flex items-center gap-1.5" aria-hidden>
-                    <span className="h-2 w-2 rounded-full bg-[#3a2f4c]" />
-                    <span className="h-2 w-2 rounded-full bg-[#3a2f4c]" />
-                    <span className="h-2 w-2 rounded-full bg-[#3a2f4c]" />
+              <div className="relative overflow-hidden rounded-[20px] border border-white/[0.09] bg-[#0c0a12]/90 shadow-[0_50px_120px_-60px_rgba(122,43,240,0.9)] backdrop-blur-sm">
+                <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+                  <Logo height={13} />
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-faint">
+                      Library
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                      <span className="h-1 w-1 rounded-full bg-emerald-400" />
+                      {locale === "fil" ? "Live" : "Live"}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">MasterLabX Library</span>
                 </div>
 
                 {showcase.length > 0 ? (
-                  <div className="space-y-3 p-4">
+                  <div className="space-y-2.5 p-3.5">
                     {showcase.map((product) => (
                       <Link
                         key={product.id}
                         href={`/product/${product.slug}`}
-                        className="group flex gap-3 rounded-xl border border-line/80 bg-[#121019] p-2.5 transition-colors hover:border-[#46385f]"
+                        className="group flex gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04]"
                       >
-                        <div className="relative h-[74px] w-[132px] shrink-0 overflow-hidden rounded-lg bg-[#0a0810]">
+                        <div className="relative h-[68px] w-[120px] shrink-0 overflow-hidden rounded-lg bg-[#0a0810]">
                           {product.banner_path ? (
                             <ProductBanner path={product.banner_path} alt={product.banner_alt || product.name} />
                           ) : (
                             <div className="flex h-full items-center justify-center">
-                              <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-5 w-auto opacity-60" />
+                              <Logo height={12} className="opacity-80" />
                             </div>
                           )}
                         </div>
-                        <div className="min-w-0 flex-1 py-1">
+                        <div className="min-w-0 flex-1 py-0.5">
                           <p className="truncate text-[12.5px] font-semibold text-white">
                             {locale === "fil" && product.name_fil ? product.name_fil : product.name}
                           </p>
-                          <p className="mt-0.5 flex items-center gap-1 text-[10.5px] text-faint">
-                            <Gift size={10} className="text-purple-bright" /> Masterprompt
-                            <span className="text-[#3a3247]">·</span>
-                            <Video size={10} className="text-purple-bright" /> Video guide
+                          <p className="mt-1 flex items-center gap-1 text-[10px] text-faint">
+                            <Gift size={9} className="text-purple-bright" /> Masterprompt
+                            <span className="text-white/20">·</span>
+                            <Video size={9} className="text-purple-bright" /> Video
                           </p>
-                          <p className="mt-1.5 text-[12px] font-bold text-lilac">
-                            {product.is_free
-                              ? t(locale, "common.free")
-                              : product.price_php !== null
-                                ? `₱${Number(product.price_php).toLocaleString("en-PH")}`
-                                : `$${Number(product.price_usd).toFixed(2)}`}
-                          </p>
+                          <p className="mt-1.5 text-[12.5px] font-bold text-lilac">{priceLabel(product, locale)}</p>
                         </div>
                       </Link>
                     ))}
-                    <div className="flex items-center justify-between rounded-xl border border-dashed border-[#322a40] px-3 py-2.5">
-                      <span className="text-[11px] text-faint">
-                        {locale === "fil" ? "Bagong Claude Skills bawat linggo" : "New Claude Skills added regularly"}
-                      </span>
-                      <Link href="/store" className="text-[11px] font-semibold text-lilac hover:text-white">
-                        {t(locale, "nav.store")} →
-                      </Link>
-                    </div>
+                    <Link
+                      href="/store"
+                      className="flex items-center justify-between rounded-xl border border-dashed border-white/[0.1] px-3 py-2.5 text-[11px] text-faint transition-colors hover:border-white/[0.18] hover:text-muted"
+                    >
+                      {locale === "fil" ? "Bagong Claude Skills bawat linggo" : "New Claude Skills added regularly"}
+                      <ArrowUpRight size={13} />
+                    </Link>
                   </div>
                 ) : (
-                  <div className="p-5">
-                    <div className="flex items-center gap-3">
-                      <img src="/brand/masterlabx-wordmark.png" alt="MasterLabX" className="h-8 w-auto" />
-                      <span className="badge badge-purple">Claude Skills</span>
-                    </div>
-                    <div className="mt-5 space-y-3">
+                  <div className="p-4">
+                    <div className="space-y-2">
                       {[
-                        { icon: FileText, title: locale === "fil" ? "Claude Skill file" : "Claude Skill file", body: locale === "fil" ? "Handa nang i-import sa workflow mo." : "Ready to add to your workflow." },
-                        { icon: Gift, title: "Masterprompt", body: locale === "fil" ? "Bonus na prompt, kasama sa bayad." : "Bonus prompt, included in the price." },
-                        { icon: PlayCircle, title: "Video guide", body: locale === "fil" ? "Pribadong walkthrough pagkatapos ng delivery." : "Private walkthrough after delivery." },
+                        {
+                          icon: FileText,
+                          title: "Claude Skill file",
+                          body: locale === "fil" ? "Handa nang i-import sa workflow mo." : "Ready to add to your workflow.",
+                        },
+                        {
+                          icon: Gift,
+                          title: "Masterprompt",
+                          body: locale === "fil" ? "Bonus na prompt, kasama sa bayad." : "Bonus prompt, included in the price.",
+                        },
+                        {
+                          icon: PlayCircle,
+                          title: "Full video guide",
+                          body:
+                            locale === "fil"
+                              ? "Pribadong walkthrough pagkatapos ng delivery."
+                              : "Private walkthrough after delivery.",
+                        },
                       ].map((item) => (
-                        <div key={item.title} className="flex items-start gap-3 rounded-xl border border-line/80 bg-[#121019] p-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(112,40,232,0.14)] text-purple-bright">
-                            <item.icon size={15} />
+                        <div
+                          key={item.title}
+                          className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"
+                        >
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple/15 text-lilac">
+                            <item.icon size={13} />
                           </span>
-                          <div>
-                            <p className="text-[12.5px] font-semibold text-white">{item.title}</p>
-                            <p className="text-[11px] leading-snug text-faint">{item.body}</p>
+                          <div className="min-w-0">
+                            <p className="text-[12px] font-semibold text-white">{item.title}</p>
+                            <p className="mt-0.5 text-[10.5px] leading-snug text-faint">{item.body}</p>
                           </div>
                         </div>
                       ))}
                     </div>
-                    <div className="mt-4 rounded-xl border border-dashed border-[#322a40] px-3 py-2.5 text-center">
-                      <p className="text-[11px] text-faint">
-                        {locale === "fil" ? "Nag-aantay ng unang paglalathala ng produkto." : "Waiting for the first product to be published."}
-                      </p>
-                    </div>
+                    <p className="mt-3 rounded-lg border border-dashed border-white/[0.1] px-3 py-2 text-center text-[10.5px] text-faint">
+                      {locale === "fil"
+                        ? "Nag-aantay ng unang paglalathala ng produkto."
+                        : "Waiting for the first product to be published."}
+                    </p>
                   </div>
                 )}
               </div>
 
-              <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-[#3a2f50] bg-[#0f0c16] px-4 py-3 shadow-2xl sm:block">
-                <p className="flex items-center gap-2 text-[11px] font-semibold text-white">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(52,211,153,0.14)] text-emerald-300">
-                    <BadgeCheck size={11} />
-                  </span>
+              <div className="absolute -bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/[0.1] bg-panel/95 px-3.5 py-2 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:flex">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                  <BadgeCheck size={10} />
+                </span>
+                <span className="text-[10.5px] font-semibold text-white">
                   {locale === "fil" ? "Manu-manong sinusuri ang bayad" : "Manually verified payments"}
-                </p>
+                </span>
               </div>
             </div>
           </div>
@@ -218,29 +228,47 @@ export function TrustBand({ locale, content }: { locale: Locale; content: SiteCo
   const showRating = stats.ratingMode === "confirmed" && stats.ratingValue.trim().length > 0;
 
   return (
-    <section className="border-b border-line/60 bg-[#08070c]">
-      <div className="container-x py-9">
-        <div className="grid gap-2 divide-line/60 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
-          <StatCard value={stats.ordersValue} label={stats.ordersLabel[locale]} />
-          {showRating ? (
-            <StatCard value={`${stats.ratingValue}/5`} label={stats.ratingLabel[locale]} accent />
-          ) : (
-            <StatCard
-              value={locale === "fil" ? "Hindi pa na-verify" : "Not yet verified"}
-              label={stats.ratingLabel[locale]}
-              accent
-            />
-          )}
-          <StatCard value={stats.verificationValue} label={stats.verificationLabel[locale]} />
-          <StatCard value={stats.filesValue} label={stats.filesLabel[locale]} />
+    <section className="border-b border-white/[0.06] bg-ink-2">
+      <div className="container-x py-8 md:py-10">
+        <div className="grid grid-cols-2 gap-y-7 sm:grid-cols-4 sm:divide-x sm:divide-white/[0.07]">
+          <div className="sm:pr-6">
+            <StatCard value={stats.ordersValue} label={stats.ordersLabel[locale]} />
+          </div>
+          <div className="sm:px-6">
+            {showRating ? (
+              <StatCard value={`${stats.ratingValue}/5`} label={stats.ratingLabel[locale]} accent />
+            ) : (
+              <StatCard
+                value={locale === "fil" ? "Hindi pa na-verify" : "Not yet verified"}
+                label={stats.ratingLabel[locale]}
+                accent
+              />
+            )}
+          </div>
+          <div className="sm:px-6">
+            <StatCard value={stats.verificationValue} label={stats.verificationLabel[locale]} />
+          </div>
+          <div className="sm:pl-6">
+            <StatCard value={stats.filesValue} label={stats.filesLabel[locale]} />
+          </div>
         </div>
-        <p className="mt-6 max-w-3xl text-[11.5px] leading-relaxed text-faint">{stats.note[locale]}</p>
+        <p className="mt-7 max-w-3xl border-t border-white/[0.06] pt-5 text-[11.5px] leading-relaxed text-faint">
+          {stats.note[locale]}
+        </p>
       </div>
     </section>
   );
 }
 
-export function FeaturedProducts({ locale, content, products }: { locale: Locale; content: SiteContent; products: Product[] }) {
+export function FeaturedProducts({
+  locale,
+  content,
+  products,
+}: {
+  locale: Locale;
+  content: SiteContent;
+  products: Product[];
+}) {
   return (
     <section className="section">
       <div className="container-x">
@@ -250,11 +278,11 @@ export function FeaturedProducts({ locale, content, products }: { locale: Locale
           description={content.featured.description[locale]}
           action={
             <Link href="/store" className="btn btn-secondary btn-sm">
-              {t(locale, "common.exploreStore")} <ArrowRight size={14} />
+              {t(locale, "common.exploreStore")} <ArrowRight size={12} />
             </Link>
           }
         />
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.length > 0 ? (
             products.map((product) => <ProductCard key={product.id} product={product} locale={locale} />)
           ) : (
@@ -268,10 +296,18 @@ export function FeaturedProducts({ locale, content, products }: { locale: Locale
   );
 }
 
-export function LatestProducts({ locale, content, products }: { locale: Locale; content: SiteContent; products: Product[] }) {
+export function LatestProducts({
+  locale,
+  content,
+  products,
+}: {
+  locale: Locale;
+  content: SiteContent;
+  products: Product[];
+}) {
   if (!content.latest.enabled) return null;
   return (
-    <section className="section border-y border-line/60 bg-[#08070c]">
+    <section className="section border-y border-white/[0.06] bg-ink-2">
       <div className="container-x">
         <SectionHeading
           eyebrow={content.latest.eyebrow[locale]}
@@ -279,11 +315,11 @@ export function LatestProducts({ locale, content, products }: { locale: Locale; 
           description={content.latest.description[locale]}
           action={
             <Link href="/store?sort=newest" className="btn btn-secondary btn-sm">
-              {locale === "fil" ? "Lahat ng bago" : "All latest"} <ArrowRight size={14} />
+              {locale === "fil" ? "Lahat ng bago" : "All latest"} <ArrowRight size={13} />
             </Link>
           }
         />
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.length > 0 ? (
             products.map((product) => <ProductCard key={product.id} product={product} locale={locale} />)
           ) : (
@@ -297,7 +333,15 @@ export function LatestProducts({ locale, content, products }: { locale: Locale; 
   );
 }
 
-export function TrendingNiches({ locale, content, categories }: { locale: Locale; content: SiteContent; categories: Category[] }) {
+export function TrendingNiches({
+  locale,
+  content,
+  categories,
+}: {
+  locale: Locale;
+  content: SiteContent;
+  categories: Category[];
+}) {
   return (
     <section className="section">
       <div className="container-x">
@@ -306,31 +350,33 @@ export function TrendingNiches({ locale, content, categories }: { locale: Locale
           title={content.categories.title[locale]}
           description={content.categories.description[locale]}
         />
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categories.length > 0 ? (
             categories.map((category) => (
               <Link
                 key={category.id}
                 href={`/store?category=${encodeURIComponent(category.slug)}`}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-card px-5 py-4 transition-colors hover:border-[#46385f] hover:bg-[#15121f]"
+                className="group card-hover flex items-start justify-between gap-4 overflow-hidden rounded-2xl border border-line bg-card p-5"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-[family-name:var(--font-display)] text-[15px] font-semibold text-white">
+                  <p className="truncate font-[family-name:var(--font-display)] text-[14.5px] font-semibold tracking-[-0.02em] text-white">
                     {locale === "fil" && category.name_fil ? category.name_fil : category.name_en}
                   </p>
-                  <p className="mt-0.5 line-clamp-1 text-[12px] text-faint">
-                    {locale === "fil" && category.description_fil ? category.description_fil : category.description_en}
+                  <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-faint">
+                    {locale === "fil" && category.description_fil
+                      ? category.description_fil
+                      : category.description_en}
                   </p>
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-faint transition-colors group-hover:border-purple-bright group-hover:text-lilac">
-                  <ArrowUpRight size={14} />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-faint transition-colors group-hover:border-purple-bright/60 group-hover:text-lilac">
+                  <ArrowUpRight size={13} />
                 </span>
               </Link>
             ))
           ) : (
             <div className="sm:col-span-2 lg:col-span-3">
               <div className="surface px-6 py-10 text-center">
-                <Layers className="mx-auto text-purple-bright" size={22} />
+                <Layers className="mx-auto text-purple-bright" size={20} />
                 <p className="mt-3 text-[14px] text-white">
                   {locale === "fil" ? "Wala pang naka-trending na niche" : "No trending niches selected yet"}
                 </p>
@@ -350,16 +396,16 @@ export function TrendingNiches({ locale, content, categories }: { locale: Locale
 
 export function BonusSection({ locale, content }: { locale: Locale; content: SiteContent }) {
   return (
-    <section className="section border-y border-line/60 bg-[#08070c]">
+    <section className="section border-y border-white/[0.06] bg-ink-2">
       <div className="container-x">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-3">{content.bonuses.eyebrow[locale]}</p>
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-offset)+12px)]">
+            <p className="eyebrow mb-3.5">{content.bonuses.eyebrow[locale]}</p>
             <h2 className="h2 text-white">{content.bonuses.title[locale]}</h2>
             <p className="lede mt-4">{content.bonuses.description[locale]}</p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[rgba(139,92,246,0.35)] bg-[rgba(112,40,232,0.1)] px-3.5 py-2.5">
-              <Sparkles size={14} className="text-lilac" />
-              <span className="text-[12px] font-semibold text-lilac">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-purple-bright/30 bg-purple/10 px-3.5 py-2">
+              <Sparkles size={13} className="text-lilac" />
+              <span className="text-[11.5px] font-semibold text-lilac">
                 {locale === "fil" ? "Walang dagdag na bayad" : "No extra charge"}
               </span>
             </div>
@@ -369,17 +415,19 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
               <div key={item.number} className="card relative overflow-hidden p-6">
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute -right-3 -top-6 font-[family-name:var(--font-display)] text-[92px] font-bold leading-none text-[#1c1628]"
+                  className="pointer-events-none absolute -right-2 -top-5 font-[family-name:var(--font-display)] text-[86px] font-bold leading-none text-white/[0.035]"
                 >
                   {item.number}
                 </span>
                 <div className="relative">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(139,92,246,0.32)] bg-[rgba(112,40,232,0.12)] text-lilac">
-                    {index === 0 ? <Gift size={18} /> : <PlayCircle size={18} />}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+                    {index === 0 ? <Gift size={17} /> : <PlayCircle size={17} />}
                   </span>
-                  <p className="mt-5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-purple-bright">BONUS {item.number}</p>
-                  <h3 className="mt-2 text-[18px] text-white">{item.title[locale]}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted">{item.body[locale]}</p>
+                  <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-purple-bright">
+                    Bonus {item.number}
+                  </p>
+                  <h3 className="mt-2 text-[17px] tracking-[-0.025em] text-white">{item.title[locale]}</h3>
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.body[locale]}</p>
                 </div>
               </div>
             ))}
@@ -390,34 +438,47 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
   );
 }
 
-export function HowItWorks({ locale, content, compact = false }: { locale: Locale; content: SiteContent; compact?: boolean }) {
+export function HowItWorks({
+  locale,
+  content,
+  compact = false,
+  showEyebrow = true,
+}: {
+  locale: Locale;
+  content: SiteContent;
+  compact?: boolean;
+  showEyebrow?: boolean;
+}) {
   return (
     <section className="section" id="how-it-works">
       <div className="container-x">
         <SectionHeading
-          eyebrow={content.howItWorks.eyebrow[locale]}
+          eyebrow={showEyebrow ? content.howItWorks.eyebrow[locale] : undefined}
           title={content.howItWorks.title[locale]}
           description={content.howItWorks.description[locale]}
         />
         <ol className={`mt-10 grid gap-3 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
           {content.howItWorks.steps.map((step, index) => (
-            <li key={index} className="group relative overflow-hidden rounded-2xl border border-line bg-card p-5 transition-colors hover:border-[#423552]">
+            <li
+              key={index}
+              className="group card-hover relative overflow-hidden rounded-2xl border border-line bg-card p-5"
+            >
               <div className="flex items-center justify-between">
-                <span className="font-[family-name:var(--font-display)] text-[11px] font-bold uppercase tracking-[0.16em] text-faint">
+                <span className="font-[family-name:var(--font-display)] text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
                   Step {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-[11px] font-bold text-lilac">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.09] text-[10.5px] font-bold text-lilac transition-colors group-hover:border-purple-bright/50">
                   {index + 1}
                 </span>
               </div>
-              <h3 className="mt-4 text-[14.5px] leading-snug text-white">{step.title[locale]}</h3>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{step.body[locale]}</p>
+              <h3 className="mt-4 text-[13.5px] leading-snug tracking-[-0.02em] text-white">{step.title[locale]}</h3>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{step.body[locale]}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-line bg-[#0b0910] px-4 py-3.5">
-          <ListChecks size={16} className="mt-0.5 shrink-0 text-purple-bright" />
-          <p className="text-[12px] leading-relaxed text-muted">
+        <div className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-ink-2 px-4 py-3.5">
+          <ListChecks size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+          <p className="text-[11.5px] leading-relaxed text-muted">
             {locale === "fil"
               ? "Hindi agad-agad ang delivery. Manu-manong sinusuri ang bayad at ipinapadala ang produkto sa iyong rehistradong Gmail. Tingnan ang Inbox, Spam, at Promotions."
               : "Delivery is not instant. Payments are reviewed manually, then the product is sent to your registered Gmail. Check Inbox, Spam, and Promotions."}
@@ -431,18 +492,22 @@ export function HowItWorks({ locale, content, compact = false }: { locale: Local
 export function WhyChooseUs({ locale, content }: { locale: Locale; content: SiteContent }) {
   const icons = [CircleDollarSign, Gift, Layers, ListChecks];
   return (
-    <section className="section border-y border-line/60 bg-[#08070c]">
+    <section className="section border-y border-white/[0.06] bg-ink-2">
       <div className="container-x">
-        <SectionHeading eyebrow={content.why.eyebrow[locale]} title={content.why.title[locale]} description={content.why.description[locale]} />
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading
+          eyebrow={content.why.eyebrow[locale]}
+          title={content.why.title[locale]}
+          description={content.why.description[locale]}
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {content.why.items.map((item, index) => {
             const Icon = icons[index % icons.length];
             return (
-              <div key={index} className="card card-hover p-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.1)] text-lilac">
-                  <Icon size={18} />
+              <div key={index} className="card card-hover card-glow p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/10 text-lilac">
+                  <Icon size={16} />
                 </span>
-                <h3 className="mt-4 text-[15px] text-white">{item.title[locale]}</h3>
+                <h3 className="mt-4 text-[14px] tracking-[-0.02em] text-white">{item.title[locale]}</h3>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.body[locale]}</p>
               </div>
             );
@@ -456,14 +521,19 @@ export function WhyChooseUs({ locale, content }: { locale: Locale; content: Site
 export function FaqPreview({ locale, content, faqs }: { locale: Locale; content: SiteContent; faqs: Faq[] }) {
   return (
     <section className="section">
-      <div className="container-x grid gap-8 lg:grid-cols-12">
+      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-4">
-          <p className="eyebrow mb-3">{content.faqPreview.eyebrow[locale]}</p>
+          <p className="eyebrow mb-3.5">{content.faqPreview.eyebrow[locale]}</p>
           <h2 className="h2 text-white">{content.faqPreview.title[locale]}</h2>
           <p className="lede mt-4">{content.faqPreview.description[locale]}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <FaqPreviewFooter locale={locale} />
-            <a href="https://discord.gg/JDd8y8dxzn" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <a
+              href="https://discord.gg/JDd8y8dxzn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
               Discord
             </a>
           </div>
@@ -485,15 +555,15 @@ export function FaqPreview({ locale, content, faqs }: { locale: Locale; content:
 export function SampleVideoBadge({ locale }: { locale: Locale }) {
   return (
     <span className="badge badge-info">
-      <PlayCircle size={10} /> {locale === "fil" ? "May sample video" : "Sample video"}
+      <PlayCircle size={9} /> {locale === "fil" ? "May sample video" : "Sample video"}
     </span>
   );
 }
 
 export function SecurityNote({ locale }: { locale: Locale }) {
   return (
-    <div className="flex items-start gap-2.5 rounded-xl border border-line bg-[#0b0910] px-3.5 py-3">
-      <Lock size={14} className="mt-0.5 shrink-0 text-purple-bright" />
+    <div className="flex items-start gap-2.5 rounded-xl border border-line bg-ink-2 px-3.5 py-3">
+      <Lock size={13} className="mt-0.5 shrink-0 text-purple-bright" />
       <p className="text-[11.5px] leading-relaxed text-faint">
         {locale === "fil"
           ? "Pribado ang mga product file. Ipinapadala lamang ang mga ito sa rehistradong Gmail pagkatapos ma-verify ang bayad."

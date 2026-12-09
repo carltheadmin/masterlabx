@@ -118,7 +118,7 @@ export function ReceiptResubmit({ orderId, currency, locale }: { orderId: string
         </label>
         <label
           htmlFor="resubmit-file"
-          className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#3a3049] bg-[#0b0910] px-4 py-6 text-center transition-colors hover:border-purple-bright"
+          className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-line-strong bg-ink-2 px-4 py-6 text-center transition-colors hover:border-purple-bright"
         >
           <UploadCloud size={19} className="text-purple-bright" />
           <span className="text-[12px] font-semibold text-white">{file ? file.name : locale === "fil" ? "Pumili ng file" : "Choose a file"}</span>

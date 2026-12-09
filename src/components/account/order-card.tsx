@@ -17,9 +17,9 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
   const latestReceipt = order.receipts?.[0];
   return (
     <article className="card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 bg-[#15111f] px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] bg-white/[0.02] px-5 py-3">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-[family-name:var(--font-display)] text-[13px] font-bold text-white">{order.order_code}</span>
+          <span className="font-[family-name:var(--font-display)] text-[12.5px] font-bold tracking-[-0.01em] text-white">{order.order_code}</span>
           <span className="text-[11px] text-faint">{formatDate(order.created_at, locale)}</span>
         </div>
         <StatusBadge status={order.status} locale={locale} />
@@ -28,7 +28,7 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
       <div className="grid gap-5 p-5 sm:grid-cols-[1fr_auto]">
         <div>
           <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "common.product")}</p>
-          <p className="mt-1 text-[16px] font-semibold text-white">{order.product_name || order.products?.name || "—"}</p>
+          <p className="mt-1 text-[15.5px] font-semibold tracking-[-0.02em] text-white">{order.product_name || order.products?.name || "—"}</p>
           <div className="mt-3 grid gap-2 text-[12.5px] text-muted sm:grid-cols-2">
             <p>
               <span className="text-faint">{t(locale, "common.amount")}:</span>{" "}

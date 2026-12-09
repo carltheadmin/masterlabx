@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/instrument-serif/latin-400.css";
 import "./globals.css";
 import { publicEnv } from "@/lib/env";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#060509",
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark",

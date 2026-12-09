@@ -37,7 +37,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <div className="min-h-screen bg-[#070609]">
+    <div className="min-h-screen bg-shell">
       <AdminSidebar items={items} adminEmail={auth.context.user.email} storeUrl="/store" />
       <div className="lg:pl-[236px]">
         <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>

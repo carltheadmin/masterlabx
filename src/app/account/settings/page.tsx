@@ -85,7 +85,7 @@ export default async function SettingsPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-line bg-[#0b0910] px-4 py-3">
+      <div className="rounded-xl border border-line bg-ink-2 px-4 py-3">
         <p className="text-[11.5px] leading-relaxed text-faint">
           {locale === "fil"
             ? "Hindi kailanman hihingi ang MasterLabX ng password, OTP, o bayad sa labas ng website. I-report ang kahina-hinalang mensahe sa official.masterlabx@gmail.com."
