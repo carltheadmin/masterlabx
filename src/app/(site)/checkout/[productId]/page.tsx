@@ -56,7 +56,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
               <h2 className="text-[15px] tracking-[-0.02em] text-white">
                 {product.is_free
                   ? locale === "fil" ? "I-claim ang libreng produkto" : "Claim this free product"
-                  : t(locale, "checkout.method")}
+                  : locale === "fil" ? "Kumpletuhin ang order" : "Complete your order"}
               </h2>
               {product.is_free && (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.06)] px-4 py-3">
@@ -100,7 +100,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
               <h2 className="text-[15px] tracking-[-0.02em] text-white">
                 {locale === "fil" ? "Paano ito gumagana" : "How this works"}
               </h2>
-              <ol className="mt-3 space-y-2.5">
+              <ol className="mt-3 list-none space-y-2.5 pl-0">
                 {[
                   {
                     en: "Fill in your name and Gmail, then pay with the method above.",
