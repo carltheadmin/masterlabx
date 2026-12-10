@@ -113,6 +113,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "The receipt record could not be saved." }, { status: 500 });
   }
 
+  // Supersede the previous receipts first: the new one is already `pending`, so
+  // running this after the insert would immediately mark the fresh receipt as
+  // superseded and the admin would review a receipt the customer cannot see.
+  await admin
+    .from("receipts")
+    .update({ status: "superseded" })
+    .eq("order_id", order.id)
+    .eq("status", "pending")
+    .neq("id", receipt.id);
+
   await admin
     .from("orders")
     .update({
@@ -123,16 +133,10 @@ export async function POST(request: NextRequest) {
       paid_on: parsed.data.paidOn,
       receipt_path: path,
       rejection_reason: null,
+      declined_at: null,
+      admin_message: null,
     })
     .eq("id", order.id);
-
-  // Any previous pending receipt is superseded but never deleted.
-  await admin
-    .from("receipts")
-    .update({ status: "superseded" })
-    .eq("order_id", order.id)
-    .eq("status", "pending")
-    .neq("id", receipt.id);
 
   await addOrderEvent({
     orderId: order.id,
