@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, Clock, Copy, Mail, ShieldAlert
 import { getLocale } from "@/lib/locale";
 import { getSiteContent } from "@/lib/settings";
 import { getTrackedOrder, PAYMENT_LABELS, publicStatusLabel } from "@/lib/orders";
+import { supabaseAdminConfigured } from "@/lib/supabase/admin";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { ReceiptResubmit } from "@/components/account/receipt-resubmit";
 import { Logo } from "@/components/site/logo";
@@ -25,6 +26,7 @@ export default async function TrackOrderPage({
   const { code } = await params;
   const { t: token, new: isNew } = await searchParams;
   const [locale, content] = await Promise.all([getLocale(), getSiteContent()]);
+  if (!supabaseAdminConfigured()) return <InvalidLink locale={locale} />;
   const order = await getTrackedOrder(code, token ?? null);
 
   if (!order) return <InvalidLink locale={locale} />;

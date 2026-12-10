@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Bell, CheckCircle2, Clock3, MailCheck, Package, ShoppingBag, XCircle } from "lucide-react";
+import { AlertCircle, ArrowRight, Bell, CheckCircle2, Clock3, MailCheck, Package, ShoppingBag, XCircle } from "lucide-react";
 import { getAuthContext } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
-import { getMyNotifications, getMyOrders } from "@/lib/data";
+import { getMyNotifications, getMyOrdersWithStatus } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { formatDate } from "@/lib/format";
 import { OrderCard } from "@/components/account/order-card";
@@ -14,7 +14,10 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
   const auth = await getAuthContext();
   if (!auth) return null;
   const locale = await getLocale();
-  const [orders, notifications] = await Promise.all([getMyOrders(auth.user.id), getMyNotifications(auth.user.id, 5)]);
+  const [{ orders, error: ordersError }, notifications] = await Promise.all([
+    getMyOrdersWithStatus(auth.user.id, auth.user.email),
+    getMyNotifications(auth.user.id, 5),
+  ]);
 
   const delivered = orders.filter((order) => order.status === "delivered").length;
   const pending = orders.filter((order) => ["pending", "receipt_submitted"].includes(order.status)).length;
@@ -37,6 +40,18 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
             {locale === "fil"
               ? "Aktibo na ang account mo. Pumili ng Claude Skill sa tindahan para mag-order."
               : "Your account is active. Pick a Claude Skill in the store to place your first order."}
+          </p>
+        </div>
+      )}
+
+      {ordersError && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3">
+          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-300" />
+          <p className="break-words text-[12px] leading-relaxed text-red-100/90">
+            {locale === "fil"
+              ? "Hindi makuha ngayon ang mga order — hindi ito nangangahulugang wala kang order."
+              : "Orders could not be loaded just now — this does not mean you have none."}
+            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-200/70">{ordersError}</span>
           </p>
         </div>
       )}

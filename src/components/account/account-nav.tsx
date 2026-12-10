@@ -16,16 +16,20 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
     { href: "/account/settings", label: t(locale, "account.settings"), icon: Settings },
   ];
 
+  // "/account" must match exactly, but nested pages like /account/orders/<id>
+  // should still highlight "My Orders".
+  const isActive = (href: string) => (href === "/account" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
+
   return (
     <>
-      <nav className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-2 [scrollbar-width:none] md:hidden" aria-label="Account">
+      <nav className="-mx-1 flex flex-wrap gap-1 px-1 pb-2 md:hidden" aria-label="Account">
         {items.map((item) => {
-          const active = pathname === item.href;
+          const active = isActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[12.5px] font-semibold transition-colors ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-semibold transition-colors ${
                 active ? "bg-purple/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
               }`}
             >
@@ -39,7 +43,7 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
       <nav className="hidden md:block" aria-label="Account">
         <ul className="space-y-1">
           {items.map((item) => {
-            const active = pathname === item.href;
+            const active = isActive(item.href);
             return (
               <li key={item.href}>
                 <Link

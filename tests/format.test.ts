@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatBytes, isValidSampleVideoUrl, productPriceLabel, slugify, toYouTubeEmbed, orderStatusTone, formatMoney } from "../src/lib/format";
+import { formatBytes, isDirectVideoUrl, isValidSampleVideoUrl, productPriceLabel, slugify, toYouTubeEmbed, orderStatusTone, formatMoney } from "../src/lib/format";
 
 test("slugify normalises names", () => {
   assert.equal(slugify("Viral Caption Engine!"), "viral-caption-engine");
@@ -49,4 +49,15 @@ test("order status tones map to distinct badges", () => {
   assert.equal(orderStatusTone("receipt_submitted"), "info");
   assert.equal(orderStatusTone("pending"), "warn");
   assert.equal(orderStatusTone("unknown"), "neutral");
+});
+
+test("uploaded sample video wins over a pasted link", () => {
+  // Direct file links are the only things the inline player can stream.
+  assert.equal(isDirectVideoUrl("https://cdn.example.com/demo.mp4"), true);
+  assert.equal(isDirectVideoUrl("https://cdn.example.com/demo.mp4?token=1"), true);
+  assert.equal(isDirectVideoUrl("https://cdn.example.com/demo.webm#t=1"), true);
+  assert.equal(isDirectVideoUrl("https://www.youtube.com/watch?v=abc123"), false);
+  assert.equal(isDirectVideoUrl("https://vimeo.com/123456"), false);
+  assert.equal(isDirectVideoUrl(""), false);
+  assert.equal(isDirectVideoUrl(null), false);
 });

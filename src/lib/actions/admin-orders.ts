@@ -8,6 +8,22 @@ import { approvalMessageSchema, declineReasonSchema, deliverySchema, fieldErrors
 import { addOrderEvent, notifyUser } from "@/lib/orders";
 import type { FormState } from "@/lib/actions/auth";
 
+/**
+ * Looks up the account that should receive an in-app notification for a guest
+ * order. Guest orders have no user_id, so without this the customer never saw
+ * "Payment approved" unless they happened to keep the tracking link.
+ */
+async function profileIdForEmails(...emails: (string | null | undefined)[]): Promise<string | null> {
+  const candidates = emails.map((email) => email?.trim().toLowerCase()).filter((email): email is string => Boolean(email));
+  if (!candidates.length) return null;
+  const admin = createSupabaseAdminClient();
+  for (const email of candidates) {
+    const { data } = await admin.from("profiles").select("id").ilike("email", email).maybeSingle();
+    if (data?.id) return data.id as string;
+  }
+  return null;
+}
+
 function refreshOrder(orderId: string) {
   revalidatePath("/admin");
   revalidatePath("/admin/orders");
@@ -45,7 +61,7 @@ export async function approvePaymentAction(_prev: FormState | undefined, formDat
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,order_code,user_id,status,amount_paid,amount_expected,currency,current_receipt_id,customer_name,customer_email")
+    .select("id,order_code,user_id,account_email,status,amount_paid,amount_expected,currency,current_receipt_id,customer_name,customer_email")
     .eq("id", orderId)
     .maybeSingle();
 
@@ -89,9 +105,10 @@ export async function approvePaymentAction(_prev: FormState | undefined, formDat
     },
   });
 
-  if (order.user_id) {
+  const notifyId = order.user_id ?? (await profileIdForEmails(order.account_email, order.customer_email));
+  if (notifyId) {
     await notifyUser({
-      userId: order.user_id,
+      userId: notifyId,
       title: "Payment approved",
       body: parsedMessage.data,
       titleFil: "Aprubado ang bayad",
@@ -141,7 +158,7 @@ export async function declineReceiptAction(_prev: FormState | undefined, formDat
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,order_code,user_id,status,current_receipt_id,customer_name")
+    .select("id,order_code,user_id,account_email,status,current_receipt_id,customer_name,customer_email")
     .eq("id", orderId)
     .maybeSingle();
   if (!order) return { ok: false, message: "Order not found." };
@@ -184,9 +201,10 @@ export async function declineReceiptAction(_prev: FormState | undefined, formDat
     detail: { receipt_id: order.current_receipt_id, reason: parsedReason.data },
   });
 
-  if (order.user_id) {
+  const declineNotifyId = order.user_id ?? (await profileIdForEmails(order.account_email, order.customer_email));
+  if (declineNotifyId) {
     await notifyUser({
-      userId: order.user_id,
+      userId: declineNotifyId,
       title: "Payment could not be verified",
       body: parsedReason.data,
       titleFil: "Hindi ma-verify ang bayad",
@@ -225,7 +243,7 @@ export async function markDeliveredAction(_prev: FormState | undefined, formData
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
     .from("orders")
-    .select("id,order_code,user_id,status,customer_email,product_name")
+    .select("id,order_code,user_id,account_email,status,customer_email,product_name")
     .eq("id", parsed.data.orderId)
     .maybeSingle();
   if (!order) return { ok: false, message: "Order not found." };
@@ -253,8 +271,9 @@ export async function markDeliveredAction(_prev: FormState | undefined, formData
     detail: { delivered_at: deliveredAt, delivered_by: auth.context.user.id, email: order.customer_email, note: parsed.data.deliveryNote ?? "" },
   });
 
-  await notifyUser({
-    userId: order.user_id,
+  const deliveredNotifyId = order.user_id ?? (await profileIdForEmails(order.account_email, order.customer_email));
+  if (deliveredNotifyId) await notifyUser({
+    userId: deliveredNotifyId,
     title: "Product delivered",
     body: `Your order ${order.order_code} for ${order.product_name} was sent to ${order.customer_email}. Check Inbox, Spam, and Promotions.`,
     titleFil: "Naihatid ang produkto",

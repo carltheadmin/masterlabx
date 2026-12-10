@@ -37,6 +37,9 @@ export type Product = {
   benefits: string[];
   benefits_fil: string[];
   sample_video_url: string | null;
+  sample_video_path: string | null;
+  sample_video_mime: string | null;
+  sample_video_size: number | null;
   sample_video_title: string;
   skill_file_path: string | null;
   masterprompt_file_path: string | null;
@@ -95,6 +98,7 @@ export type Order = {
   delivery_confirmed: boolean;
   delivery_note: string | null;
   customer_email: string;
+  account_email: string | null;
   created_at: string;
   updated_at: string;
   receipts?: Receipt[];

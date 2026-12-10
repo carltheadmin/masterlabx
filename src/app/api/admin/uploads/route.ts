@@ -78,10 +78,11 @@ export async function POST(request: NextRequest) {
   }
 
   const bucket = bucketFor(purpose);
+  const isPublic = purpose === "banner" || purpose === "sample-video";
   const { error } = await admin.storage.from(bucket).upload(path, buffer, {
     contentType,
     upsert: false,
-    cacheControl: purpose === "banner" ? "public, max-age=31536000, immutable" : "private, max-age=0",
+    cacheControl: isPublic ? "public, max-age=31536000, immutable" : "private, max-age=0",
   });
   if (error) {
     return NextResponse.json({ error: "The file could not be uploaded. Please try again." }, { status: 500 });
@@ -97,10 +98,7 @@ export async function POST(request: NextRequest) {
     sizeBytes: size,
   });
 
-  const publicUrl =
-    purpose === "banner"
-      ? `${publicEnv.supabaseUrl}/storage/v1/object/public/${bucket}/${path}`
-      : null;
+  const publicUrl = isPublic ? `${publicEnv.supabaseUrl}/storage/v1/object/public/${bucket}/${path}` : null;
 
   return NextResponse.json({
     ok: true,

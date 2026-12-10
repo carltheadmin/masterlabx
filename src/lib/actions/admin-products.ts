@@ -16,15 +16,15 @@ function revalidateStore(slug?: string) {
 }
 
 async function consumeUploads(ids: string[], adminId: string) {
-  if (!ids.length) return [] as { id: string; bucket: string; path: string; original_name: string }[];
+  if (!ids.length) return [] as { id: string; bucket: string; path: string; original_name: string; mime_type: string; size_bytes: number }[];
   const admin = createSupabaseAdminClient();
   const { data } = await admin
     .from("upload_sessions")
-    .select("id,bucket,path,original_name")
+    .select("id,bucket,path,original_name,mime_type,size_bytes")
     .in("id", ids)
     .eq("user_id", adminId)
     .eq("consumed", false);
-  return (data ?? []) as { id: string; bucket: string; path: string; original_name: string }[];
+  return (data ?? []) as { id: string; bucket: string; path: string; original_name: string; mime_type: string; size_bytes: number }[];
 }
 
 export async function saveProductAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
@@ -58,15 +58,23 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     skillFiles: formData.getAll("skillUpload").filter(Boolean).slice(0, 1),
     masterpromptFiles: formData.getAll("masterpromptUpload").filter(Boolean).slice(0, 1),
     videoGuideFiles: formData.getAll("videoGuideUpload").filter(Boolean).slice(0, 1),
+    sampleVideoFiles: formData.getAll("sampleVideoUpload").filter(Boolean).slice(0, 1),
     removeBanner: formData.get("removeBanner") ?? "false",
+    // UploadField emits `${hiddenName}Removed` when the admin clears a file.
+    removeSampleVideo: formData.get("sampleVideoUploadRemoved") ?? "false",
   });
 
   if (!parsed.success) {
     return { ok: false, message: "Check the highlighted fields.", errors: fieldErrors(parsed.error) };
   }
   const data = parsed.data;
-  if (!isValidSampleVideoUrl(data.sampleVideoUrl)) {
-    return { ok: false, message: "The sample video must be a YouTube, Vimeo, or direct MP4/WebM HTTPS link.", errors: { sampleVideoUrl: "Use a YouTube, Vimeo, or direct MP4/WebM HTTPS link." } };
+  const hasSampleUpload = data.sampleVideoFiles.length > 0;
+  if (!hasSampleUpload && data.sampleVideoUrl && !isValidSampleVideoUrl(data.sampleVideoUrl)) {
+    return {
+      ok: false,
+      message: "That sample video link is not usable. Upload an MP4 instead.",
+      errors: { sampleVideoUrl: "Use a direct MP4/WebM link, or upload a video." },
+    };
   }
 
   const admin = createSupabaseAdminClient();
@@ -91,11 +99,20 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
   const skills = await consumeUploads(data.skillFiles, auth.context.user.id);
   const masterprompts = await consumeUploads(data.masterpromptFiles, auth.context.user.id);
   const videoGuides = await consumeUploads(data.videoGuideFiles, auth.context.user.id);
+  const sampleVideos = await consumeUploads(data.sampleVideoFiles, auth.context.user.id);
 
   const bannerPath = banners[0]?.path ?? (data.removeBanner === "true" ? null : (existing?.banner_path as string | null) ?? null);
   const skillPath = skills[0]?.path ?? (existing?.skill_file_path as string | null) ?? null;
   const masterpromptPath = masterprompts[0]?.path ?? (existing?.masterprompt_file_path as string | null) ?? null;
   const videoGuidePath = videoGuides[0]?.path ?? (existing?.video_guide_path as string | null) ?? null;
+
+  // The sample video is optional. An upload replaces the stored file (the old
+  // object is deleted below); removing it clears both the path and any legacy URL.
+  const sampleUpload = sampleVideos[0] ?? null;
+  const sampleVideoPath = sampleUpload?.path ?? (existing?.sample_video_path as string | null) ?? null;
+  const sampleVideoCleared = data.removeSampleVideo === "true" && !sampleUpload;
+  const finalSamplePath = sampleVideoCleared ? null : sampleVideoPath;
+  const finalSampleUrl = sampleUpload ? null : sampleVideoCleared ? null : (data.sampleVideoUrl || null);
 
   if (data.status === "published" && data.isFree !== "true" && (!skillPath || !masterpromptPath || !videoGuidePath)) {
     return {
@@ -126,7 +143,10 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     features_fil: parseLines(data.featuresFil ?? ""),
     benefits: parseLines(data.benefits ?? ""),
     benefits_fil: parseLines(data.benefitsFil ?? ""),
-    sample_video_url: data.sampleVideoUrl || null,
+    sample_video_url: finalSampleUrl,
+    sample_video_path: finalSamplePath,
+    sample_video_mime: sampleUpload?.mime_type ?? (finalSamplePath ? (existing?.sample_video_mime as string | null) ?? "video/mp4" : null),
+    sample_video_size: sampleUpload?.size_bytes ?? (finalSamplePath ? ((existing?.sample_video_size as number | null) ?? null) : null),
     sample_video_title: data.sampleVideoTitle ?? "",
     requires_skill_note: data.requiresSkillNote ?? "",
     is_featured: data.isFeatured === "true",
@@ -162,11 +182,15 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
       version: (count ?? 0) + 1,
       snapshot: payload,
     });
-    if (banners.length || skills.length || masterprompts.length || videoGuides.length) {
-      await admin
-        .from("upload_sessions")
-        .update({ consumed: true })
-        .in("id", [...banners, ...skills, ...masterprompts, ...videoGuides].map((item) => item.id));
+    const consumedIds = [...banners, ...skills, ...masterprompts, ...videoGuides, ...sampleVideos].map((item) => item.id);
+    if (consumedIds.length) {
+      await admin.from("upload_sessions").update({ consumed: true }).in("id", consumedIds);
+    }
+
+    // Replacing or removing the sample video should not leave orphaned files.
+    const previousSample = existing?.sample_video_path as string | null | undefined;
+    if (previousSample && previousSample !== finalSamplePath) {
+      await admin.storage.from("banners").remove([previousSample]);
     }
   }
 

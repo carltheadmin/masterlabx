@@ -24,16 +24,50 @@ export default async function AdminOrderPage({
   const locale = await getLocale();
   const admin = createSupabaseAdminClient();
 
-  const [{ data: order }, { data: events }] = await Promise.all([
-    admin
-      .from("orders")
-      .select("*, profiles!orders_user_id_fkey(full_name,email,country), products(name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path), receipts(*)")
-      .eq("id", id)
-      .maybeSingle(),
+  // The order row is read on its own. Embedding receipts is ambiguous (the two
+  // tables reference each other) and an optional product row should never be
+  // able to hide an order, so both are fetched deliberately.
+  const [{ data: order, error: orderError }, { data: events }] = await Promise.all([
+    admin.from("orders").select("*").eq("id", id).maybeSingle(),
     admin.from("order_events").select("id,event,actor_role,detail,created_at").eq("order_id", id).order("created_at", { ascending: true }),
   ]);
 
+  // Distinguish "this order does not exist" from "the query failed". A failed
+  // query used to render the generic 404, which hid the real cause.
+  if (orderError) {
+    console.error("[admin/orders] detail query failed:", orderError.message);
+    return (
+      <div className="card p-6">
+        <h1 className="text-[18px] text-white">This order could not be loaded</h1>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+          Reload the page. If it keeps happening, check the server log for this message:
+          <code className="mx-1 break-all rounded bg-ink-2 px-1.5 py-0.5 text-[11px] text-lilac">{orderError.message}</code>
+        </p>
+        <Link href="/admin/orders" className="btn btn-secondary btn-sm mt-4">
+          <ArrowLeft size={12} /> All orders
+        </Link>
+      </div>
+    );
+  }
   if (!order) notFound();
+
+  const [{ data: receiptsRaw }, { data: profileRow }, { data: productRow }] = await Promise.all([
+    admin.from("receipts").select("*").eq("order_id", id).order("created_at", { ascending: false }),
+    order.user_id
+      ? admin.from("profiles").select("full_name,email,country").eq("id", order.user_id).maybeSingle()
+      : Promise.resolve({ data: null }),
+    order.product_id
+      ? admin
+          .from("products")
+          .select("name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path")
+          .eq("id", order.product_id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+
+  order.receipts = receiptsRaw ?? [];
+  order.profiles = profileRow ?? null;
+  order.products = productRow ?? null;
 
   const receipts = ((order.receipts ?? []) as { id: string; file_name: string; mime_type: string; amount: number; currency: string; reference_id: string; paid_on: string; status: string; admin_note: string | null; created_at: string; file_path: string }[]).sort(
     (a, b) => (a.created_at < b.created_at ? 1 : -1)

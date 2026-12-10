@@ -175,7 +175,9 @@ export const productDraftSchema = z.object({
   skillFiles: z.array(z.string().uuid()).max(1).optional().default([]),
   masterpromptFiles: z.array(z.string().uuid()).max(1).optional().default([]),
   videoGuideFiles: z.array(z.string().uuid()).max(1).optional().default([]),
+  sampleVideoFiles: z.array(z.string().uuid()).max(1).optional().default([]),
   removeBanner: z.enum(["true", "false"]).optional().default("false"),
+  removeSampleVideo: z.enum(["true", "false"]).optional().default("false"),
 });
 
 export const faqSchema = z.object({

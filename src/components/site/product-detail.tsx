@@ -16,7 +16,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
-import { formatMoney, productPriceLabel, toYouTubeEmbed, bannerUrl } from "@/lib/format";
+import { formatMoney, productPriceLabel, sampleVideoUrl, isDirectVideoUrl, toYouTubeEmbed, bannerUrl } from "@/lib/format";
 import { ProductCard } from "@/components/site/product-card";
 import { Logo } from "@/components/site/logo";
 
@@ -43,8 +43,15 @@ export function ProductDetail({
     : null;
   const price = productPriceLabel(product, locale, t(locale, "common.free"));
   const banner = bannerUrl(product.banner_path);
-  const embed = product.sample_video_url ? toYouTubeEmbed(product.sample_video_url) : null;
-  const directVideo = product.sample_video_url && !embed ? product.sample_video_url : null;
+  // An uploaded MP4 always wins. It lives in the public `banners` bucket, so the
+  // browser can stream it directly with range requests and native controls.
+  // Same-origin endpoint: forwards Range requests so seeking works, and keeps
+  // working even if the storage host is unreachable from the viewer's network.
+  const uploadedVideo = product.sample_video_path ? `/api/public/sample-video/${product.id}` : sampleVideoUrl(null);
+  const legacyUrl = product.sample_video_url ?? null;
+  const embed = !uploadedVideo && legacyUrl ? toYouTubeEmbed(legacyUrl) : null;
+  const directVideo = uploadedVideo ?? (legacyUrl && !embed && isDirectVideoUrl(legacyUrl) ? legacyUrl : null);
+  const hasVideo = Boolean(directVideo || embed || legacyUrl);
 
   return (
     <div className="relative overflow-x-clip">
@@ -86,7 +93,7 @@ export function ProductDetail({
               {product.is_featured && <span className="badge badge-purple">{t(locale, "common.featured")}</span>}
               {product.is_new && <span className="badge badge-neutral">{t(locale, "common.new")}</span>}
               {product.is_free && <span className="badge badge-success">{t(locale, "common.free")}</span>}
-              {product.sample_video_url && (
+              {hasVideo && (
                 <span className="badge badge-info">
                   <PlayCircle size={10} /> {locale === "fil" ? "May sample video" : "Sample video"}
                 </span>
@@ -131,7 +138,7 @@ export function ProductDetail({
               </div>
             )}
 
-            {product.sample_video_url && (
+            {hasVideo && (
               <section className="mt-10" aria-labelledby="sample-video">
                 <h2 id="sample-video" className="break-token flex items-center gap-2 text-[17px] tracking-[-0.025em] text-white">
                   <PlayCircle size={18} className="text-purple-bright" />
@@ -153,8 +160,20 @@ export function ProductDetail({
                       className="aspect-video w-full"
                     />
                   ) : directVideo ? (
-                    <video controls preload="metadata" className="aspect-video w-full" src={directVideo}>
-                      <track kind="captions" />
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      controlsList="nodownload"
+                      poster={banner ?? undefined}
+                      className="aspect-video w-full bg-black"
+                      src={directVideo}
+                    >
+                      Your browser cannot play this video inline.{" "}
+                      <a href={directVideo} className="underline">
+                        Download the sample video
+                      </a>
+                      .
                     </video>
                   ) : null}
                 </div>
@@ -199,7 +218,7 @@ export function ProductDetail({
                       { icon: FileText, label: locale === "fil" ? "Ang Claude Skill file" : "The Claude Skill file" },
                       { icon: Gift, label: locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt" },
                       { icon: Video, label: locale === "fil" ? "Kumpletong video guide" : "Full video guide" },
-                      ...(product.sample_video_url
+                      ...(hasVideo
                         ? [{ icon: PlayCircle, label: locale === "fil" ? "Isang public sample video" : "One public sample video" }]
                         : []),
                     ].map((item) => (

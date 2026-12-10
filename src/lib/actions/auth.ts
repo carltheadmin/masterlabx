@@ -59,12 +59,30 @@ export async function signInAction(_prev: FormState | undefined, formData: FormD
     entity: "auth",
   });
 
+  await claimGuestOrders(supabase, parsed.data.email);
+
   const target = safeNextPath(parsed.data.next);
   if (target === "/admin") {
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user?.id ?? "").maybeSingle();
     if (profile?.role !== "admin") redirect("/account");
   }
   redirect(target);
+}
+
+/**
+ * Guest orders carry no user_id, so a customer who ordered before making an
+ * account would otherwise see an empty My Orders. The database matches their
+ * verified email to guest orders by email and links them; only orders with no
+ * owner are touched, nothing is deleted, and the RPC checks auth.uid() itself.
+ */
+async function claimGuestOrders(supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>, email: string | undefined) {
+  if (!supabase || !email) return;
+  try {
+    const { error } = await supabase.rpc("claim_guest_orders", { p_email: email });
+    if (error) console.error("[auth] claim_guest_orders failed:", error.message);
+  } catch (error) {
+    console.error("[auth] claim_guest_orders threw:", error instanceof Error ? error.message : error);
+  }
 }
 
 export async function registerAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
@@ -123,6 +141,7 @@ export async function registerAction(_prev: FormState | undefined, formData: For
   });
 
   if (data.session) {
+    await claimGuestOrders(supabase, parsed.data.email);
     redirect(safeNextPath(formData.get("next")?.toString()) === "/" ? "/account?welcome=1" : safeNextPath(formData.get("next")?.toString()));
   }
 

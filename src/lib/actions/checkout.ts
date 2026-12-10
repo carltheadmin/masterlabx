@@ -100,6 +100,10 @@ export async function placeOrderAction(_prev: FormState | undefined, formData: F
 
   const auth = await getAuthContext();
   const trackingToken = newTrackingToken();
+  // A signed-in customer always keeps the order in their history, even if they
+  // typed a different Gmail for delivery. Guests keep the address they typed.
+  const accountEmail = auth?.user.email?.trim().toLowerCase() ?? "";
+  const deliveryEmail = parsed.data.email;
 
   const { data: inserted, error } = await admin
     .from("orders")
@@ -117,7 +121,8 @@ export async function placeOrderAction(_prev: FormState | undefined, formData: F
       // Both free and paid orders queue for a manual decision; nothing auto-approves.
       status: "receipt_submitted",
       customer_name: parsed.data.fullName,
-      customer_email: parsed.data.email,
+      customer_email: deliveryEmail,
+      account_email: accountEmail || null,
       reference_id: parsed.data.referenceId || null,
       paid_on: paidOn,
       tracking_token: trackingToken,

@@ -27,7 +27,8 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     request = request.or(
       `order_code.ilike.%${query}%,customer_email.ilike.%${query}%,customer_name.ilike.%${query}%,product_name.ilike.%${query}%,reference_id.ilike.%${query}%`
     );
-  const { data: orders } = await request;
+  const { data: orders, error: ordersError } = await request;
+  if (ordersError) console.error("[admin/orders] list query failed:", ordersError.message);
 
   return (
     <div>
@@ -35,6 +36,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         title="Orders"
         description="Every order from checkout, with the name and Gmail the customer gave, their receipt, and the current review state."
       />
+
+      {ordersError && (
+        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-100/90">
+          The order list could not be loaded: <span className="font-mono text-[11px]">{ordersError.message}</span>
+        </p>
+      )}
 
       <form method="get" className="mb-3 flex flex-wrap gap-2">
         {status && <input type="hidden" name="status" value={status} />}
@@ -104,7 +111,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             ))}
             {(orders ?? []).length === 0 && (
               <tr>
-                <td colSpan={9} className="py-10 text-center text-[12px] text-muted">No orders match this filter.</td>
+                <td colSpan={9} className="py-10 text-center text-[12px] text-muted">
+                  {ordersError ? "The order list could not be loaded — reload to try again." : "No orders match this filter."}
+                </td>
               </tr>
             )}
           </tbody>

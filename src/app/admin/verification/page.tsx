@@ -14,13 +14,30 @@ export default async function VerificationPage() {
   const admin = createSupabaseAdminClient();
   const { data: orders } = await admin
     .from("orders")
-    .select("id,order_code,customer_name,customer_email,amount_expected,amount_paid,currency,status,payment_method,created_at,current_receipt_id,receipts(id,file_name,amount,currency,reference_id,paid_on,created_at,status)")
+    .select("id,order_code,customer_name,customer_email,amount_expected,amount_paid,currency,status,payment_method,created_at,current_receipt_id")
     .in("status", ["receipt_submitted", "rejected", "pending"])
     .order("created_at", { ascending: true });
 
+  // Receipts are fetched separately: embedding them here is ambiguous because
+  // orders and receipts reference each other twice.
+  const orderIds = (orders ?? []).map((order) => order.id);
+  const { data: receiptRows } = orderIds.length
+    ? await admin
+        .from("receipts")
+        .select("id,order_id,file_name,mime_type,amount,currency,reference_id,paid_on,created_at,status,file_path")
+        .in("order_id", orderIds)
+        .order("created_at", { ascending: false })
+    : { data: [] as never[] };
+  const receiptsByOrder = new Map<string, typeof receiptRows>();
+  for (const receipt of receiptRows ?? []) {
+    const list = receiptsByOrder.get(receipt.order_id) ?? [];
+    list.push(receipt);
+    receiptsByOrder.set(receipt.order_id, list);
+  }
+
   const rows = await Promise.all(
     (orders ?? []).map(async (order) => {
-      const receipts = (order.receipts ?? []) as { id: string; file_name: string; amount: number; currency: string; reference_id: string; paid_on: string; created_at: string; status: string }[];
+      const receipts = receiptsByOrder.get(order.id) ?? [];
       const latest = receipts.find((receipt) => receipt.id === order.current_receipt_id) ?? receipts[0] ?? null;
       return {
         ...order,

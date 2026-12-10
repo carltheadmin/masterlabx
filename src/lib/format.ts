@@ -60,6 +60,24 @@ export function slugify(input: string): string {
     .slice(0, 70);
 }
 
+/**
+ * Public URL for an uploaded sample video. It lives in the public `banners`
+ * bucket, so no signing is required and the browser can stream it with range
+ * requests (which is what makes seeking work in the native player).
+ */
+export function sampleVideoUrl(path: string | null | undefined): string | null {
+  if (!path) return null;
+  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
+  if (!base) return null;
+  return `${base}/storage/v1/object/public/banners/${path}`;
+}
+
+/** True when the value points at a file the browser can play inline. */
+export function isDirectVideoUrl(raw: string | null | undefined): boolean {
+  if (!raw) return false;
+  return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(raw);
+}
+
 /** Accepts YouTube/Vimeo links and direct mp4/webm files. */
 export function isValidSampleVideoUrl(raw: string): boolean {
   if (!raw) return true;

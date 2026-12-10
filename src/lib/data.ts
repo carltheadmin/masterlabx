@@ -17,11 +17,14 @@ export function normalizeProduct(row: Record<string, unknown>): Product {
     features_fil: toArray(row.features_fil),
     benefits: toArray(row.benefits),
     benefits_fil: toArray(row.benefits_fil),
+    sample_video_path: (row.sample_video_path as string | null) ?? null,
+    sample_video_mime: (row.sample_video_mime as string | null) ?? null,
+    sample_video_size: row.sample_video_size === null || row.sample_video_size === undefined ? null : Number(row.sample_video_size),
   };
 }
 
 const productColumns =
-  "id,slug,name,name_fil,short_desc,short_desc_fil,full_desc,full_desc_fil,banner_path,banner_alt,price_usd,price_php,is_free,category_id,category,features,features_fil,benefits,benefits_fil,sample_video_url,sample_video_title,is_featured,is_new,status,published_at,sales_count,requires_skill_note,created_at,updated_at,categories(name_en,name_fil,slug)";
+  "id,slug,name,name_fil,short_desc,short_desc_fil,full_desc,full_desc_fil,banner_path,banner_alt,price_usd,price_php,is_free,category_id,category,features,features_fil,benefits,benefits_fil,sample_video_url,sample_video_path,sample_video_mime,sample_video_size,sample_video_title,is_featured,is_new,status,published_at,sales_count,requires_skill_note,created_at,updated_at,categories(name_en,name_fil,slug)";
 
 export async function getPublishedProducts(): Promise<Product[]> {
   if (!supabaseConfigured) return [];
@@ -104,34 +107,125 @@ export async function getFaqs(limit?: number): Promise<Faq[]> {
   return (data ?? []) as Faq[];
 }
 
-export async function getMyOrders(userId: string): Promise<Order[]> {
-  if (!supabaseConfigured) return [];
+/**
+ * Orders and receipts point at each other in both directions
+ * (orders.current_receipt_id and receipts.order_id), so PostgREST cannot guess
+ * which relationship a `receipts(*)` embed means. It rejects the request, and
+ * because the pages ignored the error the result looked like "no orders".
+ *
+ * Rather than lean on embed-qualifier syntax, receipts are fetched with their
+ * own explicit query and attached in memory. Same for every order read below.
+ */
+async function attachReceipts<T extends { id: string }>(orders: T[]): Promise<(T & { receipts: Receipt[] })[]> {
+  if (orders.length === 0) return [];
   const supabase = await createSupabaseServerClient();
-  if (!supabase) return [];
-  const { data } = await supabase
-    .from("orders")
-    .select("*, receipts(*), products(name,slug,banner_path)")
-    .eq("user_id", userId)
+  if (!supabase) return orders.map((order) => ({ ...order, receipts: [] }));
+
+  const { data, error } = await supabase
+    .from("receipts")
+    .select("*")
+    .in("order_id", orders.map((order) => order.id))
     .order("created_at", { ascending: false });
-  return (data ?? []) as unknown as Order[];
+  if (error) console.error("[orders] receipts lookup failed:", error.message);
+
+  const byOrder = new Map<string, Receipt[]>();
+  for (const receipt of (data ?? []) as Receipt[]) {
+    const list = byOrder.get(receipt.order_id) ?? [];
+    list.push(receipt);
+    byOrder.set(receipt.order_id, list);
+  }
+  return orders.map((order) => ({ ...order, receipts: byOrder.get(order.id) ?? [] }));
 }
 
-export async function getOrderForUser(orderId: string, userId: string): Promise<Order | null> {
+/**
+ * Every order that belongs to the signed-in account.
+ *
+ * An order counts as "mine" when it points at my profile, when it was placed
+ * while signed in (orders.account_email), or when the delivery Gmail is the one
+ * I log in with (guests often type their account address at checkout). Matching
+ * on the emails is what keeps a guest order from vanishing once the customer
+ * signs in — the earlier version filtered on `user_id` alone and showed an
+ * empty history even though the order and its notification existed.
+ *
+ * The error string is returned so pages can say "we could not load your orders"
+ * instead of rendering the cheerful empty state over a failed query.
+ */
+export async function getMyOrdersWithStatus(userId: string, email?: string | null): Promise<{ orders: Order[]; error: string | null }> {
+  if (!supabaseConfigured) return { orders: [], error: null };
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { orders: [], error: null };
+
+  const filters = [`user_id.eq.${userId}`];
+  if (email) {
+    filters.push(`account_email.ilike.${email}`);
+    filters.push(`customer_email.ilike.${email}`);
+  }
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select("*, products!orders_product_id_fkey(name,slug,banner_path)")
+    .or(filters.join(","))
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("[orders] getMyOrders failed:", error.message);
+    // Never let an unsupported filter hide real orders: retry on ownership only.
+    const fallback = await supabase
+      .from("orders")
+      .select("*, products!orders_product_id_fkey(name,slug,banner_path)")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+    if (fallback.error) {
+      console.error("[orders] getMyOrders fallback failed:", fallback.error.message);
+      return { orders: [], error: fallback.error.message };
+    }
+    const rows = await attachReceipts((fallback.data ?? []) as unknown as Order[]);
+    return { orders: rows as unknown as Order[], error: error.message };
+  }
+
+  const withReceipts = await attachReceipts((data ?? []) as unknown as Order[]);
+  return { orders: withReceipts as unknown as Order[], error: null };
+}
+
+export async function getMyOrders(userId: string, email?: string | null): Promise<Order[]> {
+  return (await getMyOrdersWithStatus(userId, email)).orders;
+}
+
+export async function getOrderForUser(orderId: string, userId: string, email?: string | null): Promise<Order | null> {
   if (!supabaseConfigured) return null;
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
-  const { data } = await supabase
+  const { data: owned, error: ownedError } = await supabase
     .from("orders")
-    .select("*, receipts(*), products(name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path)")
+    .select(
+      "*, products!orders_product_id_fkey(name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path)"
+    )
     .eq("id", orderId)
     .eq("user_id", userId)
     .maybeSingle();
-  if (!data) return null;
-  const order = data as unknown as Order;
-  if (order.receipts) {
-    order.receipts.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  if (ownedError) {
+    console.error("[orders] getOrderForUser failed:", ownedError.message);
+    return null;
   }
-  return order;
+
+  let row = owned as unknown as Order | null;
+  if (!row && email) {
+    // Guest orders placed with the same Gmail belong to this account too.
+    const { data: byEmail, error: emailError } = await supabase
+      .from("orders")
+      .select(
+        "*, products!orders_product_id_fkey(name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path)"
+      )
+      .eq("id", orderId)
+      .or(`account_email.ilike.${email},customer_email.ilike.${email}`)
+      .maybeSingle();
+    if (emailError) console.error("[orders] getOrderForUser email lookup failed:", emailError.message);
+    row = (byEmail as unknown as Order | null) ?? null;
+  }
+
+  if (!row) return null;
+  const [order] = await attachReceipts([row]);
+  return order as unknown as Order;
 }
 
 export async function getDeliveredProducts(userId: string) {

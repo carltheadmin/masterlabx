@@ -30,12 +30,23 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
   const [skill, setSkill] = useState<UploadedFile | null>(null);
   const [masterprompt, setMasterprompt] = useState<UploadedFile | null>(null);
   const [videoGuide, setVideoGuide] = useState<UploadedFile | null>(null);
+  const [sampleVideo, setSampleVideo] = useState<UploadedFile | null>(null);
   const [confirmDelete, setConfirmDelete] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [deleteConfirmed, setDeleteConfirmed] = useState(false);
 
   const initialBanner = product?.banner_path
     ? { path: product.banner_path, url: bannerUrl(product.banner_path), name: product.banner_path.split("/").pop() ?? "banner" }
+    : null;
+
+  // The stored sample video lives in the public banners bucket, so its URL is
+  // deterministic and can be previewed straight away.
+  const initialSampleVideo = product?.sample_video_path
+    ? {
+        path: product.sample_video_path,
+        url: `/api/public/sample-video/${product.id}`,
+        name: product.sample_video_path.split("/").pop() ?? "sample.mp4",
+      }
     : null;
 
   return (
@@ -261,7 +272,8 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               />
             </div>
             <p className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">
-              A large video may not fit file limits. Keep the delivered guide within 50 MB, or upload a PDF guide with a private link that only you email manually. Never put a Google Drive link on the public product page.
+              Keep the delivered guide within 50 MB. The files in this section are private: they are only downloadable from this admin
+              screen with a 15-minute signed link, so nothing here is ever exposed on the public product page.
             </p>
           </section>
 
@@ -271,24 +283,45 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Exactly one optional public sample per product. The private full video guide above is separate.</p>
             <div className="mt-3 grid-stack gap-3">
-              <div>
-                <label className="label" htmlFor="sampleVideoUrl">Video URL</label>
-                <input
-                  id="sampleVideoUrl"
-                  name="sampleVideoUrl"
-                  maxLength={500}
-                  defaultValue={product?.sample_video_url ?? ""}
-                  className="field"
-                  placeholder="https://www.youtube.com/watch?v=… or https://vimeo.com/…"
-                  type="url"
-                />
-                {state.errors?.sampleVideoUrl && <p className="error-text">{state.errors.sampleVideoUrl}</p>}
-                <p className="help">YouTube, Vimeo, or a direct MP4/WebM HTTPS link. Leave blank for no public sample.</p>
-              </div>
+              <UploadField
+                purpose="sample-video"
+                productId={product?.id}
+                label="Sample video (MP4)"
+                hint="MP4 or WebM · up to 50 MB · played inline on the product page"
+                accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime"
+                maxMb={50}
+                videoPreview
+                initial={initialSampleVideo}
+                onUploaded={setSampleVideo}
+                hiddenName="sampleVideoUpload"
+              />
+              <p className="rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">
+                Upload the MP4 directly — no YouTube or Vimeo needed. Customers watch it on the product page with native
+                playback controls. Replacing it deletes the old file; removing it clears the sample from the page.
+              </p>
               <div>
                 <label className="label" htmlFor="sampleVideoTitle">Sample video title</label>
                 <input id="sampleVideoTitle" name="sampleVideoTitle" maxLength={140} defaultValue={product?.sample_video_title ?? ""} className="field" placeholder="Optional label shown above the player" />
               </div>
+              <details className="rounded-lg border border-line bg-ink-2 px-3 py-2">
+                <summary className="cursor-pointer list-none text-[11.5px] font-semibold text-muted [&::-webkit-details-marker]:hidden">
+                  Have a hosted link instead?
+                </summary>
+                <div className="mt-2">
+                  <label className="label" htmlFor="sampleVideoUrl">Direct video URL</label>
+                  <input
+                    id="sampleVideoUrl"
+                    name="sampleVideoUrl"
+                    maxLength={500}
+                    defaultValue={product?.sample_video_path ? "" : product?.sample_video_url ?? ""}
+                    className="field"
+                    placeholder="https://…/sample.mp4"
+                    type="url"
+                  />
+                  {state.errors?.sampleVideoUrl && <p className="error-text">{state.errors.sampleVideoUrl}</p>}
+                  <p className="help">Only a direct MP4/WebM file works here. An uploaded video above takes precedence.</p>
+                </div>
+              </details>
             </div>
           </section>
         </div>

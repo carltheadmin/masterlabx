@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { sniffFileType } from "@/lib/file-signatures";
+import { publicEnv } from "@/lib/env";
 
 export type UploadPurpose = "banner" | "product-skill" | "product-masterprompt" | "product-video" | "sample-video";
 export type UploadSession = {
@@ -43,8 +44,18 @@ export function allowedTypes(purpose: UploadPurpose): string[] {
   return [...DOC_TYPES, ...VIDEO_TYPES, ...IMAGE_TYPES];
 }
 
+/**
+ * Sample videos are part of the public product page, so they live in the public
+ * `banners` bucket (kept out of the folder the banner uploader reads). The
+ * private `product-files` bucket stays for the delivered paid files.
+ */
 export function bucketFor(purpose: UploadPurpose): string {
-  return purpose === "banner" ? "banners" : "product-files";
+  return purpose === "banner" || purpose === "sample-video" ? "banners" : "product-files";
+}
+
+/** Public CDN URL for an object in a public bucket. */
+export function publicStorageUrl(bucket: string, path: string) {
+  return `${publicEnv.supabaseUrl}/storage/v1/object/public/${bucket}/${path}`;
 }
 
 function extensionFor(name: string, mime: string): string {

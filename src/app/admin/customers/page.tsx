@@ -19,15 +19,29 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
     .order("created_at", { ascending: false })
     .limit(300);
   if (query) request = request.or(`full_name.ilike.%${query}%,email.ilike.%${query}%`);
-  const { data: customers } = await request;
+  const { data: customers, error: customersError } = await request;
+  if (customersError) console.error("[admin/customers] list query failed:", customersError.message);
 
-  const { data: orderCounts } = await admin.from("orders").select("user_id,status");
+  const { data: orderCounts, error: ordersError } = await admin
+    .from("orders")
+    .select("user_id,account_email,customer_email,status");
+  if (ordersError) console.error("[admin/customers] order stats failed:", ordersError.message);
+
+  // Orders are counted by profile id, but a guest order only carries an email,
+  // so the email is used as a second key to keep the totals honest.
   const counts = new Map<string, { total: number; delivered: number }>();
-  for (const order of orderCounts ?? []) {
-    const current = counts.get(order.user_id) ?? { total: 0, delivered: 0 };
+  const bump = (key: string | null, delivered: boolean) => {
+    if (!key) return;
+    const current = counts.get(key) ?? { total: 0, delivered: 0 };
     current.total += 1;
-    if (order.status === "delivered") current.delivered += 1;
-    counts.set(order.user_id, current);
+    if (delivered) current.delivered += 1;
+    counts.set(key, current);
+  };
+  for (const order of orderCounts ?? []) {
+    const delivered = order.status === "delivered";
+    bump(order.user_id ?? null, delivered);
+    bump((order.account_email as string | null)?.toLowerCase() ?? null, delivered);
+    bump((order.customer_email as string | null)?.toLowerCase() ?? null, delivered);
   }
 
   return (
@@ -37,6 +51,12 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
         description="Registered customers only. There is exactly one admin account and no public admin registration."
       />
       {params.saved === "1" && <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-200">Customer updated.</p>}
+
+      {(customersError || ordersError) && (
+        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-100/90">
+          Some customer data could not be loaded: <span className="font-mono text-[11px]">{(customersError ?? ordersError)?.message}</span>
+        </p>
+      )}
 
       <form method="get" className="mb-3 flex flex-wrap gap-2">
         <input name="q" defaultValue={query} className="field max-w-xs" placeholder="Search name or email" aria-label="Search customers" />
@@ -58,7 +78,9 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
           </thead>
           <tbody>
             {(customers ?? []).map((customer) => {
-              const stats = counts.get(customer.id) ?? { total: 0, delivered: 0 };
+              const stats =
+                counts.get(customer.id) ??
+                counts.get(customer.email.toLowerCase()) ?? { total: 0, delivered: 0 };
               return (
                 <tr key={customer.id}>
                   <td>

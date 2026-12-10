@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getAuthContext, clientFingerprint, consumeRateLimit, logAudit } from "@/lib/auth";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseAdminClient, supabaseAdminConfigured } from "@/lib/supabase/admin";
 import { receiptMetaSchema, fieldErrors } from "@/lib/validation";
 import { addOrderEvent, notifyUser, trackingTokenMatches } from "@/lib/orders";
 import { sniffFileType, safeReceiptExtension } from "@/lib/uploads";
@@ -12,6 +12,10 @@ const ALLOWED = new Set(["image/jpeg", "image/png", "application/pdf"]);
 const MAX_BYTES = 10 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
+  if (!supabaseAdminConfigured()) {
+    return NextResponse.json({ error: "Receipt uploads are temporarily unavailable. Please try again shortly." }, { status: 503 });
+  }
+
   const auth = await getAuthContext();
 
   const identity = await clientFingerprint("receipt");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertCircle, Check, FileText, Loader2, UploadCloud, X } from "lucide-react";
+import { AlertCircle, Check, FileText, Loader2, PlayCircle, UploadCloud, X } from "lucide-react";
 import { formatBytes } from "@/lib/format";
 
 export type UploadedFile = {
@@ -21,13 +21,15 @@ type Props = {
   accept: string;
   maxMb: number;
   imagePreview?: boolean;
+  /** Renders a native <video> player for the current file (sample videos). */
+  videoPreview?: boolean;
   initial?: { path: string; url: string | null; name: string } | null;
   required?: boolean;
   onUploaded: (file: UploadedFile | null) => void;
   hiddenName: string;
 };
 
-export function UploadField({ purpose, productId, label, hint, accept, maxMb, imagePreview, initial, required, onUploaded, hiddenName }: Props) {
+export function UploadField({ purpose, productId, label, hint, accept, maxMb, imagePreview, videoPreview, initial, required, onUploaded, hiddenName }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -68,6 +70,8 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
   }
 
   const previewSrc = current?.publicUrl ?? (removed ? null : initial?.url ?? null);
+  // Browsers only play formats they support; MP4/H.264 is the safe default.
+  const canPlayInline = Boolean(previewSrc) && /\.(mp4|webm|mov)(\?|$)/i.test(previewSrc ?? "");
   const currentName = current?.originalName ?? (removed ? null : initial?.name ?? null);
 
   return (
@@ -77,6 +81,15 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
       </label>
       <input type="hidden" name={hiddenName} value={current?.id ?? ""} />
       <input type="hidden" name={`${hiddenName}Path`} value={current?.path ?? ""} />
+
+      {videoPreview && previewSrc && canPlayInline && (
+        <div className="mb-2 overflow-hidden rounded-xl border border-line bg-black">
+          <video key={previewSrc} src={previewSrc} controls preload="metadata" playsInline className="aspect-video w-full" />
+          <p className="flex items-center gap-1.5 border-t border-line bg-ink-2 px-3 py-2 text-[10.5px] text-faint">
+            <PlayCircle size={11} /> This is what customers see on the product page.
+          </p>
+        </div>
+      )}
 
       {imagePreview && previewSrc && (
         <div className="mb-2 overflow-hidden rounded-xl border border-line bg-[#0a0810]">

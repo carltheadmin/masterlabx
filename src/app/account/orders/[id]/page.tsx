@@ -24,13 +24,15 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   const auth = await getAuthContext();
   if (!auth) return null;
   const locale = await getLocale();
-  const order = await getOrderForUser(id, auth.user.id);
+  const order = await getOrderForUser(id, auth.user.id, auth.user.email);
   if (!order) notFound();
 
   const receiptsWithUrls = await Promise.all(
     (order.receipts ?? []).map(async (receipt) => ({
       ...receipt,
-      url: await getReceiptSignedUrl(receipt.id, { userId: auth.user.id, isAdmin: false }),
+      // Owned by order (not by receipt.user_id), because a guest order can be
+      // claimed by an account after the receipt was uploaded.
+      url: await getReceiptSignedUrl(receipt.id, { orderId: order.id, userId: auth.user.id, isAdmin: false }),
     }))
   );
 

@@ -7,8 +7,11 @@ import { formatDate, formatDateTime, formatMoney, orderStatusTone } from "@/lib/
 
 export function StatusBadge({ status, locale }: { status: string; locale: Locale }) {
   const tone = orderStatusTone(status);
-  const key = `order.status.${status}` as const;
-  const label = t(locale, key as Parameters<typeof t>[1]);
+  // Unknown statuses fall back to the raw value instead of leaking an i18n key
+  // such as "order.status.foo" into the UI.
+  const key = `order.status.${status}`;
+  const translated = t(locale, key as Parameters<typeof t>[1]);
+  const label = translated === key ? status.replaceAll("_", " ") : translated;
   const map = { warn: "badge-warn", danger: "badge-danger", info: "badge-info", success: "badge-success", neutral: "badge-neutral" } as const;
   return <span className={`badge ${map[tone]}`}>{label}</span>;
 }
