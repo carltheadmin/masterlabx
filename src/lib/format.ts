@@ -78,7 +78,13 @@ export function isDirectVideoUrl(raw: string | null | undefined): boolean {
   return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(raw);
 }
 
-/** Accepts YouTube/Vimeo links and direct mp4/webm files. */
+/**
+ * Validates a pasted sample-video link.
+ *
+ * Only direct video files are accepted: the product page plays samples with the
+ * browser's native <video> element and never embeds YouTube or Vimeo, so a
+ * page link would render an empty player. The primary path is an uploaded MP4.
+ */
 export function isValidSampleVideoUrl(raw: string): boolean {
   if (!raw) return true;
   let url: URL;
@@ -88,32 +94,7 @@ export function isValidSampleVideoUrl(raw: string): boolean {
     return false;
   }
   if (url.protocol !== "https:") return false;
-  const host = url.hostname.replace(/^www\./, "");
-  const allowed = ["youtube.com", "youtu.be", "m.youtube.com", "vimeo.com", "player.vimeo.com"];
-  if (allowed.includes(host)) return true;
-  return /\.(mp4|webm)$/i.test(url.pathname);
-}
-
-export function toYouTubeEmbed(raw: string): string | null {
-  try {
-    const url = new URL(raw);
-    const host = url.hostname.replace(/^www\./, "");
-    if (host === "youtu.be") {
-      const id = url.pathname.split("/")[1];
-      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-    }
-    if (host.endsWith("youtube.com")) {
-      const id = url.searchParams.get("v") || (url.pathname.startsWith("/embed/") ? url.pathname.split("/")[2] : url.pathname.startsWith("/shorts/") ? url.pathname.split("/")[2] : null);
-      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-    }
-    if (host.endsWith("vimeo.com")) {
-      const id = url.pathname.split("/").filter(Boolean)[0];
-      return id ? `https://player.vimeo.com/video/${id}` : null;
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  return /\.(mp4|webm|mov|m4v)$/i.test(url.pathname);
 }
 
 export function orderStatusTone(status: string): "warn" | "danger" | "info" | "success" | "neutral" {

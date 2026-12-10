@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatBytes, isDirectVideoUrl, isValidSampleVideoUrl, productPriceLabel, slugify, toYouTubeEmbed, orderStatusTone, formatMoney } from "../src/lib/format";
+import { formatBytes, isDirectVideoUrl, isValidSampleVideoUrl, productPriceLabel, slugify, orderStatusTone, formatMoney } from "../src/lib/format";
 
 test("slugify normalises names", () => {
   assert.equal(slugify("Viral Caption Engine!"), "viral-caption-engine");
@@ -8,22 +8,16 @@ test("slugify normalises names", () => {
   assert.equal(slugify("---"), "");
 });
 
-test("sample video urls accept only https YouTube/Vimeo/direct video", () => {
+test("only direct https video files are accepted as a pasted sample link", () => {
   assert.equal(isValidSampleVideoUrl(""), true);
-  assert.equal(isValidSampleVideoUrl("https://www.youtube.com/watch?v=abc123"), true);
-  assert.equal(isValidSampleVideoUrl("https://youtu.be/abc123"), true);
-  assert.equal(isValidSampleVideoUrl("https://vimeo.com/123456"), true);
   assert.equal(isValidSampleVideoUrl("https://cdn.example.com/demo.mp4"), true);
-  assert.equal(isValidSampleVideoUrl("http://www.youtube.com/watch?v=abc123"), false);
+  assert.equal(isValidSampleVideoUrl("https://cdn.example.com/demo.webm"), true);
+  // External page links are rejected: the player is a native <video> element.
+  assert.equal(isValidSampleVideoUrl("https://www.youtube.com/watch?v=abc123"), false);
+  assert.equal(isValidSampleVideoUrl("https://youtu.be/abc123"), false);
+  assert.equal(isValidSampleVideoUrl("https://vimeo.com/123456"), false);
+  assert.equal(isValidSampleVideoUrl("http://cdn.example.com/demo.mp4"), false);
   assert.equal(isValidSampleVideoUrl("javascript:alert(1)"), false);
-  assert.equal(isValidSampleVideoUrl("https://evil.example.com/video"), false);
-});
-
-test("youtube and vimeo links become privacy-friendly embeds", () => {
-  assert.equal(toYouTubeEmbed("https://www.youtube.com/watch?v=abc123"), "https://www.youtube-nocookie.com/embed/abc123");
-  assert.equal(toYouTubeEmbed("https://youtu.be/abc123"), "https://www.youtube-nocookie.com/embed/abc123");
-  assert.equal(toYouTubeEmbed("https://vimeo.com/76979871"), "https://player.vimeo.com/video/76979871");
-  assert.equal(toYouTubeEmbed("https://cdn.example.com/demo.mp4"), null);
 });
 
 test("price labels prefer PHP and fall back to USD or Free", () => {

@@ -16,7 +16,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
-import { formatMoney, productPriceLabel, sampleVideoUrl, isDirectVideoUrl, toYouTubeEmbed, bannerUrl } from "@/lib/format";
+import { formatMoney, productPriceLabel, sampleVideoUrl, isDirectVideoUrl, bannerUrl } from "@/lib/format";
 import { ProductCard } from "@/components/site/product-card";
 import { Logo } from "@/components/site/logo";
 
@@ -49,9 +49,11 @@ export function ProductDetail({
   // working even if the storage host is unreachable from the viewer's network.
   const uploadedVideo = product.sample_video_path ? `/api/public/sample-video/${product.id}` : sampleVideoUrl(null);
   const legacyUrl = product.sample_video_url ?? null;
-  const embed = !uploadedVideo && legacyUrl ? toYouTubeEmbed(legacyUrl) : null;
-  const directVideo = uploadedVideo ?? (legacyUrl && !embed && isDirectVideoUrl(legacyUrl) ? legacyUrl : null);
-  const hasVideo = Boolean(directVideo || embed || legacyUrl);
+  // Only self-hosted files play here: an uploaded MP4 from the admin console, or
+  // a direct .mp4/.webm link. YouTube/Vimeo embeds were removed on request so no
+  // sample ever depends on an external site.
+  const directVideo = uploadedVideo ?? (legacyUrl && isDirectVideoUrl(legacyUrl) ? legacyUrl : null);
+  const hasVideo = Boolean(directVideo);
 
   return (
     <div className="relative overflow-x-clip">
@@ -150,16 +152,7 @@ export function ProductDetail({
                     : "One public sample per product. The full video guide is delivered privately after purchase."}
                 </p>
                 <div className="mt-4 w-full overflow-hidden rounded-2xl border border-line bg-black">
-                  {embed ? (
-                    <iframe
-                      src={embed}
-                      title={`${title} — sample video`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      className="aspect-video w-full"
-                    />
-                  ) : directVideo ? (
+                  {directVideo ? (
                     <video
                       controls
                       playsInline

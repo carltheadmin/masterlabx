@@ -305,7 +305,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               </div>
               <details className="rounded-lg border border-line bg-ink-2 px-3 py-2">
                 <summary className="cursor-pointer list-none text-[11.5px] font-semibold text-muted [&::-webkit-details-marker]:hidden">
-                  Have a hosted link instead?
+                  Or paste a direct file link
                 </summary>
                 <div className="mt-2">
                   <label className="label" htmlFor="sampleVideoUrl">Direct video URL</label>
@@ -319,7 +319,10 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                     type="url"
                   />
                   {state.errors?.sampleVideoUrl && <p className="error-text">{state.errors.sampleVideoUrl}</p>}
-                  <p className="help">Only a direct MP4/WebM file works here. An uploaded video above takes precedence.</p>
+                  <p className="help">
+                    Only a direct .mp4/.webm file works here (for example a CDN link). YouTube and Vimeo pages are not
+                    accepted — the player is built into the product page. An uploaded video above takes precedence.
+                  </p>
                 </div>
               </details>
             </div>
