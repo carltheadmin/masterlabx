@@ -25,9 +25,14 @@ export default async function OrdersPage() {
               : "Each order keeps its full receipt history and delivery status."}
           </p>
         </div>
-        <Link href="/store" className="btn btn-secondary btn-sm">
-          {locale === "fil" ? "Mag-order pa" : "Order another"} <ArrowRight size={13} />
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/track" className="btn btn-ghost btn-sm">
+            {locale === "fil" ? "Buksan ang tracking link" : "Open a tracking link"}
+          </Link>
+          <Link href="/store" className="btn btn-secondary btn-sm">
+            {locale === "fil" ? "Mag-order pa" : "Order another"} <ArrowRight size={13} />
+          </Link>
+        </div>
       </div>
 
       {error && (

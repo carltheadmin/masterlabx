@@ -261,8 +261,8 @@ function InvalidLink({ locale }: { locale: "en" | "fil" }) {
           <Link href="/store" className="btn btn-primary btn-sm">
             {locale === "fil" ? "Bumalik sa store" : "Back to the store"} <ArrowRight size={13} />
           </Link>
-          <Link href="/contact" className="btn btn-secondary btn-sm">
-            {locale === "fil" ? "Kontakin kami" : "Contact support"}
+          <Link href="/track" className="btn btn-secondary btn-sm">
+            {locale === "fil" ? "Hanapin ang order" : "Find your order"}
           </Link>
         </div>
         <p className="mt-4 flex items-center justify-center gap-1.5 text-[10.5px] text-faint">
