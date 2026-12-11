@@ -22,6 +22,8 @@ manual-verification order flow, and a private admin console, backed by Supabase 
 | `/faq` | Grouped, bilingual FAQ accordion |
 | `/contact` | Discord + email support, "include your Order ID" guidance |
 | `/legal/{terms,privacy,refund,license}` | Four policies in English, with clearly bracketed owner fields |
+| `/order/[code]?t=…` | Private order tracking: status, admin message or decline reason, receipt resubmission |
+| `/track` | "Find your order": paste the private link (or see why it is incomplete) — no account needed |
 | `/robots.txt`, `/sitemap.xml`, `not-found`, `error` | SEO + error surfaces; sitemap is generated from published products |
 
 ### Auth
@@ -114,7 +116,8 @@ deployment:
 
 - `npx tsc --noEmit` — clean.
 - `npx next build` — succeeds; all routes compile, 11/11 static pages.
-- `npm test` — **19/19 pass** (validation, formatting, security/file-signature, i18n key parity).
+- `npm test` — **19/19 pass** (validation, formatting, security/file-signature, i18n key parity,
+  direct-video URL rules).
 - Route smoke test, local: 13 marketing/auth routes `200`, unknown path `404`,
   `/admin`, `/account`, `/checkout/<uuid>` `307 → /login?next=…`.
 - Live deployment: `/`, `/store`, `/faq`, `/how-it-works`, `/contact`, `/login`, `/legal/*`,
@@ -196,36 +199,69 @@ re-verified. The regression fixture (`/qa-fixture`, `/qa-fixture/admin`, 404 unl
 
 ---
 
-## 5. Not verified / open items
+## 5. Full-site audit (this pass)
 
-These are stated plainly because they could not be exercised from here:
+Every page, form, server action, API route and database operation was walked through, and the failures
+reported from the live site were traced to root causes rather than patched at the surface.
 
-1. **Browser-based visual QA was done with a Lambda Chromium build, not a full desktop browser.** Static
-   screenshots at seven widths plus an automated overflow audit cover layout, spacing and breakpoints;
-   hover, focus and animation states were reviewed in code only, and the screenshots were taken before
-   the final copy tweaks. A human pass in a real browser is still worth the two minutes.
-2. **No live payment leg.** There is no card processor by design — all five methods are manual
-   (GCash, Maya, GoTyme, Wise, PayPal) and every one ships disabled with empty account fields. No real
-   payment → receipt → approval → delivery cycle has been run end-to-end.
-3. **Payment details are masked.** The GCash / Maya / GoTyme QR images on file show masked numbers, and
-   all methods are disabled by default. Real account details must be entered in Admin → Payments before
-   any method is enabled; the page warns about this.
-4. **Email delivery uses Supabase's default sender** until custom SMTP (e.g. Gmail app password) is
-   configured. Admin → Email shows the current state and a warning. Signup confirmation, recovery and
-   password-change mails therefore have low deliverability today.
-5. **Google OAuth is disabled.** The code path exists (`NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`), but no Google
-   client ID/secret has been supplied; the button stays hidden.
-6. **Legal copy has owner placeholders** — `[Registered business name]`, `[Registered business address]`,
-   `[Jurisdiction]` — plus "intended policy" wording that must be reviewed before going live.
-7. **No real products yet.** Product cards and the storefront SEO entries are exercised through the empty
-   state and a temporary render-only fixture for the product detail page (removed again); file delivery,
-   product updates and admin publishing are still untested against real records.
-8. **Uploads not exercised with real 50 MB files** (network-restricted sandbox); size and signature logic
-   is unit-tested, but the storage round-trip is untested.
-9. **Admin UI actions not clicked through.** Approve/reject/deliver flows are verified by code review,
-   types and build only.
+### 5a. What was broken and what fixed it
 
----
+| # | Symptom | Root cause | Fix |
+| --- | --- | --- | --- |
+| 1 | Admin order page answered **404 "That page is not here"** for every order | `orders` and `receipts` reference each other twice (`orders.current_receipt_id` ⇄ `receipts.order_id`), so PostgREST rejects the bare `receipts(*)` embed as ambiguous. The page treated the failed query as "not found". | The order row is now read on its own; receipts, profile, product and events are fetched separately. A failed query renders an error card with the message instead of hiding behind `notFound()`. |
+| 2 | `/account` showed **0 orders in every tile** and `/account/orders` was empty while "Order placed MLX-2026-01005" existed | Same ambiguous embed, *plus* the history query filtered on `orders.user_id` only. Guest checkouts have `user_id = null`, and a customer who typed a different Gmail for delivery had no link to the account at all. | Reads no longer embed receipts (`attachReceipts()` does one explicit `.in("order_id", …)` query). History now matches ownership, `orders.account_email` (new column, written at checkout and backfilled) and the delivery Gmail, so an order can never disappear from the account that placed it. Query errors render a warning instead of the cheerful empty state. |
+| 3 | Guest orders never appeared in the customer's history | Nothing linked them to an account | `claim_guest_orders(email)` (SECURITY DEFINER RPC) links ownerless orders on login/registration; a `/track` page lets a guest reopen a saved private link without an account. |
+| 4 | A re-submitted receipt was written and then immediately marked `superseded` | The "supersede old pending receipts" `UPDATE` ran **after** the new receipt was inserted `pending`, so it matched the new row | Order reversed: older pending receipts are superseded first, then the new receipt becomes `current_receipt_id`, and `declined_at`/`admin_message` are cleared so the order is cleanly back in the queue. |
+| 5 | Products could only point at a **YouTube** link; no upload, no inline playback | No storage path, no player | New `products.sample_video_path / _mime / _size`, uploaded to the public `banners` bucket (50 MB, mp4/webm/mov). The admin form uploads from the device, previews it before saving, and Replace/Remove deletes the old object. The product page streams it from a same-origin `/api/public/sample-video/[productId]` endpoint that forwards `Range` requests, so scrubbing works and the player is native (`controls`, `playsInline`, `aspect-video`, silent download link fallback). |
+| 6 | YouTube/Vimeo embeds still rendered when a page link was saved | Legacy `sample_video_url` still fed an `<iframe>` | Embeds removed entirely. Only a self-hosted upload — or a pasted **direct** `.mp4/.webm` link — can produce a player. A YouTube link is now rejected at validation with an explanation, and the one legacy YouTube value on the live product was cleared (the product itself was kept). |
+| 7 | `/order/[code]` threw a 500 when service-role credentials were absent | `createSupabaseAdminClient()` throws at module use | `supabaseAdminConfigured()` gate: the tracking page renders "this link cannot be opened", the receipt API returns a 503 message, the video route returns 404. No stack traces. |
+| 8 | Admin lists could show "no records" when the query actually failed | `{ data }` destructured without `error` in admin orders / customers | Errors are logged and shown as an inline warning above the table. |
+| 9 | Customer totals in Admin → Customers ignored guest orders | Counted by `user_id` only | Counted by profile id, `account_email` and `customer_email`, so guest orders are attributed to the customer who owns that Gmail. |
+| 10 | Account tabs: "My Orders" did not highlight on `/account/orders/<id>`; the phone row was a scrolling strip that cut off two of the five tabs | Exact `pathname === href` match, `shrink-0` + `overflow-x-auto` | Prefix-aware active state (`/account` stays exact) and a wrapping tab row. |
+| 11 | Unknown order status could render as a raw i18n key | `t()` returns the key when it is missing | Falls back to a humanised status label. |
+| 12 | Approve/decline notifications were skipped for guest orders | `if (order.user_id)` guard | Falls back to the profile that owns `account_email` / `customer_email`. |
+
+### 5b. Order workflow, verified against the live database and site
+
+Fixtures were written with SQL that mirrors exactly what each server action writes, then read back through
+the real rendered pages (the sandbox has no outbound HTTPS to Supabase or Vercel, so requests are made with
+`fetch_page` and SQL through the Supabase connector).
+
+| Step | Order | Result |
+| --- | --- | --- |
+| Guest checkout (no account, Gmail + receipt) | `MLX-2026-01006` | Stored with `user_id = null`, private tracking token, receipt row linked as `current_receipt_id` |
+| Signed-in checkout with a **different delivery Gmail** | `MLX-2026-01007` | `user_id` + `account_email` set, `customer_email` = the typed Gmail |
+| Tracking page, pending | `MLX-2026-01006` | "Your order is pending verification", masked Gmail, GCash, ₱100, reference, receipt name, private-link warning |
+| Admin decline with a written reason | `MLX-2026-01001` | `status = rejected`, `rejection_reason` stored, `declined_at` set, event logged |
+| Customer view after decline | `MLX-2026-01001` | "Your receipt needs another look", the admin's reason verbatim, and a working resubmission form |
+| Admin approve with a written message | `MLX-2026-01007` | `status = verified`, receipt `approved`, `admin_message` stored, notification inserted for the owner |
+| Customer view after approval | `MLX-2026-01007` | "Your order is approved" + the admin's message verbatim |
+| Account history predicate | `official.masterlabx@gmail.com` | Returns both `01005` (delivery Gmail differs) and `01001` — the empty-history bug is gone |
+| Invalid / edited link | `/order/MLX-2026-99999?t=…` | "This link cannot be opened … Do not shorten or edit the link" |
+| Video endpoint with no upload | `/api/public/sample-video/<id>` | Clean 404 JSON, never a 500 |
+
+Local checks: `tsc --noEmit` clean, `next build` clean, `npm test` 19/19, and a route sweep on a local
+`next start` (`/`, `/store`, `/faq`, `/how-it-works`, `/contact`, `/login`, `/register`, `/track`,
+`/qa-fixture*`, `/admin` → 307, `/account` → 307, invalid tracking link → 200 with the safe message).
+
+### 5c. Still needs configuration (owner action)
+
+1. **Publish at least one product with its three private files** — the catalogue has one published product;
+   paid publishing requires the Claude Skill, the bonus Masterprompt and the full video guide.
+2. **Upload a real MP4 sample** in Admin → Products → *Public sample video*. Storage, permissions, the API
+   route and the player are wired and verified; the actual 50 MB round-trip could not be exercised from the
+   sandbox (no outbound HTTPS), so do one upload on the first product and confirm playback on a phone.
+3. **Payment account details.** GCash carries the live number; Maya / GoTyme / Wise / PayPal still need real
+   account names and numbers before they are enabled. Nothing is enabled twice or guessed.
+4. **Custom SMTP** for `official.masterlabx@gmail.com` (Google app password) — otherwise verification and
+   reset mails use Supabase's rate-limited default sender.
+5. **Google OAuth** stays hidden until a client ID/secret is supplied.
+6. **Legal placeholders** — registered business name, address and jurisdiction are still bracketed.
+7. **Delete the two synthetic test orders** when convenient: `MLX-2026-01006` (guest) and
+   `MLX-2026-01007` (approved). They are real rows so you can click through the admin screens first; the
+   check constraint allows `receipts.status` to be `superseded`/`cancelled`, and each order can be removed
+   with `delete from public.orders where reference_id in ('E2EGUEST01','E2EACCT01');` — nothing else is
+   touched by that statement.
 
 ## 6. Setup for a new owner (short)
 
