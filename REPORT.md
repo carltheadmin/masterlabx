@@ -116,8 +116,8 @@ deployment:
 
 - `npx tsc --noEmit` — clean.
 - `npx next build` — succeeds; all routes compile, 11/11 static pages.
-- `npm test` — **19/19 pass** (validation, formatting, security/file-signature, i18n key parity,
-  direct-video URL rules).
+- `npm test` — **22/22 pass** (validation, formatting, security/file-signature, i18n parity,
+  direct-video URL rules, and Supabase auth email-template checks).
 - Route smoke test, local: 13 marketing/auth routes `200`, unknown path `404`,
   `/admin`, `/account`, `/checkout/<uuid>` `307 → /login?next=…`.
 - Live deployment: `/`, `/store`, `/faq`, `/how-it-works`, `/contact`, `/login`, `/legal/*`,
@@ -285,3 +285,12 @@ Run `supabase/migrations/20261209120000_masterlabx_store.sql` against the projec
 `update profiles set role = 'admin' where email = 'you@example.com';`
 
 See `README.md` for the full route map, deployment steps and an owner checklist.
+
+## 7. Authentication email branding (Dec 2026)
+
+- Added 13 Supabase Auth HTML templates under `supabase/templates/`, based on the exact uploaded MasterLabX wordmark. They use a responsive dark/white/purple layout, inlined email-safe styles, a purple CTA with solid-color fallback, and secure Supabase action variables. Signup copy and subject match the requested welcome message. Signup, recovery, email change, invite, magic link, reauthentication, and notification templates are covered.
+- Added `public/brand/masterlabx-email-logo.png` (wide email header) and `public/brand/masterlabx-email-avatar.png` (square provider/profile asset), derived from the uploaded logo.
+- Updated the real Supabase Auth redirect config: site URL remains `https://masterlabx.vercel.app`; exact `/auth/callback` is explicitly allow-listed alongside the existing production/preview/local patterns. Signup and resend still send users to `/account`; password reset still routes to `/reset-password` after server-side token exchange.
+- **Not yet active in email delivery:** the connector exposes auth redirect settings but not Supabase email-template or SMTP mutations. Live configuration reports `smtp_sender_name`, `smtp_admin_email`, `smtp_host`, `smtp_user`, `smtp_port`, and SMTP password unset; template content remains the Supabase default until an owner pastes the provided templates and subjects into Supabase Dashboard. The exact dashboard instructions are in `supabase/templates/README.md`.
+- Supabase cannot set a Google profile photo. Configure Custom SMTP and sender name `MasterLabX` in Supabase; update the sending Google account's profile image separately if using Gmail. A verified custom sending domain/BIMI may be required for Gmail to show a branded inbox avatar to all recipients.
+- Verification performed: `npm test` **22/22**, `npx --no-install tsc --noEmit` clean. Auth callback logic remains intact; no signup, login, verification, or reset flows were replaced.
