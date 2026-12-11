@@ -24,7 +24,7 @@ The templates use Supabase's supported Go-template variables such as `{{ .Confir
 
 ## Sender name and authenticated delivery
 
-The live project currently has no custom SMTP host, SMTP username, SMTP password, sender email, or sender name configured. Supabase's built-in sender is therefore still in use, which explains the `Supabase Auth` sender shown in Gmail. These cannot be changed through the available Supabase connector; configure them in the dashboard:
+The latest live Auth configuration now reports Custom SMTP values populated for `smtp.gmail.com` on port `465`, username/sender address `official.masterlabx@gmail.com`, and sender name `MasterLabX`. This confirms the settings have been saved, but not that Google accepted the credential or that mail delivery works. Send a fresh confirmation email and verify delivery. If SMTP authentication fails, replace the credential with a fresh Google App Password. The Auth templates and subjects still show Supabase defaults until the template editor is updated; the available connector does not expose those template edits.
 
 1. Open **Project Settings → Authentication → SMTP Settings** (or **Authentication → SMTP Settings** in the current dashboard).
 2. Enable **Custom SMTP** and select an email provider. For a Gmail mailbox, use Google's SMTP server (`smtp.gmail.com`), port `465` with SSL or `587` with STARTTLS, the complete Gmail address as username, and a Google **App Password** as the password (requires 2-Step Verification). Do not use the regular Gmail password. A dedicated transactional email provider is preferable for production volume and deliverability.

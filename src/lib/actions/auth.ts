@@ -8,6 +8,7 @@ import { loginSchema, registerSchema, resetRequestSchema, updatePasswordSchema, 
 import { clientFingerprint, consumeRateLimit, logAudit, getAuthContext } from "@/lib/auth";
 import { publicEnv, supabaseConfigured } from "@/lib/env";
 import { safeNextPath } from "@/lib/redirects";
+import { getRegistrationErrorMessage } from "@/lib/auth-errors";
 
 export type FormState = {
   ok: boolean;
@@ -125,11 +126,14 @@ export async function registerAction(_prev: FormState | undefined, formData: For
   });
 
   if (error) {
-    const message = error.message.toLowerCase();
-    if (message.includes("registered") || message.includes("already")) {
-      return { ok: false, message: "That email already has an account. Try logging in or reset your password." };
-    }
-    return { ok: false, message: "We could not create the account. Please try again in a moment." };
+    // Keep the useful classification in server logs without logging the submitted email,
+    // password, verification link, or raw provider response.
+    console.error("[auth] signUp failed", {
+      status: "status" in error ? error.status : undefined,
+      code: "code" in error ? error.code : undefined,
+      name: error.name,
+    });
+    return { ok: false, message: getRegistrationErrorMessage(error) };
   }
 
   // Never create a second admin: the starter project already has exactly one.
