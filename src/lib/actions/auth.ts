@@ -231,7 +231,19 @@ export async function resendVerificationAction(_prev: FormState | undefined, for
   if (!supabase) return { ok: false, message: "Authentication is not configured yet." };
   const headerList = await headers();
   const origin = headerList.get("origin") ?? publicEnv.siteUrl;
-  await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${origin}/auth/callback?next=/account` } });
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${origin}/auth/callback?next=/account` },
+  });
+  if (error) {
+    console.error("[auth] resend verification failed", {
+      status: "status" in error ? error.status : undefined,
+      code: "code" in error ? error.code : undefined,
+      name: error.name,
+    });
+    return { ok: false, message: getRegistrationErrorMessage(error) };
+  }
 
   return { ok: true, message: "If the account is unverified, a new verification email has been sent." };
 }

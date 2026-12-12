@@ -148,6 +148,12 @@ export function RegisterForm({ action, next, locale, googleEnabled }: { action: 
           </label>
         </div>
       </ActionForm>
+      <p className="mt-5 text-center text-[12px] text-muted">
+        {locale === "fil" ? "May account ka na pero hindi na-verify ang email? " : "Already signed up but didn’t get the email? "}
+        <Link href="/verify-email" className="link font-semibold">
+          {locale === "fil" ? "Ipadala muli ang verification" : "Resend verification"}
+        </Link>
+      </p>
     </>
   );
 }
@@ -183,14 +189,24 @@ export function ResendVerificationForm({ action, locale, email }: { action: Acti
       submitLabel={locale === "fil" ? "Ipadala muli ang verification" : "Resend verification email"}
       pendingLabel={t(locale, "common.loading")}
     >
-      <input type="hidden" name="email" value={email} />
-      <div className="flex items-start gap-2.5 rounded-xl border border-line bg-card px-3.5 py-3">
-        <Mail size={15} className="mt-0.5 shrink-0 text-purple-bright" />
-        <p className="text-[12px] leading-relaxed text-muted">
-          {locale === "fil" ? "Ipinadala sa " : "Sent to "}
-          <strong className="text-white">{email || (locale === "fil" ? "iyong email" : "your email")}</strong>. {t(locale, "auth.verifyHelp")}
-        </p>
-      </div>
+      {email ? (
+        <>
+          <input type="hidden" name="email" value={email} />
+          <div className="flex items-start gap-2.5 rounded-xl border border-line bg-card px-3.5 py-3">
+            <Mail size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+            <p className="text-[12px] leading-relaxed text-muted">
+              {locale === "fil" ? "Ipinadala sa " : "Sent to "}
+              <strong className="text-white">{email}</strong>. {t(locale, "auth.verifyHelp")}
+            </p>
+          </div>
+        </>
+      ) : (
+        <div>
+          <label className="label" htmlFor="resend-email">{t(locale, "common.email")}</label>
+          <input id="resend-email" name="email" type="email" autoComplete="email" required maxLength={254} className="field" placeholder="you@gmail.com" />
+          <p className="help">{t(locale, "auth.verifyHelp")}</p>
+        </div>
+      )}
     </ActionForm>
   );
 }

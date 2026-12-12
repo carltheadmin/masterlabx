@@ -298,3 +298,7 @@ See `README.md` for the full route map, deployment steps and an owner checklist.
 ### 7a. Signup error follow-up
 
 The supplied `/register` screenshot showed the server action's generic fallback. Auth config currently shows saved SMTP settings, and the database has a confirmed signup within the last 24 hours; this does not identify the specific failed request or guarantee SMTP delivery. Updated `registerAction` to log only the provider status/code/name (not email, password, raw response, or link) and map common duplicate-email, send-rate-limit, confirmation-delivery, and profile-trigger failures to clearer next steps. For an unclassified provider error, check the Vercel function logs for `[auth] signUp failed` and its status/code. Signup still uses the existing Supabase flow and confirmation redirect.
+
+### 7b. Verification-email retry UX
+
+The mobile screenshot now confirms the Supabase Auth mail send itself is failing (the app displays the SMTP/confirmation-delivery category). Added a visible Resend verification link on registration, made `/verify-email` collect an email address when opened without a query parameter, and made the resend action surface/log safe provider error metadata rather than claiming a message was sent when Supabase returned an error. Resend still uses the server-side `/auth/callback?next=/account` redirect. This improves recovery and diagnostics; the SMTP transport still needs a valid Google App Password/provider configuration to actually deliver email.
