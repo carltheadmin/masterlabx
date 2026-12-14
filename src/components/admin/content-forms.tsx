@@ -99,7 +99,7 @@ export function HomepageContentForm({ content }: { content: SiteContent }) {
             <label className="label" htmlFor="latestLimit">Latest product count</label>
             <input id="latestLimit" name="latestLimit" type="number" min={1} max={12} defaultValue={content.latest.limit} className="field" />
             <label className="mt-2 flex items-center gap-2 text-[12px] text-muted">
-              <input type="checkbox" name="latestEnabled" defaultChecked={content.latest.enabled} className="h-4 w-4 accent-[#7028E8]" /> Show Latest Products
+              <input type="checkbox" name="latestEnabled" defaultChecked={content.latest.enabled} className="h-4 w-4 accent-[#FF7900]" /> Show Latest Products
             </label>
           </div>
         </div>
@@ -134,10 +134,10 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
         </p>
         <div className="mt-3 flex flex-wrap gap-4">
           <label className="flex items-center gap-2 text-[12px] text-muted">
-            <input type="radio" name="ratingMode" value="hidden" defaultChecked={content.trust.ratingMode !== "confirmed"} className="h-3.5 w-3.5 accent-[#7028E8]" /> Hide rating
+            <input type="radio" name="ratingMode" value="hidden" defaultChecked={content.trust.ratingMode !== "confirmed"} className="h-3.5 w-3.5 accent-[#FF7900]" /> Hide rating
           </label>
           <label className="flex items-center gap-2 text-[12px] text-muted">
-            <input type="radio" name="ratingMode" value="confirmed" defaultChecked={content.trust.ratingMode === "confirmed"} className="h-3.5 w-3.5 accent-[#7028E8]" /> Show confirmed rating
+            <input type="radio" name="ratingMode" value="confirmed" defaultChecked={content.trust.ratingMode === "confirmed"} className="h-3.5 w-3.5 accent-[#FF7900]" /> Show confirmed rating
           </label>
         </div>
         <div className="mt-3 grid-stack gap-4 md:grid-cols-3">
@@ -185,7 +185,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         <h3 className="text-[12.5px] font-semibold text-white">Eight ordering steps</h3>
         {content.howItWorks.steps.map((step, index) => (
           <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
-            <p className="mb-2 text-[10.5px] font-bold uppercase tracking-wider text-lilac">Step {index + 1}</p>
+            <p className="mb-2 text-[10.5px] font-bold uppercase tracking-wider text-orange-light">Step {index + 1}</p>
             <BilingualField label={`Step ${index + 1} title`} base={`step${index}Title`} en={step.title.en} fil={step.title.fil} maxLength={120} />
             <div className="mt-2">
               <BilingualField label={`Step ${index + 1} description`} base={`step${index}Body`} en={step.body.en} fil={step.body.fil} textarea maxLength={500} />
@@ -194,7 +194,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         ))}
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-white">Why Choose MasterLabX</h3>
+        <h3 className="text-[12.5px] font-semibold text-white">Why Choose KitHaus</h3>
         {content.why.items.map((item, index) => (
           <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <BilingualField label={`Card ${index + 1} title`} base={`why${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />

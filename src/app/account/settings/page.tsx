@@ -46,7 +46,7 @@ export default async function SettingsPage() {
       <div className="grid-stack gap-5 lg:grid-cols-2">
         <div className="card p-5">
           <h2 className="flex items-center gap-2 text-[15px] text-white">
-            <MailCheck size={16} className="text-purple-bright" /> {locale === "fil" ? "Email verification" : "Email verification"}
+            <MailCheck size={16} className="text-orange-bright" /> {locale === "fil" ? "Email verification" : "Email verification"}
           </h2>
           <p className="mt-1 text-[12px] leading-relaxed text-faint">
             {auth.emailVerified
@@ -67,7 +67,7 @@ export default async function SettingsPage() {
 
         <div className="card p-5">
           <h2 className="flex items-center gap-2 text-[15px] text-white">
-            <ShieldCheck size={16} className="text-purple-bright" /> {locale === "fil" ? "Seguridad" : "Security"}
+            <ShieldCheck size={16} className="text-orange-bright" /> {locale === "fil" ? "Seguridad" : "Security"}
           </h2>
           <p className="mt-1 text-[12px] leading-relaxed text-faint">
             {locale === "fil"
@@ -88,8 +88,8 @@ export default async function SettingsPage() {
       <div className="rounded-xl border border-line bg-ink-2 px-4 py-3">
         <p className="text-[11.5px] leading-relaxed text-faint">
           {locale === "fil"
-            ? "Hindi kailanman hihingi ang MasterLabX ng password, OTP, o bayad sa labas ng website. I-report ang kahina-hinalang mensahe sa official.masterlabx@gmail.com."
-            : "MasterLabX never asks for your password, one-time code, or payment outside this website. Report suspicious messages to official.masterlabx@gmail.com."}
+            ? "Hindi kailanman hihingi ang KitHaus ng password, OTP, o bayad sa labas ng website. I-report ang kahina-hinalang mensahe sa official.masterlabx@gmail.com."
+            : "KitHaus never asks for your password, one-time code, or payment outside this website. Report suspicious messages to official.masterlabx@gmail.com."}
         </p>
       </div>
     </div>

@@ -61,7 +61,7 @@ export default async function AdminOverviewPage() {
             className={`card card-hover p-4 ${stat.highlight ? "border-[rgba(251,191,36,0.4)]!" : ""}`}
           >
             <div className="flex items-center justify-between">
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated ${stat.highlight ? "text-amber-300" : "text-purple-bright"}`}>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated ${stat.highlight ? "text-amber-300" : "text-orange-bright"}`}>
                 <stat.icon size={15} />
               </span>
               <ArrowRight size={12} className="text-faint" />
@@ -76,7 +76,7 @@ export default async function AdminOverviewPage() {
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-line/70 px-4 py-3">
             <h2 className="text-[13.5px] text-white">Recent orders</h2>
-            <Link href="/admin/orders" className="text-[11.5px] text-lilac hover:text-white">
+            <Link href="/admin/orders" className="text-[11.5px] text-orange-light hover:text-white">
               All orders
             </Link>
           </div>
@@ -98,7 +98,7 @@ export default async function AdminOverviewPage() {
                   {(recent.data ?? []).map((order) => (
                     <tr key={order.id}>
                       <td>
-                        <Link href={`/admin/orders/${order.id}`} className="font-semibold text-white hover:text-lilac">
+                        <Link href={`/admin/orders/${order.id}`} className="font-semibold text-white hover:text-orange-light">
                           {order.order_code}
                         </Link>
                         <p className="max-w-[180px] truncate text-[11px] text-faint">{order.product_name}</p>
@@ -133,19 +133,19 @@ export default async function AdminOverviewPage() {
             <ul className="mt-2 space-y-2 text-[12px]">
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Receipts to review</span>
-                <Link href="/admin/verification" className="flex items-center gap-1 font-semibold text-lilac hover:text-white">
+                <Link href="/admin/verification" className="flex items-center gap-1 font-semibold text-orange-light hover:text-white">
                   <Bell size={12} /> {pendingReview.count ?? 0}
                 </Link>
               </li>
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Rejected receipts</span>
-                <Link href="/admin/orders?status=rejected" className="font-semibold text-lilac hover:text-white">
+                <Link href="/admin/orders?status=rejected" className="font-semibold text-orange-light hover:text-white">
                   {rejected.count ?? 0}
                 </Link>
               </li>
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Unpublished drafts</span>
-                <Link href="/admin/products?status=draft" className="font-semibold text-lilac hover:text-white">
+                <Link href="/admin/products?status=draft" className="font-semibold text-orange-light hover:text-white">
                   {(products.count ?? 0) - (published.count ?? 0)}
                 </Link>
               </li>

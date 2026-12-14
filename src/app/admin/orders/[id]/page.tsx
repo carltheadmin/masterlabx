@@ -41,7 +41,7 @@ export default async function AdminOrderPage({
         <h1 className="text-[18px] text-white">This order could not be loaded</h1>
         <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
           Reload the page. If it keeps happening, check the server log for this message:
-          <code className="mx-1 break-all rounded bg-ink-2 px-1.5 py-0.5 text-[11px] text-lilac">{orderError.message}</code>
+          <code className="mx-1 break-all rounded bg-ink-2 px-1.5 py-0.5 text-[11px] text-orange-light">{orderError.message}</code>
         </p>
         <Link href="/admin/orders" className="btn btn-secondary btn-sm mt-4">
           <ArrowLeft size={12} /> All orders
@@ -124,13 +124,13 @@ export default async function AdminOrderPage({
               <div>
                 <dt className="text-faint">Full name</dt>
                 <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">
-                  <User size={12} className="text-purple-bright" /> {order.customer_name || profile?.full_name || "—"}
+                  <User size={12} className="text-orange-bright" /> {order.customer_name || profile?.full_name || "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-faint">Gmail {order.user_id ? "(account)" : "(guest checkout)"}</dt>
                 <dd className="mt-0.5 flex items-center gap-1.5 break-all font-semibold text-white">
-                  <Mail size={12} className="text-purple-bright" /> {order.customer_email || profile?.email || "—"}
+                  <Mail size={12} className="text-orange-bright" /> {order.customer_email || profile?.email || "—"}
                 </dd>
               </div>
               <div>
@@ -190,7 +190,7 @@ export default async function AdminOrderPage({
 
             <div className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2.5">
               <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-faint">Customer tracking link</p>
-              <p className="mt-1 break-all font-mono text-[10.5px] leading-relaxed text-lilac/90">
+              <p className="mt-1 break-all font-mono text-[10.5px] leading-relaxed text-orange-light/90">
                 {trackingUrl ?? "—"}
               </p>
               <p className="mt-1 text-[10.5px] leading-relaxed text-faint">
@@ -220,7 +220,7 @@ export default async function AdminOrderPage({
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[13.5px] text-white">
-              <FileText size={14} className="text-purple-bright" /> Receipt history ({receipts.length})
+              <FileText size={14} className="text-orange-bright" /> Receipt history ({receipts.length})
             </h2>
             {receipts.length === 0 ? (
               <p className="mt-2 text-[12px] text-muted">No receipt submitted yet.</p>
@@ -266,7 +266,7 @@ export default async function AdminOrderPage({
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[13.5px] text-white">
-              <History size={14} className="text-purple-bright" /> Order events
+              <History size={14} className="text-orange-bright" /> Order events
             </h2>
             <ol className="mt-3 space-y-2">
               {(events ?? []).map((event) => (

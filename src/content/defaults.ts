@@ -94,7 +94,7 @@ export const defaultContent: SiteContent = {
     ],
   },
   why: {
-    eyebrow: b("Why MasterLabX", "Bakit MasterLabX"),
+    eyebrow: b("Why KitHaus", "Bakit KitHaus"),
     title: b("Affordable skills, real extras", "Abot-kayang skill, totoong dagdag na halaga"),
     description: b("Built for people who want useful Claude Skills without inflated prices or complicated funnels.", "Para sa mga taong gusto ng kapaki-pakinabang na Claude Skill na hindi sobrang mahal at hindi kumplikado."),
     items: [
@@ -113,7 +113,7 @@ export const defaultContent: SiteContent = {
   contact: {
     eyebrow: b("Support", "Suporta"),
     title: b("Need Help? We're Here to Assist.", "Kailangan ng Tulong? Narito Kami Para Tumulong."),
-    description: b("Have questions about a product, your order, or the purchasing process? Contact the MasterLabX support team through our official channels.", "May tanong tungkol sa produkto, order, o proseso ng pagbili? Makipag-ugnayan sa MasterLabX support team sa aming opisyal na channel."),
+    description: b("Have questions about a product, your order, or the purchasing process? Contact the KitHaus support team through our official channels.", "May tanong tungkol sa produkto, order, o proseso ng pagbili? Makipag-ugnayan sa KitHaus support team sa aming opisyal na channel."),
     responseNote: b("Support is handled manually. Please include your Order ID so we can help faster.", "Manu-manong ginagawa ang suporta. Isama ang iyong Order ID upang mas mabilis kaming makasagot."),
   },
   store: {
@@ -122,7 +122,7 @@ export const defaultContent: SiteContent = {
   },
   howItWorksPage: {
     title: b("From browsing to Gmail delivery", "Mula pag-browse hanggang delivery sa Gmail"),
-    description: b("MasterLabX keeps ordering deliberately simple: one product per order, manual payment review, and manual delivery to your registered Gmail.", "Sadyang simple ang pag-order sa MasterLabX: isang produkto kada order, manu-manong pag-verify ng bayad, at manu-manong delivery sa iyong rehistradong Gmail."),
+    description: b("KitHaus keeps ordering deliberately simple: one product per order, manual payment review, and manual delivery to your registered Gmail.", "Sadyang simple ang pag-order sa KitHaus: isang produkto kada order, manu-manong pag-verify ng bayad, at manu-manong delivery sa iyong rehistradong Gmail."),
     deliveryHeading: b("What arrives in your Gmail", "Ano ang dumarating sa iyong Gmail"),
     deliveryBody: b("After your payment is verified, the admin sends three things manually: the Claude Skill, the bonus Masterprompt, and the full video guide. Check Inbox, Spam, and Promotions, and keep your registered email active.", "Pagkatapos ma-verify ang bayad, manu-manong ipinapadala ng admin ang tatlong bagay: ang Claude Skill, bonus Masterprompt, at kumpletong video guide. Tingnan ang Inbox, Spam, at Promotions, at panatilihing aktibo ang rehistradong email."),
     paymentHeading: b("How payment review works", "Paano ang review ng bayad"),
@@ -135,7 +135,7 @@ export const defaultContent: SiteContent = {
   contactPage: {
     title: b("Let's Get You the Help You Need.", "Tulungan Ka Namin sa Kailangan Mo."),
     description: b("Whether you have a question about our Claude Skills, need assistance with an order, or want help with your purchase, our support team is ready to assist.", "Kung may tanong ka tungkol sa aming Claude Skill, kailangan ng tulong sa order, o gustong malaman ang tungkol sa binili, handa ang aming support team na tumulong."),
-    discordBody: b("Ask order questions, follow delivery updates, and read announcements in the official MasterLabX server.", "Magtanong tungkol sa order, sundan ang delivery updates, at basahin ang mga anunsyo sa opisyal na MasterLabX server."),
+    discordBody: b("Ask order questions, follow delivery updates, and read announcements in the official KitHaus server.", "Magtanong tungkol sa order, sundan ang delivery updates, at basahin ang mga anunsyo sa opisyal na KitHaus server."),
     emailBody: b("Best for receipt problems and anything that needs a private reply. Include your Order ID so support can find it fast.", "Pinakamainam para sa problema sa resibo at anumang kailangan ng pribadong sagot. Isama ang Order ID para mabilis itong mahanap."),
   },
   footer: {
@@ -231,10 +231,10 @@ export const defaultPaymentSettings: PaymentSettings = {
 };
 
 export const defaultEmailSettings: EmailSettings = {
-  senderName: "MasterLabX",
+  senderName: "KitHaus",
   supportEmail: "official.masterlabx@gmail.com",
   adminNotificationEmail: "official.masterlabx@gmail.com",
-  signature: "MasterLabX — Your Hub for AI Mastery",
+  signature: "KitHaus — Your Hub for AI Mastery",
   verificationEnabled: true,
   resetEnabled: true,
   securityNoticesEnabled: true,
@@ -245,7 +245,7 @@ export const defaultEmailSettings: EmailSettings = {
 };
 
 export const defaultGeneralSettings: GeneralSettings = {
-  storeName: "MasterLabX",
+  storeName: "KitHaus",
   supportEmail: "official.masterlabx@gmail.com",
   discordUrl: "https://discord.gg/JDd8y8dxzn",
   maintenanceNote: { en: "", fil: "" },
@@ -253,7 +253,7 @@ export const defaultGeneralSettings: GeneralSettings = {
 };
 
 export const defaultFaqs = [
-  { category_en: "General", category_fil: "Pangkalahatan", question_en: "What is MasterLabX?", answer_en: "MasterLabX is an online store offering affordable Claude Skills for different workflows, tasks, and trending niches.", question_fil: "Ano ang MasterLabX?", answer_fil: "Ang MasterLabX ay isang online store na nag-aalok ng abot-kayang Claude Skills para sa iba't ibang workflow, gawain, at trending niche.", sort_order: 10 },
+  { category_en: "General", category_fil: "Pangkalahatan", question_en: "What is KitHaus?", answer_en: "KitHaus is an online store offering affordable Claude Skills for different workflows, tasks, and trending niches.", question_fil: "Ano ang KitHaus?", answer_fil: "Ang KitHaus ay isang online store na nag-aalok ng abot-kayang Claude Skills para sa iba't ibang workflow, gawain, at trending niche.", sort_order: 10 },
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "What are Claude Skills?", answer_en: "Claude Skills are reusable instructions and resources designed to help Claude perform particular tasks and workflows more consistently.", question_fil: "Ano ang Claude Skills?", answer_fil: "Ang Claude Skills ay mga paulit-ulit na magagamit na tagubilin at resources na dinisenyo upang matulungan ang Claude na gawin ang partikular na gawain at workflow nang mas pare-pareho.", sort_order: 20 },
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "Who can use the products?", answer_en: "Anyone with a compatible Claude account can use products that meet the requirements stated on their individual product pages.", question_fil: "Sino ang makakagamit ng mga produkto?", answer_fil: "Kahit sino na may compatible na Claude account ay makakagamit ng mga produktong tumutugma sa mga requirement na nakasaad sa kanilang product page.", sort_order: 30 },
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "Are your products beginner-friendly?", answer_en: "Our products are designed to be easy to understand. Each paid purchase also includes a bonus Masterprompt and full video guide.", question_fil: "Madali ba para sa mga beginner ang inyong produkto?", answer_fil: "Dinisenyo ang aming mga produkto upang madaling maintindihan. Kasama rin sa bawat bayad na order ang bonus Masterprompt at kumpletong video guide.", sort_order: 40 },

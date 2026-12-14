@@ -61,7 +61,7 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
                   <p className="text-[11px] text-faint">{category.name_fil}</p>
                 </td>
                 <td className="font-mono text-[11.5px] text-muted">{category.slug}</td>
-                <td>{category.is_trending ? <span className="badge badge-purple">Trending</span> : <span className="text-[11px] text-faint">—</span>}</td>
+                <td>{category.is_trending ? <span className="badge badge-orange">Trending</span> : <span className="text-[11px] text-faint">—</span>}</td>
                 <td>{category.is_active ? <span className="badge badge-success">Active</span> : <span className="badge badge-neutral">Hidden</span>}</td>
                 <td className="text-[11.5px] text-muted">{category.sort_order}</td>
                 <td className="text-right">
@@ -121,10 +121,10 @@ function CategoryForm({ category, onDone }: { category: Category | null; onDone:
           <input id="descriptionFil" name="descriptionFil" defaultValue={category?.description_fil ?? ""} className="field" />
         </div>
         <label className="flex items-center gap-2 text-[12px] text-muted">
-          <input type="checkbox" name="isTrending" value="true" defaultChecked={category?.is_trending ?? true} className="h-4 w-4 accent-[#7028E8]" /> Show as trending niche
+          <input type="checkbox" name="isTrending" value="true" defaultChecked={category?.is_trending ?? true} className="h-4 w-4 accent-[#FF7900]" /> Show as trending niche
         </label>
         <label className="flex items-center gap-2 text-[12px] text-muted">
-          <input type="checkbox" name="isActive" value="true" defaultChecked={category?.is_active ?? true} className="h-4 w-4 accent-[#7028E8]" /> Active
+          <input type="checkbox" name="isActive" value="true" defaultChecked={category?.is_active ?? true} className="h-4 w-4 accent-[#FF7900]" /> Active
         </label>
       </div>
       <div className="mt-3 flex gap-2">
@@ -214,7 +214,7 @@ function FaqForm({ faq, onDone }: { faq: Faq | null; onDone: () => void }) {
           <input id="sortOrder" name="sortOrder" type="number" min={0} max={9999} defaultValue={faq?.sort_order ?? 100} className="field" />
         </div>
         <label className="flex items-end gap-2 pb-2.5 text-[12px] text-muted">
-          <input type="checkbox" name="isPublished" value="true" defaultChecked={faq?.is_published ?? true} className="h-4 w-4 accent-[#7028E8]" /> Published
+          <input type="checkbox" name="isPublished" value="true" defaultChecked={faq?.is_published ?? true} className="h-4 w-4 accent-[#FF7900]" /> Published
         </label>
       </div>
       <div className="mt-3 flex gap-2">

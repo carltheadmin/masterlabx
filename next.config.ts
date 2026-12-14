@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Permit Arena's browser preview origin for Next dev resources (fonts/HMR).
+  allowedDevOrigins: ["3000-i66zlagsc8bieup9vcmcz.e2b.app"],
   poweredByHeader: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }],

@@ -104,7 +104,17 @@ export async function getFaqs(limit?: number): Promise<Faq[]> {
     .order("sort_order", { ascending: true });
   if (limit) query = query.limit(limit);
   const { data } = await query;
-  return (data ?? []) as Faq[];
+  // The FAQ copy is persisted as-is. Present the current brand without mutating
+  // existing database rows so public pages and admin previews stay consistent.
+  return ((data ?? []) as Faq[]).map((faq) => ({
+    ...faq,
+    category_en: faq.category_en.replace(/MasterLabX/gi, "KitHaus"),
+    category_fil: faq.category_fil.replace(/MasterLabX/gi, "KitHaus"),
+    question_en: faq.question_en.replace(/MasterLabX/gi, "KitHaus"),
+    answer_en: faq.answer_en.replace(/MasterLabX/gi, "KitHaus"),
+    question_fil: faq.question_fil.replace(/MasterLabX/gi, "KitHaus"),
+    answer_fil: faq.answer_fil.replace(/MasterLabX/gi, "KitHaus"),
+  }));
 }
 
 /**

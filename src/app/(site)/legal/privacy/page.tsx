@@ -15,7 +15,7 @@ export default async function PrivacyPage() {
       {locale === "fil" ? (
         <>
           <p>
-            Iginagalang ng MasterLabX ang privacy mo. Ipinapaliwanag ng patakarang ito kung anong impormasyon ang
+            Iginagalang ng KitHaus ang privacy mo. Ipinapaliwanag ng patakarang ito kung anong impormasyon ang
             kinokolekta namin, bakit, at paano ito pinoprotektahan.
           </p>
           <h2>1. Impormasyong Kinokolekta</h2>
@@ -72,7 +72,7 @@ export default async function PrivacyPage() {
       ) : (
         <>
           <p>
-            MasterLabX respects your privacy. This policy explains what information we collect, why we collect it, and
+            KitHaus respects your privacy. This policy explains what information we collect, why we collect it, and
             how it is protected.
           </p>
           <h2>1. Information we collect</h2>

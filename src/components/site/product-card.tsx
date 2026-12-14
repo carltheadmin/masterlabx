@@ -20,20 +20,20 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0a0810]"
+        className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#111111]"
         tabIndex={-1}
         aria-hidden
       >
         {product.banner_path ? (
           <ProductBanner path={product.banner_path} alt={product.banner_alt || title} />
         ) : (
-          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(122,43,240,0.16),transparent_70%)]">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(255,121,0,0.16),transparent_70%)]">
             <Logo height={16} className="opacity-85" />
           </div>
         )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.is_featured && (
-            <span className="badge badge-purple backdrop-blur">
+            <span className="badge badge-orange backdrop-blur">
               <Star size={9} fill="currentColor" /> {t(locale, "common.featured")}
             </span>
           )}
@@ -51,7 +51,7 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
           <p className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-faint">{categoryName}</p>
         )}
         <h3 className="break-token text-[16px] font-bold leading-snug tracking-[-0.022em] text-white">
-          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-lilac">
+          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-orange-light">
             {title}
           </Link>
         </h3>
@@ -60,10 +60,10 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
         {!product.is_free && (
           <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-faint">
             <li className="flex items-center gap-1.5">
-              <Gift size={11} className="text-purple-bright" /> Masterprompt
+              <Gift size={11} className="text-orange-bright" /> Masterprompt
             </li>
             <li className="flex items-center gap-1.5">
-              <Video size={11} className="text-purple-bright" /> Video guide
+              <Video size={11} className="text-orange-bright" /> Video guide
             </li>
           </ul>
         )}
@@ -107,7 +107,7 @@ export function ProductBanner({ path, alt, className = "" }: { path: string; alt
 export function EmptyProducts({ locale, adminHint = false }: { locale: Locale; adminHint?: boolean }) {
   return (
     <div className="surface flex flex-col items-center justify-center px-6 py-14 text-center sm:py-16">
-      <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-purple-bright">
+      <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-orange-bright">
         <ShoppingBag size={18} />
       </span>
       <h3 className="text-[17px] tracking-[-0.02em] text-white">
@@ -119,7 +119,7 @@ export function EmptyProducts({ locale, adminHint = false }: { locale: Locale; a
           : "Products appear here the moment they are published in the admin dashboard. Nothing is mocked or pre-filled."}
       </p>
       {adminHint && (
-        <p className="mt-3 rounded-lg border border-line bg-card px-3 py-2 text-[11.5px] text-lilac">
+        <p className="mt-3 rounded-lg border border-line bg-card px-3 py-2 text-[11.5px] text-orange-light">
           {locale === "fil"
             ? "Mag-log in bilang admin at pumunta sa Admin → Products → Add Product upang magsimula."
             : "Log in as the admin and open Admin → Products → Add Product to publish the first Claude Skill."}
@@ -147,7 +147,7 @@ export function IncludedList({ locale }: { locale: Locale }) {
     <ul className="space-y-2">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2 text-[13px] text-muted">
-          <Check size={14} className="mt-0.5 shrink-0 text-purple-bright" />
+          <Check size={14} className="mt-0.5 shrink-0 text-orange-bright" />
           {item}
         </li>
       ))}

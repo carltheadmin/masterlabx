@@ -44,7 +44,7 @@ export function EmailSettingsForm({ settings }: { settings: EmailSettings }) {
           { name: "securityNoticesEnabled", label: "Security notices", value: settings.securityNoticesEnabled },
         ].map((toggle) => (
           <label key={toggle.name} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-[12px] text-muted">
-            <input type="checkbox" name={toggle.name} defaultChecked={toggle.value} className="h-4 w-4 accent-[#7028E8]" /> {toggle.label}
+            <input type="checkbox" name={toggle.name} defaultChecked={toggle.value} className="h-4 w-4 accent-[#FF7900]" /> {toggle.label}
           </label>
         ))}
       </div>

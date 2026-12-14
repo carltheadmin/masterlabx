@@ -55,7 +55,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             key={value || "all"}
             href={value ? `/admin/orders?status=${value}${query ? `&q=${encodeURIComponent(query)}` : ""}` : "/admin/orders"}
             className={`rounded-full border px-3 py-1.5 text-[11.5px] font-semibold capitalize ${
-              status === value ? "border-purple-bright bg-[rgba(112,40,232,0.16)] text-white" : "border-line text-muted hover:text-white"
+              status === value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-white" : "border-line text-muted hover:text-white"
             }`}
           >
             {value ? value.replace("_", " ") : "All"}

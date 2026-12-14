@@ -40,7 +40,7 @@ export default async function EditProductPage({
       {(versions ?? []).length > 0 && (
         <section className="mt-6 card p-5">
           <h2 className="flex items-center gap-2 text-[13.5px] text-white">
-            <FileClock size={14} className="text-purple-bright" /> Version history
+            <FileClock size={14} className="text-orange-bright" /> Version history
           </h2>
           <p className="mt-0.5 text-[11.5px] text-faint">Every save keeps a snapshot. File replacements are also stored as new objects, so previous deliveries can be traced.</p>
           <ol className="mt-3 divide-y divide-line/70">

@@ -24,8 +24,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-shell/90 backdrop-blur-xl">
         <div className="container-x flex h-[64px] items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link href="/" aria-label="MasterLabX home">
-              <Logo height={18} />
+            <Link href="/" aria-label="KitHaus home">
+              <Logo height={24} />
             </Link>
             <span className="hidden h-5 w-px bg-line sm:block" />
             <span className="hidden text-[12px] font-medium text-muted sm:block">{t(locale, "account.title")}</span>

@@ -27,7 +27,7 @@ export default async function MyProductsPage() {
 
       {products.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
-          <Package size={22} className="mx-auto text-purple-bright" />
+          <Package size={22} className="mx-auto text-orange-bright" />
           <h2 className="mt-3 text-[16px] text-white">{t(locale, "account.noProducts")}</h2>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-muted">
             {locale === "fil"
@@ -43,7 +43,7 @@ export default async function MyProductsPage() {
           {products.map((item) => (
             <div key={item.id} className="card p-5">
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.1)] text-lilac">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(255,121,0,0.3)] bg-[rgba(255,121,0,0.1)] text-orange-light">
                   <CheckCircle2 size={16} />
                 </span>
                 <span className={`badge ${item.status === "delivered" ? "badge-success" : "badge-info"}`}>
@@ -56,10 +56,10 @@ export default async function MyProductsPage() {
               </p>
               <div className="mt-3 space-y-1.5 text-[12px] text-muted">
                 <p className="flex items-center gap-1.5">
-                  <PlayCircle size={12} className="text-purple-bright" /> {locale === "fil" ? "Video guide sa iyong Gmail" : "Video guide in your Gmail"}
+                  <PlayCircle size={12} className="text-orange-bright" /> {locale === "fil" ? "Video guide sa iyong Gmail" : "Video guide in your Gmail"}
                 </p>
                 <p className="flex items-center gap-1.5">
-                  <Lock size={12} className="text-purple-bright" /> {locale === "fil" ? "Personal use na lisensya" : "Personal-use license"}
+                  <Lock size={12} className="text-orange-bright" /> {locale === "fil" ? "Personal use na lisensya" : "Personal-use license"}
                 </p>
               </div>
               <Link href={`/account/orders/${item.id}`} className="btn btn-secondary btn-sm mt-4 w-full">

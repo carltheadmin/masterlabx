@@ -33,7 +33,7 @@ export default async function NotificationsPage() {
 
       {notifications.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
-          <Bell size={22} className="mx-auto text-purple-bright" />
+          <Bell size={22} className="mx-auto text-orange-bright" />
           <h2 className="mt-3 text-[16px] text-white">{t(locale, "account.noNotifications")}</h2>
           <p className="mt-1.5 text-[12.5px] text-muted">
             {locale === "fil" ? "Makakatanggap ka ng abiso tungkol sa order, bayad, at delivery." : "You will be notified about orders, payments, and delivery."}

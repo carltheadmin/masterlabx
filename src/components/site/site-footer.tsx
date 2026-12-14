@@ -23,17 +23,17 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#07060b]">
+    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#101010]">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-56 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full opacity-50 blur-[110px]"
-        style={{ background: "radial-gradient(ellipse at center, rgba(122,43,240,0.28), transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at center, rgba(255,121,0,0.28), transparent 70%)" }}
       />
       <div className="container-x relative">
         <div className="grid-stack gap-10 py-14 md:grid-cols-12 md:gap-8 md:py-16">
           <div className="md:col-span-5 lg:col-span-4">
-            <Link href="/" aria-label="MasterLabX home" className="inline-flex">
-              <Logo height={25} />
+            <Link href="/" aria-label="KitHaus home" className="inline-flex">
+              <Logo height={32} />
             </Link>
             <p className="mt-5 max-w-sm text-[13.5px] leading-relaxed text-muted">
               {content.footer.description[locale] || content.footer.description.en}
@@ -43,7 +43,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 href={`mailto:${supportEmail}`}
                 className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
               >
-                <Mail size={14} className="text-purple-bright" /> {supportEmail}
+                <Mail size={14} className="text-orange-bright" /> {supportEmail}
               </a>
               <a
                 href={discordUrl}
@@ -51,7 +51,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
               >
-                <MessageCircle size={14} className="text-purple-bright" /> discord.gg/JDd8y8dxzn
+                <MessageCircle size={14} className="text-orange-bright" /> discord.gg/JDd8y8dxzn
               </a>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
         <div className="flex flex-col items-start justify-between gap-3 py-6 text-[11.5px] text-faint sm:flex-row sm:items-center">
           <p className="flex items-center gap-2">
             <span>
-              © {year} MasterLabX. {t(locale, "footer.rights")}
+              © {year} KitHaus. {t(locale, "footer.rights")}
             </span>
           </p>
           <p>{t(locale, "footer.madeFor")}</p>

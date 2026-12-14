@@ -35,11 +35,11 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
           className="absolute -top-52 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full opacity-[0.55] blur-[130px]"
-          style={{ background: "radial-gradient(ellipse at center, rgba(122,43,240,0.42), transparent 68%)" }}
+          style={{ background: "radial-gradient(ellipse at center, rgba(255,121,0,0.42), transparent 68%)" }}
         />
         <div
           className="absolute -bottom-64 right-[-12%] h-[520px] w-[520px] rounded-full opacity-40 blur-[120px]"
-          style={{ background: "radial-gradient(circle, rgba(155,92,255,0.3), transparent 68%)" }}
+          style={{ background: "radial-gradient(circle, rgba(255,154,0,0.3), transparent 68%)" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
       </div>
@@ -51,10 +51,10 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
             <h1 className="h1 animate-rise text-white" style={{ animationDelay: "60ms" }}>
               {content.hero.titleTop[locale]}{" "}
               <span className="relative inline-block">
-                <span className="accent text-[1.04em] text-lilac">{content.hero.titleHighlight[locale]}</span>
+                <span className="accent text-[1.04em] text-orange-light">{content.hero.titleHighlight[locale]}</span>
                 <svg
                   aria-hidden
-                  className="absolute -bottom-1.5 left-0 h-2.5 w-full text-purple-bright/70 sm:-bottom-2 sm:h-3"
+                  className="absolute -bottom-1.5 left-0 h-2.5 w-full text-orange-bright/70 sm:-bottom-2 sm:h-3"
                   viewBox="0 0 320 12"
                   fill="none"
                   preserveAspectRatio="none"
@@ -91,7 +91,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                       key={index}
                       className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] py-1.5 pl-2 pr-3"
                     >
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-purple/20 text-lilac">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange/20 text-orange-light">
                         <Icon size={11} />
                       </span>
                       <span className="text-[11.5px] font-medium text-muted">{item.title[locale]}</span>
@@ -107,9 +107,9 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
               <div
                 aria-hidden
                 className="absolute -inset-8 rounded-[36px] opacity-70 blur-2xl"
-                style={{ background: "radial-gradient(circle at 40% 20%, rgba(122,43,240,0.34), transparent 65%)" }}
+                style={{ background: "radial-gradient(circle at 40% 20%, rgba(255,121,0,0.34), transparent 65%)" }}
               />
-              <div className="relative overflow-hidden rounded-[20px] border border-white/[0.09] bg-[#0c0a12]/90 shadow-[0_50px_120px_-60px_rgba(122,43,240,0.9)] backdrop-blur-sm">
+              <div className="relative overflow-hidden rounded-[20px] border border-white/[0.09] bg-[#151515]/90 shadow-[0_50px_120px_-60px_rgba(255,121,0,0.45)] backdrop-blur-sm">
                 <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
                   <Logo height={13} />
                   <div className="flex items-center gap-1.5">
@@ -131,7 +131,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                         href={`/product/${product.slug}`}
                         className="group flex gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04]"
                       >
-                        <div className="relative h-[68px] w-[120px] shrink-0 overflow-hidden rounded-lg bg-[#0a0810]">
+                        <div className="relative h-[68px] w-[120px] shrink-0 overflow-hidden rounded-lg bg-[#111111]">
                           {product.banner_path ? (
                             <ProductBanner path={product.banner_path} alt={product.banner_alt || product.name} />
                           ) : (
@@ -145,11 +145,11 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                             {locale === "fil" && product.name_fil ? product.name_fil : product.name}
                           </p>
                           <p className="mt-1 flex items-center gap-1 text-[10px] text-faint">
-                            <Gift size={9} className="text-purple-bright" /> Masterprompt
+                            <Gift size={9} className="text-orange-bright" /> Masterprompt
                             <span className="text-white/20">·</span>
-                            <Video size={9} className="text-purple-bright" /> Video
+                            <Video size={9} className="text-orange-bright" /> Video
                           </p>
-                          <p className="mt-1.5 text-[12.5px] font-bold text-lilac">{priceLabel(product, locale)}</p>
+                          <p className="mt-1.5 text-[12.5px] font-bold text-orange-light">{priceLabel(product, locale)}</p>
                         </div>
                       </Link>
                     ))}
@@ -188,7 +188,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                           key={item.title}
                           className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"
                         >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple/15 text-lilac">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange/15 text-orange-light">
                             <item.icon size={13} />
                           </span>
                           <div className="min-w-0">
@@ -368,7 +368,7 @@ export function TrendingNiches({
                       : category.description_en}
                   </p>
                 </div>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-faint transition-colors group-hover:border-purple-bright/60 group-hover:text-lilac">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-faint transition-colors group-hover:border-orange-bright/60 group-hover:text-orange-light">
                   <ArrowUpRight size={13} />
                 </span>
               </Link>
@@ -376,7 +376,7 @@ export function TrendingNiches({
           ) : (
             <div className="sm:col-span-2 lg:col-span-3">
               <div className="surface px-6 py-10 text-center">
-                <Layers className="mx-auto text-purple-bright" size={20} />
+                <Layers className="mx-auto text-orange-bright" size={20} />
                 <p className="mt-3 text-[14px] text-white">
                   {locale === "fil" ? "Wala pang naka-trending na niche" : "No trending niches selected yet"}
                 </p>
@@ -403,9 +403,9 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
             <p className="eyebrow mb-3.5">{content.bonuses.eyebrow[locale]}</p>
             <h2 className="h2 text-white">{content.bonuses.title[locale]}</h2>
             <p className="lede mt-4">{content.bonuses.description[locale]}</p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-purple-bright/30 bg-purple/10 px-3.5 py-2">
-              <Sparkles size={13} className="text-lilac" />
-              <span className="text-[11.5px] font-semibold text-lilac">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-orange-bright/30 bg-orange/10 px-3.5 py-2">
+              <Sparkles size={13} className="text-orange-light" />
+              <span className="text-[11.5px] font-semibold text-orange-light">
                 {locale === "fil" ? "Walang dagdag na bayad" : "No extra charge"}
               </span>
             </div>
@@ -420,10 +420,10 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
                   {item.number}
                 </span>
                 <div className="relative">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                     {index === 0 ? <Gift size={17} /> : <PlayCircle size={17} />}
                   </span>
-                  <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-purple-bright">
+                  <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-orange-bright">
                     Bonus {item.number}
                   </p>
                   <h3 className="mt-2 text-[17px] tracking-[-0.025em] text-white">{item.title[locale]}</h3>
@@ -467,7 +467,7 @@ export function HowItWorks({
                 <span className="font-[family-name:var(--font-display)] text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
                   Step {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.09] text-[10.5px] font-bold text-lilac transition-colors group-hover:border-purple-bright/50">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.09] text-[10.5px] font-bold text-orange-light transition-colors group-hover:border-orange-bright/50">
                   {index + 1}
                 </span>
               </div>
@@ -477,7 +477,7 @@ export function HowItWorks({
           ))}
         </ol>
         <div className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-ink-2 px-4 py-3.5">
-          <ListChecks size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+          <ListChecks size={15} className="mt-0.5 shrink-0 text-orange-bright" />
           <p className="text-[11.5px] leading-relaxed text-muted">
             {locale === "fil"
               ? "Hindi agad-agad ang delivery. Manu-manong sinusuri ang bayad at ipinapadala ang produkto sa iyong rehistradong Gmail. Tingnan ang Inbox, Spam, at Promotions."
@@ -504,7 +504,7 @@ export function WhyChooseUs({ locale, content }: { locale: Locale; content: Site
             const Icon = icons[index % icons.length];
             return (
               <div key={index} className="card card-hover card-glow p-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/10 text-lilac">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/10 text-orange-light">
                   <Icon size={16} />
                 </span>
                 <h3 className="mt-4 text-[14px] tracking-[-0.02em] text-white">{item.title[locale]}</h3>
@@ -563,7 +563,7 @@ export function SampleVideoBadge({ locale }: { locale: Locale }) {
 export function SecurityNote({ locale }: { locale: Locale }) {
   return (
     <div className="flex items-start gap-2.5 rounded-xl border border-line bg-ink-2 px-3.5 py-3">
-      <Lock size={13} className="mt-0.5 shrink-0 text-purple-bright" />
+      <Lock size={13} className="mt-0.5 shrink-0 text-orange-bright" />
       <p className="text-[11.5px] leading-relaxed text-faint">
         {locale === "fil"
           ? "Pribado ang mga product file. Ipinapadala lamang ang mga ito sa rehistradong Gmail pagkatapos ma-verify ang bayad."

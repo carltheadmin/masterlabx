@@ -99,7 +99,7 @@ export function GuestCheckoutForm({
         <div className="mt-4 grid-stack gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
-              {locale === "fil" ? "Buong pangalan" : "Full name"} <span className="text-purple-bright">*</span>
+              {locale === "fil" ? "Buong pangalan" : "Full name"} <span className="text-orange-bright">*</span>
             </span>
             <input
               name="fullName"
@@ -113,7 +113,7 @@ export function GuestCheckoutForm({
           </label>
           <label className="block">
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
-              Gmail <span className="text-purple-bright">*</span>
+              Gmail <span className="text-orange-bright">*</span>
             </span>
             <input
               name="email"
@@ -135,7 +135,7 @@ export function GuestCheckoutForm({
           </label>
         </div>
         <p className="mt-3 flex items-start gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11px] leading-relaxed text-muted">
-          <Mail size={13} className="mt-0.5 shrink-0 text-purple-bright" />
+          <Mail size={13} className="mt-0.5 shrink-0 text-orange-bright" />
           {locale === "fil"
             ? "Walang account na kailangan. Gagamitin lang namin ang Gmail mo para sa delivery at sa order na ito."
             : "No account needed. We only use your Gmail for delivery and this order."}
@@ -153,7 +153,7 @@ export function GuestCheckoutForm({
               <label
                 key={method.id}
                 className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 transition-colors ${
-                  selected === method.id ? "border-purple-bright bg-[rgba(112,40,232,0.1)]" : "border-line bg-ink-2 hover:border-line-strong"
+                  selected === method.id ? "border-orange-bright bg-[rgba(255,121,0,0.1)]" : "border-line bg-ink-2 hover:border-line-strong"
                 }`}
               >
                 <input
@@ -162,7 +162,7 @@ export function GuestCheckoutForm({
                   value={method.id}
                   checked={selected === method.id}
                   onChange={() => setSelected(method.id)}
-                  className="h-4 w-4 accent-[#7028E8]"
+                  className="h-4 w-4 accent-[#FF7900]"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13px] font-semibold text-white">{method.label}</span>
@@ -170,13 +170,13 @@ export function GuestCheckoutForm({
                     {method.region === "PH" ? "Philippines" : "International"} · {method.currency}
                   </span>
                 </span>
-                {selected === method.id && <Check size={15} className="shrink-0 text-lilac" />}
+                {selected === method.id && <Check size={15} className="shrink-0 text-orange-light" />}
               </label>
             ))}
           </div>
 
           {active && (
-            <div className="mt-4 rounded-xl border border-line bg-[#0a0810] p-4">
+            <div className="mt-4 rounded-xl border border-line bg-[#111111] p-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "checkout.instructions")}</p>
               <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{active.instructions}</p>
 
@@ -244,11 +244,11 @@ export function GuestCheckoutForm({
               type="button"
               onClick={() => inputRef.current?.click()}
               className={`mt-3 flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-7 text-center transition-colors ${
-                receiptError ? "border-red-400/50 bg-red-500/[0.04]" : "border-line-strong bg-ink-2 hover:border-purple-bright/60"
+                receiptError ? "border-red-400/50 bg-red-500/[0.04]" : "border-line-strong bg-ink-2 hover:border-orange-bright/60"
               }`}
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-elevated">
-                <Upload size={16} className="text-purple-bright" />
+                <Upload size={16} className="text-orange-bright" />
               </span>
               <span className="text-[12.5px] font-semibold text-white">
                 {locale === "fil" ? "I-upload ang screenshot ng resibo" : "Upload your payment screenshot"}
@@ -361,7 +361,7 @@ export function GuestCheckoutForm({
             type="checkbox"
             checked={agreed}
             onChange={(event) => setAgreed(event.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[#7028E8]"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]"
           />
           <span className="text-[11.5px] leading-relaxed text-muted">
             {locale === "fil"
@@ -404,9 +404,9 @@ export function GuestCheckoutForm({
 function SectionHeading({ title, required }: { title: string; required?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="h-5 w-[3px] shrink-0 rounded-full bg-purple-bright" aria-hidden />
+      <span className="h-5 w-[3px] shrink-0 rounded-full bg-orange-bright" aria-hidden />
       <h2 className="text-[14px] tracking-[-0.02em] text-white">
-        {title} {required && <span className="text-purple-bright">*</span>}
+        {title} {required && <span className="text-orange-bright">*</span>}
       </h2>
     </div>
   );

@@ -59,7 +59,7 @@ export default async function VerificationPage() {
 
       <section>
         <h2 className="mb-2 flex items-center gap-2 text-[13.5px] text-white">
-          <BadgeCheck size={14} className="text-purple-bright" /> Awaiting review ({awaiting.length})
+          <BadgeCheck size={14} className="text-orange-bright" /> Awaiting review ({awaiting.length})
         </h2>
         {awaiting.length === 0 ? (
           <div className="surface px-5 py-10 text-center text-[12.5px] text-muted">No receipts are waiting for review.</div>
@@ -69,7 +69,7 @@ export default async function VerificationPage() {
               <div key={order.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <Link href={`/admin/orders/${order.id}`} className="text-[13.5px] font-semibold text-white hover:text-lilac">
+                    <Link href={`/admin/orders/${order.id}`} className="text-[13.5px] font-semibold text-white hover:text-orange-light">
                       {order.order_code}
                     </Link>
                     <p className="mt-0.5 truncate text-[12px] font-semibold text-white">{order.customer_name || "—"}</p>

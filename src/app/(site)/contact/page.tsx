@@ -7,7 +7,7 @@ import { PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact MasterLabX support through the official Discord server or official.masterlabx@gmail.com.",
+  description: "Contact KitHaus support through the official Discord server or official.masterlabx@gmail.com.",
 };
 
 export default async function ContactPage() {
@@ -25,10 +25,10 @@ export default async function ContactPage() {
             <div
               aria-hidden
               className="absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-70 blur-[70px]"
-              style={{ background: "radial-gradient(circle, rgba(122,43,240,0.3), transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, rgba(255,121,0,0.3), transparent 70%)" }}
             />
             <div className="relative">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                 <MessageCircle size={21} />
               </span>
               <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Discord" : "Discord Support"}</h2>
@@ -41,12 +41,12 @@ export default async function ContactPage() {
           </div>
 
           <div className="card card-glow p-7 sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Mail size={21} />
             </span>
             <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Email" : "Email Support"}</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{page.emailBody[locale]}</p>
-            <a href={`mailto:${supportEmail}?subject=MasterLabX%20support%20request`} className="btn btn-secondary mt-5">
+            <a href={`mailto:${supportEmail}?subject=KitHaus%20support%20request`} className="btn btn-secondary mt-5">
               {locale === "fil" ? "Magpadala ng Email" : "Send an Email"}
             </a>
             <p className="mt-3 break-all text-[11.5px] text-faint">{supportEmail}</p>
@@ -55,7 +55,7 @@ export default async function ContactPage() {
           <div className="card p-7 sm:p-8 lg:col-span-2">
             <div className="grid-stack gap-7 sm:grid-cols-2">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                   <Clock size={16} />
                 </span>
                 <div>
@@ -68,7 +68,7 @@ export default async function ContactPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                   <ShieldAlert size={16} />
                 </span>
                 <div>

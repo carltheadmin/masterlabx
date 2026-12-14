@@ -19,7 +19,7 @@ export function FaqAccordion({ faqs, locale, groupByCategory = false }: { faqs: 
       <details key={faq.id} className="group border-b border-line/80 last:border-0">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left [&::-webkit-details-marker]:hidden">
           <span className="text-[14.5px] font-semibold leading-snug text-white">{question}</span>
-          <ChevronDown size={17} className="shrink-0 text-faint transition-transform duration-200 group-open:rotate-180 group-open:text-purple-bright" />
+          <ChevronDown size={17} className="shrink-0 text-faint transition-transform duration-200 group-open:rotate-180 group-open:text-orange-bright" />
         </summary>
         <div className="pb-5 pr-8 text-[13.5px] leading-relaxed text-muted">
           {answer.split(/(https:\/\/[^\s]+)/g).map((part, index) =>
@@ -44,7 +44,7 @@ export function FaqAccordion({ faqs, locale, groupByCategory = false }: { faqs: 
     <div className="space-y-8">
       {Array.from(groups.entries()).map(([category, items]) => (
         <section key={category}>
-          <h2 className="mb-3 font-[family-name:var(--font-display)] text-[12px] font-bold uppercase tracking-[0.18em] text-lilac">
+          <h2 className="mb-3 font-[family-name:var(--font-display)] text-[12px] font-bold uppercase tracking-[0.18em] text-orange-light">
             {category}
           </h2>
           <div className="card divide-y divide-line/60 px-5 sm:px-7">{items.map(renderItem)}</div>

@@ -49,7 +49,7 @@ export default async function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
-          <ShoppingBag size={22} className="mx-auto text-purple-bright" />
+          <ShoppingBag size={22} className="mx-auto text-orange-bright" />
           <h2 className="mt-3 text-[16px] text-white">{error ? (locale === "fil" ? "Pansamantalang hindi available" : "Temporarily unavailable") : t(locale, "account.noOrders")}</h2>
           <p className="mx-auto mt-1.5 max-w-[38ch] text-[12.5px] leading-relaxed text-muted">
             {error

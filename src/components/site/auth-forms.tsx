@@ -76,7 +76,7 @@ export function LoginForm({ action, next, locale, googleEnabled }: { action: Act
           <PasswordField name="password" label={t(locale, "common.password")} autoComplete="current-password" />
         </div>
         <div className="mt-2 text-right">
-          <Link href="/forgot-password" className="text-[12px] text-lilac hover:text-white">
+          <Link href="/forgot-password" className="text-[12px] text-orange-light hover:text-white">
             {t(locale, "auth.forgot")}
           </Link>
         </div>
@@ -133,7 +133,7 @@ export function RegisterForm({ action, next, locale, googleEnabled }: { action: 
           <PasswordField name="password" label={t(locale, "common.password")} help={t(locale, "auth.passwordHint")} />
           <PasswordField name="confirmPassword" label={t(locale, "auth.confirmPassword")} />
           <label className="flex items-start gap-2.5 text-[12px] leading-relaxed text-muted">
-            <input type="checkbox" name="agree" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#7028E8]" />
+            <input type="checkbox" name="agree" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]" />
             <span>
               {locale === "fil" ? "Sang-ayon ako sa " : "I agree to the "}
               <Link href="/legal/terms" className="link">
@@ -193,7 +193,7 @@ export function ResendVerificationForm({ action, locale, email }: { action: Acti
         <>
           <input type="hidden" name="email" value={email} />
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-card px-3.5 py-3">
-            <Mail size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+            <Mail size={15} className="mt-0.5 shrink-0 text-orange-bright" />
             <p className="text-[12px] leading-relaxed text-muted">
               {locale === "fil" ? "Ipinadala sa " : "Sent to "}
               <strong className="text-white">{email}</strong>. {t(locale, "auth.verifyHelp")}

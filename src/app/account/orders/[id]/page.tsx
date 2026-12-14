@@ -121,9 +121,9 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   return (
                     <li key={item.key} className="flex items-start gap-2.5">
                       {active ? (
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-orange-bright" />
                       ) : (
-                        <Circle size={15} className="mt-0.5 shrink-0 text-[#3a3247]" />
+                        <Circle size={15} className="mt-0.5 shrink-0 text-[#4a4a4a]" />
                       )}
                       <span className={`text-[12.5px] ${active ? "text-white" : "text-faint"}`}>
                         {locale === "fil" ? item.labelFil : item.labelEn}

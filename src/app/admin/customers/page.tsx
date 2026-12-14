@@ -107,7 +107,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
             {(customers ?? []).length === 0 && (
               <tr>
                 <td colSpan={7} className="py-10 text-center">
-                  <Users size={20} className="mx-auto text-purple-bright" />
+                  <Users size={20} className="mx-auto text-orange-bright" />
                   <p className="mt-2 text-[12px] text-muted">No customers match this search.</p>
                 </td>
               </tr>

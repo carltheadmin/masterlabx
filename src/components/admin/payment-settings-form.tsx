@@ -42,7 +42,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
                 name={`${method.id}_enabled`}
                 checked={enabled[method.id]}
                 onChange={(event) => setEnabled((current) => ({ ...current, [method.id]: event.target.checked }))}
-                className="h-4 w-4 accent-[#7028E8]"
+                className="h-4 w-4 accent-[#FF7900]"
               />
               {enabled[method.id] ? "Enabled at checkout" : "Hidden at checkout"}
             </label>

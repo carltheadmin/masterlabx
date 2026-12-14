@@ -170,17 +170,17 @@ export function DeliveryConfirmation({
   }
 
   return (
-    <form action={formAction} className="rounded-xl border border-[rgba(139,92,246,0.32)] bg-[rgba(112,40,232,0.06)] p-4">
+    <form action={formAction} className="rounded-xl border border-[rgba(255,121,0,0.32)] bg-[rgba(255,121,0,0.06)] p-4">
       <input type="hidden" name="orderId" value={orderId} />
       <p className="flex items-center gap-2 text-[12.5px] font-semibold text-white">
-        <Mail size={14} className="text-lilac" /> Manual Gmail delivery
+        <Mail size={14} className="text-orange-light" /> Manual Gmail delivery
       </p>
       <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
         Send the Claude Skill, bonus Masterprompt, and full video guide from <strong className="text-white">official.masterlabx@gmail.com</strong> to{" "}
         <strong className="break-all text-white">{customerEmail}</strong>. The website does not send private links automatically.
       </p>
       <a
-        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent("Your MasterLabX order")}`}
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent("Your KitHaus order")}`}
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn-secondary btn-sm mt-3"
@@ -188,14 +188,14 @@ export function DeliveryConfirmation({
         <ExternalLink size={12} /> Open Gmail compose
       </a>
 
-      <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-line-strong bg-[#0d0a14] px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
+      <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-line-strong bg-[#151515] px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
         <input
           type="checkbox"
           name="confirmed"
           value="on"
           checked={confirmed}
           onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#7028E8]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]"
           required
         />
         <span>

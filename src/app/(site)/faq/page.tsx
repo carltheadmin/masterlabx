@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/site/contact-section";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about MasterLabX products, bonuses, payments, manual verification, Gmail delivery, accounts, refunds, and licensing.",
+  description: "Answers about KitHaus products, bonuses, payments, manual verification, Gmail delivery, accounts, refunds, and licensing.",
 };
 
 export default async function FaqPage() {

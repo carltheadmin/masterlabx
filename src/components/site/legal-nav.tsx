@@ -31,7 +31,7 @@ export function LegalNav({ locale }: { locale: Locale }) {
             {active && (
               <span
                 aria-hidden
-                className="absolute left-0 top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-purple-bright"
+                className="absolute left-0 top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-orange-bright"
               />
             )}
             {locale === "fil" ? item.fil : item.en}

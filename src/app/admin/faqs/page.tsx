@@ -24,7 +24,7 @@ export default async function AdminFaqsPage({ searchParams }: { searchParams: Pr
       {params.error === "1" && <p className="mb-3 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] px-3 py-2 text-[12px] text-red-200">The starter FAQs could not be imported.</p>}
 
       {isEmpty && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(139,92,246,0.35)] bg-[rgba(112,40,232,0.08)] px-4 py-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(255,121,0,0.35)] bg-[rgba(255,121,0,0.08)] px-4 py-3">
           <div>
             <p className="text-[12.5px] font-semibold text-white">The FAQ table is empty</p>
             <p className="mt-0.5 text-[11.5px] text-muted">

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: product.name,
     description: product.short_desc,
     openGraph: {
-      title: `${product.name} · MasterLabX`,
+      title: `${product.name} · KitHaus`,
       description: product.short_desc,
       images: image ? [image] : ["/opengraph-image.png"],
     },

@@ -26,7 +26,7 @@ export function AuthShell({
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 30% 20%, rgba(112,40,232,0.22), transparent 55%), radial-gradient(circle at 70% 80%, rgba(139,92,246,0.12), transparent 55%)",
+              "radial-gradient(circle at 30% 20%, rgba(255,121,0,0.22), transparent 55%), radial-gradient(circle at 70% 80%, rgba(255,121,0,0.12), transparent 55%)",
           }}
         />
         <svg aria-hidden className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 800 900" fill="none" preserveAspectRatio="none">
@@ -34,14 +34,14 @@ export function AuthShell({
           <path d="M-50 760C200 660 380 600 580 640C720 668 780 740 860 710" stroke="url(#auth-line)" strokeWidth="1" />
           <defs>
             <linearGradient id="auth-line" x1="0" y1="0" x2="800" y2="0">
-              <stop stopColor="#7028E8" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#8B5CF6" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#7028E8" stopOpacity="0" />
+              <stop stopColor="#FF7900" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#FF9A00" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#FF7900" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
         <div className="relative flex h-full flex-col justify-between p-12">
-          <Link href="/" aria-label="MasterLabX home">
+          <Link href="/" aria-label="KitHaus home">
             <Logo height={26} />
           </Link>
           <div className="max-w-md">
@@ -49,11 +49,11 @@ export function AuthShell({
             <h2 className="text-[clamp(2rem,3.2vw,2.7rem)] font-bold text-white">
               {locale === "fil" ? (
                 <>
-                  Isang account para sa <span className="text-lilac">lahat ng order</span>.
+                  Isang account para sa <span className="text-orange-light">lahat ng order</span>.
                 </>
               ) : (
                 <>
-                  One account for every <span className="text-lilac">Claude Skill</span> you order.
+                  One account for every <span className="text-orange-light">Claude Skill</span> you order.
                 </>
               )}
             </h2>
@@ -69,7 +69,7 @@ export function AuthShell({
                 { icon: PlayCircle, text: locale === "fil" ? "Kumpletong video guide pagkatapos ng delivery" : "Full video guide after delivery" },
               ].map((item) => (
                 <li key={item.text} className="flex items-center gap-3 text-[13px] text-muted">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(139,92,246,0.3)] bg-[rgba(112,40,232,0.1)] text-lilac">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(255,121,0,0.3)] bg-[rgba(255,121,0,0.1)] text-orange-light">
                     <item.icon size={15} />
                   </span>
                   {item.text}
@@ -106,7 +106,7 @@ export function AuthShell({
           </div>
         </div>
         <div className="border-t border-white/[0.06] px-5 py-4 text-center text-[11px] text-faint lg:px-8">
-          © {new Date().getFullYear()} MasterLabX · {t(locale, "footer.madeFor")}
+          © {new Date().getFullYear()} KitHaus · {t(locale, "footer.madeFor")}
         </div>
       </div>
     </div>

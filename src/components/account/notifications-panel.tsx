@@ -46,19 +46,19 @@ export function NotificationsPanel({
           }`}
         >
           <div className="flex items-start gap-3">
-            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-elevated text-faint" : "bg-[rgba(112,40,232,0.16)] text-lilac"}`}>
+            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-elevated text-faint" : "bg-[rgba(255,121,0,0.16)] text-orange-light"}`}>
               <Bell size={13} />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-[13px] font-semibold text-white">{item.title}</p>
-                {!item.read && <span className="h-1.5 w-1.5 rounded-full bg-purple-bright" aria-label="unread" />}
+                {!item.read && <span className="h-1.5 w-1.5 rounded-full bg-orange-bright" aria-label="unread" />}
               </div>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.body}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-faint">
                 <span>{item.createdAt}</span>
                 {item.link && (
-                  <Link href={item.link} className="text-lilac hover:text-white">
+                  <Link href={item.link} className="text-orange-light hover:text-white">
                     {locale === "fil" ? "Tingnan" : "View"}
                   </Link>
                 )}

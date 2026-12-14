@@ -9,12 +9,12 @@ export default function NotFound() {
         <div className="grid-bg absolute inset-0 opacity-70" />
         <div
           className="absolute -top-40 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[130px]"
-          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.32), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.32), transparent 70%)" }}
         />
       </div>
       <div className="relative w-full max-w-md text-center">
         <Logo height={26} className="mx-auto" />
-        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-bright/25 bg-purple/12 text-lilac">
+        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-bright/25 bg-orange/12 text-orange-light">
           <Compass size={20} />
         </div>
         <h1 className="mt-5 text-[26px] tracking-[-0.035em] text-white">That page is not here.</h1>

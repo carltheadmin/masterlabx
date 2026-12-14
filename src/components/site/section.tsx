@@ -34,7 +34,7 @@ export function StatCard({ value, label, accent = false }: { value: string; labe
     <div className="px-1 py-1 sm:px-2">
       <p
         className={`font-[family-name:var(--font-display)] text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-none tracking-[-0.04em] ${
-          accent ? "text-lilac" : "text-white"
+          accent ? "text-orange-light" : "text-white"
         }`}
       >
         {value}
@@ -48,7 +48,7 @@ export function QuietLink({ href, children }: { href: string; children: ReactNod
   return (
     <a
       href={href}
-      className="text-[12.5px] text-faint underline decoration-line underline-offset-4 transition-colors hover:text-lilac"
+      className="text-[12.5px] text-faint underline decoration-line underline-offset-4 transition-colors hover:text-orange-light"
     >
       {children}
     </a>

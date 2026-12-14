@@ -203,7 +203,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[14px] text-white">
-              <ImageIcon size={15} className="text-purple-bright" /> Product banner
+              <ImageIcon size={15} className="text-orange-bright" /> Product banner
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Recommended 1280×720 (16:9). JPG, PNG, WebP, or AVIF up to 5 MB. Uploads are cropped to 16:9 and optimised automatically.</p>
             <div className="mt-3">
@@ -221,14 +221,14 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               />
             </div>
             <label className="mt-2 flex items-center gap-2 text-[11.5px] text-faint">
-              <input type="checkbox" name="removeBanner" value="true" className="h-3.5 w-3.5 accent-[#7028E8]" />
+              <input type="checkbox" name="removeBanner" value="true" className="h-3.5 w-3.5 accent-[#FF7900]" />
               Remove the current banner when saving
             </label>
           </section>
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[14px] text-white">
-              <Gift size={15} className="text-purple-bright" /> Private product files
+              <Gift size={15} className="text-orange-bright" /> Private product files
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">
               Stored in a private bucket. Never exposed publicly — delivered manually through Gmail. Paid products cannot be published without all three.
@@ -279,7 +279,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[14px] text-white">
-              <Film size={15} className="text-purple-bright" /> Public sample video
+              <Film size={15} className="text-orange-bright" /> Public sample video
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Exactly one optional public sample per product. The private full video guide above is separate.</p>
             <div className="mt-3 grid-stack gap-3">
@@ -334,8 +334,8 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <h2 className="text-[14px] text-white">Publishing</h2>
             <div className="mt-3 space-y-2">
               {(["draft", "published", "archived"] as const).map((value) => (
-                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-purple-bright bg-[rgba(112,40,232,0.1)] text-white" : "border-line text-muted"}`}>
-                  <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#7028E8]" />
+                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(255,121,0,0.1)] text-white" : "border-line text-muted"}`}>
+                  <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#FF7900]" />
                   <span className="flex-1 capitalize">{value === "published" ? "Published" : value === "draft" ? "Draft (hidden)" : "Archived (hidden)"}</span>
                   {value === "published" ? <Eye size={12} /> : <EyeOff size={12} />}
                 </label>
@@ -360,7 +360,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                       key={option.value}
                       type="button"
                       onClick={() => setIsFree(option.value)}
-                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-purple-bright bg-[rgba(112,40,232,0.12)] text-white" : "border-line text-muted"}`}
+                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-orange-bright bg-[rgba(255,121,0,0.12)] text-white" : "border-line text-muted"}`}
                     >
                       {option.label}
                     </button>
@@ -388,7 +388,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                   ))}
                 </select>
                 {state.errors?.categoryId && <p className="error-text">{state.errors.categoryId}</p>}
-                <Link href="/admin/categories" className="mt-1.5 inline-block text-[11px] text-lilac hover:text-white">
+                <Link href="/admin/categories" className="mt-1.5 inline-block text-[11px] text-orange-light hover:text-white">
                   Manage niches
                 </Link>
               </div>
@@ -399,12 +399,12 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <h2 className="text-[14px] text-white">Badges</h2>
             <div className="mt-3 space-y-2">
               <label className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-muted">
-                <span className="flex items-center gap-2"><Sparkles size={13} className="text-purple-bright" /> Featured on homepage</span>
-                <input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} className="h-4 w-4 accent-[#7028E8]" />
+                <span className="flex items-center gap-2"><Sparkles size={13} className="text-orange-bright" /> Featured on homepage</span>
+                <input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} className="h-4 w-4 accent-[#FF7900]" />
               </label>
               <label className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-muted">
                 <span>Mark as new</span>
-                <input type="checkbox" name="isNew" value="true" defaultChecked={product?.is_new ?? true} className="h-4 w-4 accent-[#7028E8]" />
+                <input type="checkbox" name="isNew" value="true" defaultChecked={product?.is_new ?? true} className="h-4 w-4 accent-[#FF7900]" />
               </label>
             </div>
           </section>
@@ -460,7 +460,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           <section className="card p-5">
             <h2 className="text-[14px] text-white">Live preview</h2>
             <div className="mt-3 overflow-hidden rounded-xl border border-line bg-panel">
-              <div className="aspect-video w-full bg-[#0a0810]">
+              <div className="aspect-video w-full bg-[#111111]">
                 {banner?.publicUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={banner.publicUrl} alt="Preview" className="h-full w-full object-cover" />

@@ -44,7 +44,7 @@ export default async function HowItWorksPage() {
       <section className="section">
         <div className="container-x grid-stack gap-5 lg:grid-cols-2">
           <div className="card card-glow p-6 sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Wallet size={19} />
             </span>
             <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.paymentHeading[locale]}</h2>
@@ -57,14 +57,14 @@ export default async function HowItWorksPage() {
                 locale === "fil" ? "May dahilan kapag tinanggihan, at puwedeng magsumite muli" : "Rejections include a reason and allow resubmission",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[12.5px] text-muted">
-                  <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-purple-bright" /> {item}
+                  <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-orange-bright" /> {item}
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="card card-glow p-6 sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-bright/25 bg-purple/12 text-lilac">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Mail size={19} />
             </span>
             <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.deliveryHeading[locale]}</h2>
@@ -80,7 +80,7 @@ export default async function HowItWorksPage() {
         </div>
 
         <div className="container-x mt-8">
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-bright/25 bg-purple/[0.07] px-6 py-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-orange-bright/25 bg-orange/[0.07] px-6 py-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-[18px] text-white">{locale === "fil" ? "Handa nang mag-order?" : "Ready to place an order?"}</h2>
               <p className="mt-1 text-[13px] text-muted">

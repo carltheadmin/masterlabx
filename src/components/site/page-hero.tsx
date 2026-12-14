@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 /**
  * Shared page masthead for interior pages (store, FAQ, how it works, contact…).
  * Keeps the eyebrow → headline → lede rhythm identical everywhere and provides
- * the same soft violet glow + hairline grid the homepage hero uses.
+ * the same warm orange glow + hairline grid the homepage hero uses.
  */
 export function PageHero({
   eyebrow,
@@ -29,7 +29,7 @@ export function PageHero({
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-48 left-1/2 h-[440px] w-[880px] -translate-x-1/2 rounded-full opacity-50 blur-[130px]"
-          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.32), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.32), transparent 70%)" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
       </div>
@@ -99,7 +99,7 @@ export function HeroFacts({ locale }: { locale: Locale }) {
           key={fact.title}
           className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-3 backdrop-blur-sm"
         >
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-purple-bright/25 bg-purple/12 text-lilac">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-bright/25 bg-orange/12 text-orange-light">
             <fact.icon size={13} />
           </span>
           <span className="min-w-0">

@@ -46,7 +46,7 @@ export default async function TrackOrderPage({
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
-          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.3), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)" }}
         />
       </div>
 
@@ -128,7 +128,7 @@ export default async function TrackOrderPage({
               <Row
                 label={locale === "fil" ? "Produkto" : "Product"}
                 value={
-                  <Link href={`/product/${order.product_slug}`} className="text-lilac underline decoration-lilac/30 underline-offset-2 hover:text-white">
+                  <Link href={`/product/${order.product_slug}`} className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-white">
                     {order.product_name}
                   </Link>
                 }
@@ -144,7 +144,7 @@ export default async function TrackOrderPage({
                 <Row
                   label={locale === "fil" ? "Resibo" : "Receipt"}
                   value={order.receipt_url ? (
-                    <a href={order.receipt_url} target="_blank" rel="noreferrer noopener" className="text-lilac underline decoration-lilac/30 underline-offset-2 hover:text-white">
+                    <a href={order.receipt_url} target="_blank" rel="noreferrer noopener" className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-white">
                       {order.receipt_name}
                     </a>
                   ) : order.receipt_name}
@@ -194,7 +194,7 @@ export default async function TrackOrderPage({
           {/* private link */}
           <section className="mt-4 rounded-2xl border border-line bg-ink-2 p-4">
             <div className="flex items-start gap-2.5">
-              <ShieldCheck size={15} className="mt-0.5 shrink-0 text-purple-bright" />
+              <ShieldCheck size={15} className="mt-0.5 shrink-0 text-orange-bright" />
               <div className="min-w-0">
                 <p className="text-[12px] font-semibold text-white">
                   {locale === "fil" ? "Ito ang iyong pribadong link" : "This is your private link"}
@@ -204,7 +204,7 @@ export default async function TrackOrderPage({
                     ? "I-bookmark ito para makita ang status anumang oras. Huwag ibahagi — sinuman na may link ay makikita ang order na ito."
                     : "Bookmark it to check this order anytime. Do not share it — anyone with the link can see this order."}
                 </p>
-                <p className="mt-2 break-all rounded-lg border border-line bg-ink px-2.5 py-2 font-mono text-[10.5px] leading-relaxed text-lilac/90">
+                <p className="mt-2 break-all rounded-lg border border-line bg-ink px-2.5 py-2 font-mono text-[10.5px] leading-relaxed text-orange-light/90">
                   /order/{order.order_code}?t={token}
                 </p>
               </div>

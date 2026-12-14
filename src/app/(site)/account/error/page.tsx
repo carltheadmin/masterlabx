@@ -7,7 +7,7 @@ export default async function AccountErrorPage() {
   const locale = await getLocale();
   return (
     <div className="container-x flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <ShieldAlert size={26} className="text-purple-bright" />
+      <ShieldAlert size={26} className="text-orange-bright" />
       <h1 className="mt-4 text-[24px] text-white">{t(locale, "admin.noAccess")}</h1>
       <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted">
         {locale === "fil"

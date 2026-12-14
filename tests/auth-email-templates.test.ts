@@ -14,9 +14,9 @@ test("every Supabase auth email template is branded and has valid template varia
   assert.equal(templates.length, 13);
   for (const name of templates) {
     const html = readFileSync(join(templateDir, name), "utf8");
-    assert.match(html, /MasterLabX/, `${name} should carry the brand`);
-    assert.match(html, /masterlabx-email-logo\.png/, `${name} should use the supplied logo`);
-    assert.match(html, /#08070d/i, `${name} should use the dark email canvas`);
+    assert.match(html, /KitHaus/, `${name} should carry the brand`);
+    assert.match(html, /kithaus-wordmark\.png/, `${name} should use the supplied logo`);
+    assert.match(html, /#080808/i, `${name} should use the dark email canvas`);
     assert.doesNotMatch(html, /Supabase Auth|supabase\.io/i, `${name} should not display default Supabase branding`);
     assert.doesNotMatch(html, /\{\{\{\{|\}\}\}\}/, `${name} should not contain malformed template braces`);
     for (const [, variable] of html.matchAll(/\{\{\s*\.([A-Za-z]+)\s*\}\}/g)) {
@@ -34,8 +34,8 @@ test("action email templates keep the Supabase secure action URL", () => {
 
 test("signup confirmation subject and email CTA remain the requested copy", () => {
   const html = readFileSync(join(templateDir, "confirmation.html"), "utf8");
-  assert.match(html, /Welcome to MasterLabX!/);
-  assert.match(html, /Thank you for joining MasterLabX/);
+  assert.match(html, /Welcome to KitHaus!/);
+  assert.match(html, /Thank you for joining KitHaus/);
   assert.match(html, /Confirm My Email/);
-  assert.match(html, /Master AI\. Create More\./);
+  assert.match(html, /Your Hub for AI Mastery/);
 });

@@ -16,7 +16,7 @@ import {
 import { ContactSection } from "@/components/site/contact-section";
 
 export const metadata: Metadata = {
-  title: "MasterLabX — The Cheapest Claude Skills Store",
+  title: "KitHaus — The Cheapest Claude Skills Store",
   description:
     "Affordable Claude Skills for real workflows and trending niches. Every paid purchase includes a bonus Masterprompt and full video guide.",
 };

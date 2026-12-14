@@ -128,7 +128,7 @@ export function StoreBrowser({
             >
               <SlidersHorizontal size={15} />
               {activeFilters > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-purple px-1 text-[10px] font-bold text-white">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-white">
                   {activeFilters}
                 </span>
               )}
@@ -195,7 +195,7 @@ export function StoreBrowser({
           <button
             type="button"
             onClick={reset}
-            className="text-[11.5px] font-medium text-lilac transition-colors hover:text-white"
+            className="text-[11.5px] font-medium text-orange-light transition-colors hover:text-white"
           >
             {t(locale, "common.resetFilters")}
           </button>
@@ -210,7 +210,7 @@ export function StoreBrowser({
         </div>
       ) : (
         <div className="surface mt-4 flex flex-col items-center px-6 py-16 text-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-purple-bright">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-orange-bright">
             <Search size={19} />
           </span>
           <h2 className="mt-4 text-[17px] tracking-[-0.02em] text-white">{t(locale, "common.noResults")}</h2>

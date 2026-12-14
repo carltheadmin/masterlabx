@@ -1,35 +1,20 @@
-# MasterLabX
+# KitHaus
 
 Your Hub for AI Mastery — a bilingual (English/Filipino) store for Claude Skills with manual payment
 verification and manual Gmail delivery.
 
-- **Live:** https://masterlabx.vercel.app
+- **Production host:** configured in Vercel via `NEXT_PUBLIC_SITE_URL`; current legacy hostname stays live until the KitHaus domain is confirmed and verified.
 - **Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Supabase (Auth, Postgres, Storage) · Vercel
 
 Full architecture, security decisions and the honest verification status live in [REPORT.md](./REPORT.md).
 
 ## Brand and design system
 
-- **Logo:** `public/brand/masterlabx-official-logo.png` is the owner-supplied artwork and the only brand
-  mark in the product. It is never recoloured, cropped, redrawn or placed on a hardcoded light surface.
-  Every surface renders it through `src/components/site/logo.tsx` (`Logo`, `LogoByWidth`, `LogoLockup`),
-  which scales the untouched square PNG down and positions the lockup inside a fixed-height box, so the
-  mark stays pixel-identical in the header, footer, auth screens, account area, admin console, product
-  cards, checkout and empty states. The white "Master" half of the lockup means the mark is always shown
-  on the dark ink surfaces.
-- **Icons / social cards:** `npm run assets` derives `src/app/icon.png`, `src/app/apple-icon.png`,
-  `src/app/opengraph-image.png` and `public/favicon.png` from the same PNG (cropped to the transparent
-  margin, never redrawn). Re-run it only if the source file changes; the script asserts the 900×900
-  canvas it was measured against.
-- **Type:** Plus Jakarta Sans Variable for UI and display, Instrument Serif italic for the short accent
-  phrases that echo the italic wordmark. Both are self-hosted via Fontsource, so there is no render-blocking
-  Google Fonts request.
-- **Tokens:** `src/app/globals.css` holds the whole system — ink/surface palette, one violet brand ramp
-  sampled from the logo, spacing rhythm (`.container-x`, `.section`), type scale (`.h1`, `.h2`, `.lede`,
-  `.eyebrow`, `.accent`), controls (`.btn*`, `.field`, `.chip`, `.badge*`, `.table-wrap`, `.data-table`)
-  and the `.grid-bg` / `.glow-line` hero treatments. New UI should compose these classes instead of
-  hardcoding hex values.
-- **Responsiveness:** verified from **320px** up on every route (see *Mobile layout rules* below).
+- **Wordmark:** `public/brand/kithaus-wordmark.png` is the supplied transparent KitHaus wordmark. The shared `Logo` component uses the original PNG unchanged and positions its transparent canvas to present the lettering consistently throughout the storefront, account area, and admin console.
+- **Standalone symbol:** `public/brand/kithaus-icon.png` is the separately supplied icon used directly for the favicon and mobile/app icon. `npm run assets` copies this source for browser/app icons and builds the social preview without redrawing the logo artwork.
+- **Palette:** `src/app/globals.css` defines the deep black (`#080808`), charcoal (`#171717`), graphite (`#242424`), orange (`#FF7900`, `#FF9A00`, `#F04400`), warm off-white (`#FFF9E8`), and white, typography, controls, and shared layout classes. New UI should use those tokens and component classes.
+- **Type:** Plus Jakarta Sans Variable for UI and display, Instrument Serif italic for short accent phrases. Both are self-hosted via Fontsource.
+- **Responsiveness:** verified from 320px up on every route (see *Mobile layout rules* below).
 
 ---
 
@@ -48,7 +33,7 @@ keep it that way, and each one exists because a phone screenshot proved the fail
    also carry **`.break-token`** (`overflow-wrap: anywhere`) because those come straight from the admin
    console. Flex children that hold such text need `min-w-0` — a flex item's default `min-width: auto`
    refuses to shrink below its min-content width.
-3. **Clip only decoration, with `clip`.** `html` has `overflow-x: clip` so the aria-hidden violet blooms
+3. **Clip only decoration, with `clip`.** `html` has `overflow-x: clip` so the aria-hidden orange blooms
    can bleed off the edge without the page scrolling sideways. Prefer `overflow-x-clip` over `overflow-
    hidden` on any section holding a glow: `hidden` creates a scroll container (so `position: sticky`
    inside it stops working), and an un-clipped wide bloom widens the initial containing block, which
@@ -79,7 +64,7 @@ npm run dev                    # http://localhost:3000
 ```bash
 npm run typecheck              # tsc --noEmit
 npm test                       # node:test suite (validation, format, security, i18n)
-npm run assets                 # regenerate icons + social card from the official logo
+npm run assets                 # regenerate icons + social card from the supplied KitHaus artwork
 npm run build && npm start     # production build
 ```
 
@@ -158,7 +143,7 @@ update profiles set role = 'admin' where email = 'your-admin@example.com';
 
 - [ ] Enter real payment details in **Admin → Payments** and enable only the methods you can receive.
 - [ ] Replace the masked GCash/Maya/GoTyme QR images, or rely on the text details.
-- [ ] Configure custom SMTP in Supabase (or accept default-sender deliverability for now).
+- [ ] Review email sender settings in Supabase; keep custom SMTP disabled unless the owner explicitly authorizes a provider change.
 - [ ] Fill `[Registered business name]`, `[Registered business address]` and `[Jurisdiction]` in the legal pages.
 - [ ] Publish real products with 16:9 banners (≥1280×720), private skill files and video guides.
 - [ ] Only after real reviews exist, enable the customer rating and the order count on the homepage.

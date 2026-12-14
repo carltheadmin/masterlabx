@@ -64,10 +64,10 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
   return (
     <header className="sticky top-0 z-50">
       {/* Announcement strip */}
-      <div className="hidden border-b border-white/[0.06] bg-[#07060b] lg:block">
+      <div className="hidden border-b border-white/[0.06] bg-[#101010] lg:block">
         <div className="container-x flex h-[38px] items-center justify-between gap-6">
           <p className="flex min-w-0 items-center gap-2 text-[11.5px] text-muted">
-            <Sparkles size={12} className="shrink-0 text-purple-bright" aria-hidden />
+            <Sparkles size={12} className="shrink-0 text-orange-bright" aria-hidden />
             <span className="truncate">{announcement[locale]}</span>
           </p>
           <div className="flex shrink-0 items-center gap-4">
@@ -86,15 +86,15 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       <div
         className={`border-b transition-colors duration-300 ${
           scrolled
-            ? "border-white/[0.08] bg-[#060509]/85 backdrop-blur-xl"
-            : "border-white/[0.05] bg-[#060509]/60 backdrop-blur-md"
+            ? "border-white/[0.08] bg-[#080808]/85 backdrop-blur-xl"
+            : "border-white/[0.05] bg-[#080808]/60 backdrop-blur-md"
         }`}
       >
         <div className="container-x">
           <div className="flex h-[64px] items-center justify-between gap-4 lg:h-[76px]">
-            <Link href="/" className="group flex shrink-0 items-center" aria-label="MasterLabX home">
-              <Logo height={19} priority className="transition-opacity group-hover:opacity-85 sm:hidden" />
-              <Logo height={23} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
+            <Link href="/" className="group flex shrink-0 items-center" aria-label="KitHaus home">
+              <Logo height={27} priority className="transition-opacity group-hover:opacity-85 sm:hidden" />
+              <Logo height={34} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
             </Link>
 
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
@@ -159,7 +159,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       {open && (
         <div
           id="mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-[64px] z-40 overflow-y-auto border-t border-white/[0.06] bg-[#060509]/[0.98] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[64px] z-40 overflow-y-auto border-t border-white/[0.06] bg-[#080808]/[0.98] backdrop-blur-xl lg:hidden"
         >
           <div className="container-x flex min-h-full flex-col py-6">
             <nav className="flex flex-col" aria-label="Mobile">
@@ -170,7 +170,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
                   className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
-                  <span className={isActive(item.href) ? "text-lilac" : undefined}>{labels[item.key]}</span>
+                  <span className={isActive(item.href) ? "text-orange-light" : undefined}>{labels[item.key]}</span>
                   <ArrowUpRight size={16} className="text-faint" />
                 </Link>
               ))}

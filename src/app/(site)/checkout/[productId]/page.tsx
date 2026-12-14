@@ -36,7 +36,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
-          style={{ background: "radial-gradient(ellipse, rgba(122,43,240,0.3), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)" }}
         />
       </div>
       <div className="container-x relative pb-14 pt-6 md:pb-20 md:pt-8">
@@ -116,7 +116,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                   },
                 ].map((item, index) => (
                   <li key={index} className="flex gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-elevated text-[10px] font-bold text-lilac">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-elevated text-[10px] font-bold text-orange-light">
                       {index + 1}
                     </span>
                     <p className="text-[11.5px] leading-relaxed text-muted">{locale === "fil" ? item.fil : item.en}</p>
@@ -147,7 +147,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
               </div>
               <div className="p-5">
                 <div className="flex gap-3">
-                  <div className="h-[64px] w-[114px] shrink-0 overflow-hidden rounded-lg border border-line bg-[#0a0810]">
+                  <div className="h-[64px] w-[114px] shrink-0 overflow-hidden rounded-lg border border-line bg-[#111111]">
                     {banner ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={banner} alt={product.banner_alt || title} className="h-full w-full object-cover" />
@@ -165,10 +165,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
 
                 <div className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3 text-[12px] text-muted">
                   <p className="flex items-center gap-2">
-                    <Gift size={12} className="text-purple-bright" /> {locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt"}
+                    <Gift size={12} className="text-orange-bright" /> {locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt"}
                   </p>
                   <p className="flex items-center gap-2">
-                    <Video size={12} className="text-purple-bright" /> {locale === "fil" ? "Kumpletong video guide" : "Full video guide"}
+                    <Video size={12} className="text-orange-bright" /> {locale === "fil" ? "Kumpletong video guide" : "Full video guide"}
                   </p>
                 </div>
 

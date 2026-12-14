@@ -81,7 +81,7 @@ export function SecuritySettings({ locale, email }: { locale: Locale; email: str
     <form action={formAction}>
       <input type="hidden" name="email" value={email} />
       {state.message && (
-        <p className="mb-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11.5px] leading-relaxed text-lilac" role="status">
+        <p className="mb-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11.5px] leading-relaxed text-orange-light" role="status">
           {state.message}
         </p>
       )}
@@ -99,7 +99,7 @@ export function ResendVerification({ locale, email }: { locale: Locale; email: s
   return (
     <form action={formAction}>
       <input type="hidden" name="email" value={email} />
-      {state.message && <p className="mb-2 text-[11.5px] text-lilac">{state.message}</p>}
+      {state.message && <p className="mb-2 text-[11.5px] text-orange-light">{state.message}</p>}
       <button type="submit" className="btn btn-secondary btn-sm" disabled={pending}>
         {pending ? <Loader2 size={13} className="animate-spin" /> : <Mail size={13} />}{" "}
         {locale === "fil" ? "Ipadala muli ang verification" : "Resend verification email"}

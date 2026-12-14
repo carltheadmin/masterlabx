@@ -56,7 +56,7 @@ export default async function FindOrderPage({ searchParams }: { searchParams: Pr
               name="link"
               defaultValue={pasted}
               className="field"
-              placeholder="https://masterlabx.vercel.app/order/MLX-2026-01005?t=…"
+              placeholder="/order/MLX-2026-01005?t=…"
               autoComplete="off"
               spellCheck={false}
             />

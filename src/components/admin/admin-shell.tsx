@@ -50,8 +50,8 @@ export function AdminSidebar({
     <div className="flex h-full flex-col">
       <div className="flex h-[64px] items-center justify-between border-b border-line/70 px-4">
         <Link href="/admin" className="flex items-center gap-2">
-          <Logo height={14} />
-          <span className="rounded-md border border-purple-bright/25 bg-purple/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-lilac">
+          <Logo height={18} />
+          <span className="rounded-md border border-orange-bright/25 bg-orange/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-orange-light">
             Admin
           </span>
         </Link>
@@ -76,13 +76,13 @@ export function AdminSidebar({
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors ${
-                        active ? "bg-purple/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
+                        active ? "bg-orange/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon size={15} className={active ? "text-lilac" : "text-faint"} /> {item.label}
+                        <Icon size={15} className={active ? "text-orange-light" : "text-faint"} /> {item.label}
                       </span>
-                      {item.badge ? <span className="rounded-full bg-purple px-1.5 text-[10px] font-bold text-white">{item.badge}</span> : null}
+                      {item.badge ? <span className="rounded-full bg-orange px-1.5 text-[10px] font-bold text-white">{item.badge}</span> : null}
                     </Link>
                   </li>
                 );
@@ -110,8 +110,8 @@ export function AdminSidebar({
     <>
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line/70 bg-shell/95 px-4 py-3 backdrop-blur-xl lg:hidden">
         <Link href="/admin" className="flex items-center gap-2">
-          <Logo height={14} />
-          <span className="text-[9px] font-bold uppercase tracking-wider text-lilac">Admin</span>
+          <Logo height={18} />
+          <span className="text-[9px] font-bold uppercase tracking-wider text-orange-light">Admin</span>
         </Link>
         <button type="button" onClick={() => setOpen(true)} className="btn btn-secondary btn-sm px-2.5!" aria-label="Open admin menu">
           <Menu size={17} />

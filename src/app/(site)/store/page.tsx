@@ -25,7 +25,7 @@ export default async function StorePage({ searchParams }: { searchParams: Search
   return (
     <>
       <PageHero
-        eyebrow={locale === "fil" ? "Tindahan ng MasterLabX" : "MasterLabX Store"}
+        eyebrow={locale === "fil" ? "Tindahan ng KitHaus" : "KitHaus Store"}
         title={content.store.title[locale]}
         description={content.store.description[locale]}
         aside={<HeroFacts locale={locale} />}

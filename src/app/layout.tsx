@@ -8,27 +8,27 @@ import { publicEnv } from "@/lib/env";
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
   title: {
-    default: "MasterLabX — Your Hub for AI Mastery",
-    template: "%s · MasterLabX",
+    default: "KitHaus — Your Hub for AI Mastery",
+    template: "%s · KitHaus",
   },
   description:
     "The cheapest Claude Skills store. Affordable Claude Skills for real workflows and trending niches, with a bonus Masterprompt and full video guide in every paid purchase.",
-  applicationName: "MasterLabX",
+  applicationName: "KitHaus",
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png" }],
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
   },
   openGraph: {
     type: "website",
-    siteName: "MasterLabX",
-    title: "MasterLabX — The Cheapest Claude Skills Store",
+    siteName: "KitHaus",
+    title: "KitHaus — The Cheapest Claude Skills Store",
     description:
       "Affordable Claude Skills with a bonus Masterprompt and full video guide included. Manual payment review and Gmail delivery.",
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "MasterLabX" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "KitHaus" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MasterLabX — Your Hub for AI Mastery",
+    title: "KitHaus — Your Hub for AI Mastery",
     description: "Affordable Claude Skills with a bonus Masterprompt and full video guide included.",
     images: ["/opengraph-image.png"],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060509",
+  themeColor: "#080808",
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark",
