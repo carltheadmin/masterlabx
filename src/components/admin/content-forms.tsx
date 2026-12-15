@@ -160,11 +160,6 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
           <input id="verificationValue" name="verificationValue" defaultValue={content.trust.verificationValue} maxLength={40} className="field" />
         </div>
         <BilingualField label="Verification label" base="verificationLabel" en={content.trust.verificationLabel.en} fil={content.trust.verificationLabel.fil} maxLength={120} />
-        <div>
-          <label className="label" htmlFor="filesValue">Included files value</label>
-          <input id="filesValue" name="filesValue" defaultValue={content.trust.filesValue} maxLength={40} className="field" />
-        </div>
-        <BilingualField label="Included files label" base="filesLabel" en={content.trust.filesLabel.en} fil={content.trust.filesLabel.fil} maxLength={120} />
       </div>
       <BilingualField label="Statistics note" base="trustNote" en={content.trust.note.en} fil={content.trust.note.fil} textarea maxLength={600} />
       <SaveBar state={state} pending={pending} />

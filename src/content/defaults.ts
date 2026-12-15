@@ -36,8 +36,6 @@ export const defaultContent: SiteContent = {
     reviewCountLabel: b("verified reviews", "na-verify na review"),
     verificationValue: "Manual",
     verificationLabel: b("Payment Review", "Pag-verify ng Bayad"),
-    filesValue: "3 files",
-    filesLabel: b("in every paid order", "sa bawat bayad na order"),
     note: b(
       "The 1,000+ successful orders milestone reflects the store's historical order experience before this website launched. Payment review and delivery are handled manually.",
       "Ang 1,000+ matagumpay na order ay sumasalamin sa dating karanasan ng tindahan sa mga order bago pa mailunsad ang website na ito. Manu-manong ginagawa ang pag-verify ng bayad at delivery."

@@ -116,8 +116,6 @@ export async function saveContentAction(_prev: FormState | undefined, formData: 
           reviewCountLabel: bilingual(formData, "reviewCountLabel", 120),
           verificationValue: value(formData, "verificationValue", 40),
           verificationLabel: bilingual(formData, "verificationLabel", 120),
-          filesValue: value(formData, "filesValue", 40),
-          filesLabel: bilingual(formData, "filesLabel", 120),
           note: bilingual(formData, "trustNote", 600),
         },
       };

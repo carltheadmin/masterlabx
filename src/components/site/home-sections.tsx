@@ -230,7 +230,7 @@ export function TrustBand({ locale, content }: { locale: Locale; content: SiteCo
   return (
     <section className="border-b border-line/70 bg-ink-2">
       <div className="container-x py-8 md:py-10">
-        <div className="grid grid-cols-2 gap-y-7 sm:grid-cols-4 sm:divide-x sm:divide-white/[0.07]">
+        <div className="grid grid-cols-2 gap-y-7 sm:grid-cols-3 sm:divide-x sm:divide-line/70">
           <div className="sm:pr-6">
             <StatCard value={stats.ordersValue} label={stats.ordersLabel[locale]} />
           </div>
@@ -245,11 +245,8 @@ export function TrustBand({ locale, content }: { locale: Locale; content: SiteCo
               />
             )}
           </div>
-          <div className="sm:px-6">
+          <div className="col-span-2 text-center sm:col-span-1 sm:px-6 sm:text-left">
             <StatCard value={stats.verificationValue} label={stats.verificationLabel[locale]} />
-          </div>
-          <div className="sm:pl-6">
-            <StatCard value={stats.filesValue} label={stats.filesLabel[locale]} />
           </div>
         </div>
         <p className="mt-7 max-w-3xl border-t border-line/70 pt-5 text-[11.5px] leading-relaxed text-faint">

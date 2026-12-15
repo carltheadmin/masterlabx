@@ -180,8 +180,6 @@ export type SiteContent = {
     reviewCountLabel: Bilingual;
     verificationValue: string;
     verificationLabel: Bilingual;
-    filesValue: string;
-    filesLabel: Bilingual;
     note: Bilingual;
   };
   featured: { eyebrow: Bilingual; title: Bilingual; description: Bilingual; limit: number };
