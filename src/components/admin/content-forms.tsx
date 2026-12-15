@@ -142,8 +142,8 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
         </div>
         <div className="mt-3 grid-stack gap-4 md:grid-cols-3">
           <div>
-            <label className="label" htmlFor="ratingValue">Rating value (e.g. 4.5)</label>
-            <input id="ratingValue" name="ratingValue" defaultValue={content.trust.ratingValue} maxLength={10} className="field" placeholder="4.5" />
+            <label className="label" htmlFor="ratingValue">Rating or recommendation value</label>
+            <input id="ratingValue" name="ratingValue" defaultValue={content.trust.ratingValue} maxLength={40} className="field" placeholder="4.5/5 or 100%" />
           </div>
           <BilingualField label="Rating label" base="ratingLabel" en={content.trust.ratingLabel.en} fil={content.trust.ratingLabel.fil} maxLength={120} />
           <div>

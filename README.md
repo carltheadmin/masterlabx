@@ -146,5 +146,5 @@ update profiles set role = 'admin' where email = 'your-admin@example.com';
 - [ ] Review email sender settings in Supabase; keep custom SMTP disabled unless the owner explicitly authorizes a provider change.
 - [ ] Fill `[Registered business name]`, `[Registered business address]` and `[Jurisdiction]` in the legal pages.
 - [ ] Publish real products with 16:9 banners (≥1280×720), private skill files and video guides.
-- [ ] Only after real reviews exist, enable the customer rating and the order count on the homepage.
+- [ ] Keep homepage customer recommendations and order milestones aligned with verifiable customer feedback.
 - [ ] Configure Google OAuth before setting `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.

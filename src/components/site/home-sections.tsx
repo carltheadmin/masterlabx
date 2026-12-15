@@ -236,7 +236,7 @@ export function TrustBand({ locale, content }: { locale: Locale; content: SiteCo
           </div>
           <div className="sm:px-6">
             {showRating ? (
-              <StatCard value={`${stats.ratingValue}/5`} label={stats.ratingLabel[locale]} accent />
+              <StatCard value={stats.ratingValue} label={stats.ratingLabel[locale]} accent />
             ) : (
               <StatCard
                 value={locale === "fil" ? "Hindi pa na-verify" : "Not yet verified"}

@@ -110,7 +110,7 @@ export async function saveContentAction(_prev: FormState | undefined, formData: 
           ordersValue: value(formData, "ordersValue", 40) || defaultContent.trust.ordersValue,
           ordersLabel: bilingual(formData, "ordersLabel", 120),
           ratingMode,
-          ratingValue: value(formData, "ratingValue", 10),
+          ratingValue: value(formData, "ratingValue", 40),
           ratingLabel: bilingual(formData, "ratingLabel", 120),
           reviewCount: value(formData, "reviewCount", 20),
           reviewCountLabel: bilingual(formData, "reviewCountLabel", 120),

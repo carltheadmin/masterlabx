@@ -29,11 +29,11 @@ export const defaultContent: SiteContent = {
   trust: {
     ordersValue: "1,000+",
     ordersLabel: b("Successful Orders", "Matagumpay na Order"),
-    ratingMode: "hidden",
-    ratingValue: "",
-    ratingLabel: b("Customer Rating", "Rating ng Customer"),
-    reviewCount: "",
-    reviewCountLabel: b("verified reviews", "na-verify na review"),
+    ratingMode: "confirmed",
+    ratingValue: "100%",
+    ratingLabel: b("Recommended by 10 people on Facebook", "Inirerekomenda ng 10 tao sa Facebook"),
+    reviewCount: "10",
+    reviewCountLabel: b("Facebook opinions", "opinyon sa Facebook"),
     verificationValue: "Manual",
     verificationLabel: b("Payment Review", "Pag-verify ng Bayad"),
     note: b(
