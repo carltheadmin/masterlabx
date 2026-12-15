@@ -66,12 +66,12 @@ export function ProductDetail({
       </div>
       <div className="container-x relative pb-28 pt-6 md:pb-20 md:pt-8 lg:pb-20">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[11.5px] text-faint">
-          <Link href="/store" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+          <Link href="/store" className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
             <ArrowLeft size={13} /> {t(locale, "common.backToStore")}
           </Link>
           {category && (
             <>
-              <span className="text-white/20">/</span>
+              <span className="text-paper/20">/</span>
               <span className="truncate text-muted">{category}</span>
             </>
           )}
@@ -79,7 +79,7 @@ export function ProductDetail({
 
         <div className="grid-stack mt-6 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="group overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#111111] shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)]">
+            <div className="group overflow-hidden rounded-[18px] border border-line/70 bg-elevated shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)]">
               {banner ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={banner} alt={product.banner_alt || title} className="aspect-video h-auto w-full max-w-full object-cover" />
@@ -102,16 +102,16 @@ export function ProductDetail({
               )}
             </div>
 
-            <h1 className="break-token mt-4 text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.038em] text-white">{title}</h1>
+            <h1 className="break-token mt-4 text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.038em] text-paper">{title}</h1>
             <p className="break-token mt-4 text-[14.5px] leading-relaxed text-muted">{shortDesc}</p>
 
-            <div className="prose-mlx break-token mt-8 whitespace-pre-line border-t border-white/[0.06] pt-8">{fullDesc}</div>
+            <div className="prose-mlx break-token mt-8 whitespace-pre-line border-t border-line/70 pt-8">{fullDesc}</div>
 
             {(features.length > 0 || benefits.length > 0) && (
               <div className="grid-stack mt-8 gap-4 sm:grid-cols-2">
                 {features.length > 0 && (
                   <div className="card p-5">
-                    <h2 className="flex items-center gap-2 text-[14px] text-white">
+                    <h2 className="flex items-center gap-2 text-[14px] text-paper">
                       <Sparkles size={15} className="text-orange-bright" /> {locale === "fil" ? "Mga Feature" : "Features"}
                     </h2>
                     <ul className="mt-3 space-y-2">
@@ -125,7 +125,7 @@ export function ProductDetail({
                 )}
                 {benefits.length > 0 && (
                   <div className="card p-5">
-                    <h2 className="flex items-center gap-2 text-[14px] text-white">
+                    <h2 className="flex items-center gap-2 text-[14px] text-paper">
                       <BadgeCheck size={15} className="text-orange-bright" /> {locale === "fil" ? "Mga Benepisyo" : "Benefits"}
                     </h2>
                     <ul className="mt-3 space-y-2">
@@ -142,7 +142,7 @@ export function ProductDetail({
 
             {hasVideo && (
               <section className="mt-10" aria-labelledby="sample-video">
-                <h2 id="sample-video" className="break-token flex items-center gap-2 text-[17px] tracking-[-0.025em] text-white">
+                <h2 id="sample-video" className="break-token flex items-center gap-2 text-[17px] tracking-[-0.025em] text-paper">
                   <PlayCircle size={18} className="text-orange-bright" />
                   {product.sample_video_title || (locale === "fil" ? "Public sample video" : "Public sample video")}
                 </h2>
@@ -174,7 +174,7 @@ export function ProductDetail({
             )}
 
             <section className="mt-10 rounded-2xl border border-line bg-ink-2 p-5">
-              <h2 className="flex items-center gap-2 text-[15px] text-white">
+              <h2 className="flex items-center gap-2 text-[15px] text-paper">
                 <ShieldCheck size={16} className="text-orange-bright" />
                 {locale === "fil" ? "Paano ito dumarating" : "How this is delivered"}
               </h2>
@@ -189,9 +189,9 @@ export function ProductDetail({
           <aside className="lg:col-span-5">
             <div className="space-y-3.5 lg:sticky lg:top-[calc(var(--sticky-offset)+8px)]">
               <div className="card overflow-hidden">
-                <div className="border-b border-white/[0.06] bg-white/[0.02] px-5 py-5">
+                <div className="border-b border-line/70 bg-white/[0.02] px-5 py-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.price")}</p>
-                  <p className="mt-1.5 font-[family-name:var(--font-display)] text-[30px] font-bold leading-none tracking-[-0.04em] text-white">{price}</p>
+                  <p className="mt-1.5 font-[family-name:var(--font-display)] text-[30px] font-bold leading-none tracking-[-0.04em] text-paper">{price}</p>
                   {!product.is_free && product.price_php !== null && product.price_usd > 0 && (
                     <p className="mt-1.5 text-[11.5px] text-faint">USD {formatMoney(product.price_usd, "USD")}</p>
                   )}
@@ -247,8 +247,8 @@ export function ProductDetail({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/[0.07] bg-ink-2 px-4 py-3.5">
-                <p className="text-[11.5px] font-semibold text-white">
+              <div className="rounded-xl border border-line/70 bg-ink-2 px-4 py-3.5">
+                <p className="text-[11.5px] font-semibold text-paper">
                   {locale === "fil" ? "Personal use na lisensya" : "Personal-use license"}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-faint">
@@ -265,11 +265,11 @@ export function ProductDetail({
         </div>
 
         {related.length > 0 && (
-          <section className="mt-16 border-t border-white/[0.07] pt-12">
+          <section className="mt-16 border-t border-line/70 pt-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow mb-3">{locale === "fil" ? "Kaugnay" : "More to explore"}</p>
-                <h2 className="h2 text-white">{locale === "fil" ? "Iba pang Claude Skills" : "Other Claude Skills"}</h2>
+                <h2 className="h2 text-paper">{locale === "fil" ? "Iba pang Claude Skills" : "Other Claude Skills"}</h2>
               </div>
               <Link href="/store" className="btn btn-secondary btn-sm">
                 {t(locale, "common.exploreStore")} <ArrowRight size={13} />
@@ -285,11 +285,11 @@ export function ProductDetail({
       </div>
 
       {/* Mobile purchase bar: keeps the price and the buying action reachable at any scroll depth. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-ink/[0.94] backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-ink/[0.94] backdrop-blur-xl lg:hidden">
         <div className="container-x flex items-center justify-between gap-3 py-3">
           <div className="min-w-0">
             <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.price")}</p>
-            <p className="truncate font-[family-name:var(--font-display)] text-[18px] font-bold leading-tight tracking-[-0.03em] text-white">
+            <p className="truncate font-[family-name:var(--font-display)] text-[18px] font-bold leading-tight tracking-[-0.03em] text-paper">
               {price}
             </p>
           </div>

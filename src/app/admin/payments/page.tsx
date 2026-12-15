@@ -17,7 +17,7 @@ export default async function AdminPaymentsPage() {
       />
       <div className="mb-4 rounded-xl border border-line bg-ink-2 px-4 py-3">
         <p className="text-[11.5px] leading-relaxed text-muted">
-          <strong className="text-white">{enabled}</strong> of {settings.methods.length} methods enabled. The supplied GCash, Maya, and GoTyme screenshots mask part of the account number, and PayPal had no details supplied. Add the real account information before enabling those methods — the store will not guess or invent it.
+          <strong className="text-paper">{enabled}</strong> of {settings.methods.length} methods enabled. The supplied GCash, Maya, and GoTyme screenshots mask part of the account number, and PayPal had no details supplied. Add the real account information before enabling those methods — the store will not guess or invent it.
         </p>
       </div>
       <PaymentSettingsForm settings={settings} configuredSecret={Boolean(process.env.SUPABASE_SECRET_KEY) && Boolean(publicEnv.supabaseUrl)} />

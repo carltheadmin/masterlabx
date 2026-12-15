@@ -11,9 +11,9 @@ Full architecture, security decisions and the honest verification status live in
 ## Brand and design system
 
 - **Wordmark:** `public/brand/kithaus-wordmark.png` is the supplied transparent KitHaus wordmark. The shared `Logo` component uses the original PNG unchanged and positions its transparent canvas to present the lettering consistently throughout the storefront, account area, and admin console.
-- **Standalone symbol:** `public/brand/kithaus-icon.png` is the separately supplied icon used directly for the favicon and mobile/app icon. `npm run assets` copies this source for browser/app icons and builds the social preview without redrawing the logo artwork.
-- **Palette:** `src/app/globals.css` defines the deep black (`#080808`), charcoal (`#171717`), graphite (`#242424`), orange (`#FF7900`, `#FF9A00`, `#F04400`), warm off-white (`#FFF9E8`), and white, typography, controls, and shared layout classes. New UI should use those tokens and component classes.
-- **Type:** Plus Jakarta Sans Variable for UI and display, Instrument Serif italic for short accent phrases. Both are self-hosted via Fontsource.
+- **Standalone symbol:** `public/brand/kithaus-icon.png` is the exact separately supplied icon source. `npm run assets` exports right-sized favicon and app-icon copies from it and builds the social preview without redrawing the supplied artwork.
+- **Palette:** `src/app/globals.css` defines warm ivory and white surfaces, dark espresso text, light borders, and the logo-matched orange-to-red accent. There are no black page backgrounds. New UI should use those tokens and component classes.
+- **Type:** Manrope for readable UI, Barlow Condensed for bold display headings, and Instrument Serif italic for expressive accent phrases. Fonts are self-hosted via Fontsource.
 - **Responsiveness:** verified from 320px up on every route (see *Mobile layout rules* below).
 
 ---

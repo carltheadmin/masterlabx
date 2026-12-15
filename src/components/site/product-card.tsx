@@ -20,7 +20,7 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#111111]"
+        className="relative block aspect-[16/10] overflow-hidden border-b border-line/70 bg-elevated"
         tabIndex={-1}
         aria-hidden
       >
@@ -50,7 +50,7 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
         {categoryName && (
           <p className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-faint">{categoryName}</p>
         )}
-        <h3 className="break-token text-[16px] font-bold leading-snug tracking-[-0.022em] text-white">
+        <h3 className="break-token text-[16px] font-bold leading-snug tracking-[-0.022em] text-paper">
           <Link href={`/product/${product.slug}`} className="transition-colors hover:text-orange-light">
             {title}
           </Link>
@@ -68,10 +68,10 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
           </ul>
         )}
 
-        <div className="mt-5 flex items-end justify-between gap-2 border-t border-white/[0.06] pt-4">
+        <div className="mt-5 flex items-end justify-between gap-2 border-t border-line/70 pt-4">
           <div className="min-w-0">
             <p className="text-[9.5px] uppercase tracking-[0.14em] text-faint">{t(locale, "common.price")}</p>
-            <p className="mt-0.5 truncate font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.03em] text-white">
+            <p className="mt-0.5 truncate font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.03em] text-paper">
               {price}
             </p>
           </div>
@@ -110,7 +110,7 @@ export function EmptyProducts({ locale, adminHint = false }: { locale: Locale; a
       <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-orange-bright">
         <ShoppingBag size={18} />
       </span>
-      <h3 className="text-[17px] tracking-[-0.02em] text-white">
+      <h3 className="text-[17px] tracking-[-0.02em] text-paper">
         {locale === "fil" ? "Wala pang nailalathalang produkto" : "No products published yet"}
       </h3>
       <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted">

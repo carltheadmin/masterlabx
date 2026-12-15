@@ -21,7 +21,7 @@ export function SectionHeading({
     >
       <div className="max-w-2xl">
         {eyebrow && <p className="eyebrow mb-3.5">{eyebrow}</p>}
-        <h2 className="h2 text-white">{title}</h2>
+        <h2 className="h2 text-paper">{title}</h2>
         {description && <p className="lede mt-4">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -34,7 +34,7 @@ export function StatCard({ value, label, accent = false }: { value: string; labe
     <div className="px-1 py-1 sm:px-2">
       <p
         className={`font-[family-name:var(--font-display)] text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-none tracking-[-0.04em] ${
-          accent ? "text-orange-light" : "text-white"
+          accent ? "text-orange-light" : "text-paper"
         }`}
       >
         {value}

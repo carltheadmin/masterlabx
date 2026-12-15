@@ -64,7 +64,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
   return (
     <header className="sticky top-0 z-50">
       {/* Announcement strip */}
-      <div className="hidden border-b border-white/[0.06] bg-[#101010] lg:block">
+      <div className="hidden border-b border-line/70 bg-ink-2 lg:block">
         <div className="container-x flex h-[38px] items-center justify-between gap-6">
           <p className="flex min-w-0 items-center gap-2 text-[11.5px] text-muted">
             <Sparkles size={12} className="shrink-0 text-orange-bright" aria-hidden />
@@ -73,7 +73,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
           <div className="flex shrink-0 items-center gap-4">
             <a
               href="/how-it-works"
-              className="text-[11px] font-medium text-faint transition-colors hover:text-white"
+              className="text-[11px] font-medium text-faint transition-colors hover:text-paper"
             >
               {locale === "fil" ? "Paano mag-order" : "How ordering works"}
             </a>
@@ -86,8 +86,8 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       <div
         className={`border-b transition-colors duration-300 ${
           scrolled
-            ? "border-white/[0.08] bg-[#080808]/85 backdrop-blur-xl"
-            : "border-white/[0.05] bg-[#080808]/60 backdrop-blur-md"
+            ? "border-line/70 bg-ink/90 backdrop-blur-xl"
+            : "border-line/70 bg-ink/80 backdrop-blur-md"
         }`}
       >
         <div className="container-x">
@@ -159,7 +159,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       {open && (
         <div
           id="mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-[64px] z-40 overflow-y-auto border-t border-white/[0.06] bg-[#080808]/[0.98] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[64px] z-40 overflow-y-auto border-t border-line/70 bg-ink backdrop-blur-xl lg:hidden"
         >
           <div className="container-x flex min-h-full flex-col py-6">
             <nav className="flex flex-col" aria-label="Mobile">
@@ -167,7 +167,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
+                  className="flex items-center justify-between border-b border-line/70 py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-paper"
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   <span className={isActive(item.href) ? "text-orange-light" : undefined}>{labels[item.key]}</span>
@@ -176,7 +176,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
               ))}
               <Link
                 href={authenticated ? "/account" : "/login"}
-                className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
+                className="flex items-center justify-between border-b border-line/70 py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-paper"
               >
                 {authenticated ? labels.account : labels.login}
                 <ArrowUpRight size={16} className="text-faint" />
@@ -184,7 +184,7 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="flex items-center justify-between border-b border-white/[0.06] py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-white"
+                  className="flex items-center justify-between border-b border-line/70 py-3.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] text-paper"
                 >
                   {labels.admin}
                   <ArrowUpRight size={16} className="text-faint" />

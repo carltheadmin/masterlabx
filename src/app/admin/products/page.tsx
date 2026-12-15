@@ -31,7 +31,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       />
 
       {params.deleted === "1" && (
-        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-200">
+        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-800">
           Product deleted permanently.
         </p>
       )}
@@ -42,7 +42,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
             key={tab.value}
             href={tab.value ? `/admin/products?status=${tab.value}` : "/admin/products"}
             className={`rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ${
-              (status ?? "") === tab.value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-white" : "border-line text-muted hover:text-white"
+              (status ?? "") === tab.value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-paper" : "border-line text-muted hover:text-paper"
             }`}
           >
             {tab.label}
@@ -53,7 +53,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       {(products ?? []).length === 0 ? (
         <div className="surface px-6 py-16 text-center">
           <Archive size={22} className="mx-auto text-orange-bright" />
-          <h2 className="mt-3 text-[16px] text-white">{status ? `No ${status} products` : "No products yet"}</h2>
+          <h2 className="mt-3 text-[16px] text-paper">{status ? `No ${status} products` : "No products yet"}</h2>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-muted">
             Add your first Claude Skill with a 16:9 banner, price, niche, the skill file, the bonus Masterprompt, and the full video guide.
           </p>
@@ -67,7 +67,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
             const banner = bannerUrl(product.banner_path);
             return (
               <div key={product.id} className="card flex flex-wrap items-center gap-4 p-3 sm:flex-nowrap">
-                <div className="h-[62px] w-[110px] shrink-0 overflow-hidden rounded-lg border border-line bg-[#111111]">
+                <div className="h-[62px] w-[110px] shrink-0 overflow-hidden rounded-lg border border-line bg-elevated">
                   {banner ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={banner} alt="" className="h-full w-full object-cover" />
@@ -77,7 +77,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Link href={`/admin/products/${product.id}`} className="truncate text-[13.5px] font-semibold text-white hover:text-orange-light">
+                    <Link href={`/admin/products/${product.id}`} className="truncate text-[13.5px] font-semibold text-paper hover:text-orange-light">
                       {product.name}
                     </Link>
                     <span className={`badge ${product.status === "published" ? "badge-success" : product.status === "archived" ? "badge-neutral" : "badge-warn"}`}>

@@ -34,10 +34,10 @@ export default async function TrackOrderPage({
   const status = order.publicStatus;
   const tone =
     status === "approved"
-      ? { ring: "border-[rgba(52,211,153,0.35)]", bg: "bg-[rgba(16,185,129,0.07)]", text: "text-emerald-300", Icon: CheckCircle2 }
+      ? { ring: "border-[rgba(52,211,153,0.35)]", bg: "bg-[rgba(16,185,129,0.07)]", text: "text-emerald-800", Icon: CheckCircle2 }
       : status === "declined"
-        ? { ring: "border-[rgba(248,113,113,0.35)]", bg: "bg-[rgba(239,68,68,0.07)]", text: "text-red-300", Icon: AlertTriangle }
-        : { ring: "border-[rgba(251,191,36,0.35)]", bg: "bg-[rgba(245,158,11,0.07)]", text: "text-amber-300", Icon: Clock };
+        ? { ring: "border-[rgba(248,113,113,0.35)]", bg: "bg-[rgba(239,68,68,0.07)]", text: "text-red-700", Icon: AlertTriangle }
+        : { ring: "border-[rgba(251,191,36,0.35)]", bg: "bg-[rgba(245,158,11,0.07)]", text: "text-amber-800", Icon: Clock };
   const StatusIcon = tone.Icon;
 
   return (
@@ -63,7 +63,7 @@ export default async function TrackOrderPage({
                 ? locale === "fil" ? "Natanggap ang order" : "Order received"
                 : locale === "fil" ? "Katayuan ng order" : "Order status"}
             </p>
-            <h1 className="mt-0 text-[26px] leading-[1.12] tracking-[-0.035em] text-white sm:text-[32px]">
+            <h1 className="mt-0 text-[26px] leading-[1.12] tracking-[-0.035em] text-paper sm:text-[32px]">
               {isNew === "1" && status === "pending"
                 ? locale === "fil" ? "Hinihintay ang verification ng order mo" : "Your order is pending verification"
                 : publicStatusHeadline(status, locale)}
@@ -91,7 +91,7 @@ export default async function TrackOrderPage({
               </span>
               <div className="min-w-0 flex-1">
                 <p className={`text-[13px] font-bold uppercase tracking-[0.1em] ${tone.text}`}>{publicStatusLabel(status, locale)}</p>
-                <p className="mt-1 font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.01em] text-white">{order.order_code}</p>
+                <p className="mt-1 font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.01em] text-paper">{order.order_code}</p>
                 <p className="mt-0.5 text-[11.5px] text-muted">
                   {locale === "fil" ? "Isinumite noong" : "Submitted"} {formatDateTime(order.created_at, locale)}
                 </p>
@@ -100,19 +100,19 @@ export default async function TrackOrderPage({
 
             {status === "approved" && order.admin_message && (
               <div className="mt-3.5 rounded-xl border border-[rgba(52,211,153,0.25)] bg-ink/50 p-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300/80">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800/80">
                   {locale === "fil" ? "Mensahe ng admin" : "Message from the admin"}
                 </p>
-                <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-white">{order.admin_message}</p>
+                <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-paper">{order.admin_message}</p>
               </div>
             )}
 
             {status === "declined" && order.rejection_reason && (
               <div className="mt-3.5 rounded-xl border border-[rgba(248,113,113,0.25)] bg-ink/50 p-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-300/80">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-700/80">
                   {locale === "fil" ? "Dahilan" : "Reason"}
                 </p>
-                <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-white">{order.rejection_reason}</p>
+                <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-paper">{order.rejection_reason}</p>
               </div>
             )}
           </div>
@@ -128,7 +128,7 @@ export default async function TrackOrderPage({
               <Row
                 label={locale === "fil" ? "Produkto" : "Product"}
                 value={
-                  <Link href={`/product/${order.product_slug}`} className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-white">
+                  <Link href={`/product/${order.product_slug}`} className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-paper">
                     {order.product_name}
                   </Link>
                 }
@@ -144,7 +144,7 @@ export default async function TrackOrderPage({
                 <Row
                   label={locale === "fil" ? "Resibo" : "Receipt"}
                   value={order.receipt_url ? (
-                    <a href={order.receipt_url} target="_blank" rel="noreferrer noopener" className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-white">
+                    <a href={order.receipt_url} target="_blank" rel="noreferrer noopener" className="text-orange-light underline decoration-orange-light/30 underline-offset-2 hover:text-paper">
                       {order.receipt_name}
                     </a>
                   ) : order.receipt_name}
@@ -154,7 +154,7 @@ export default async function TrackOrderPage({
 
             {order.receipt_url && (
               <details className="group mt-3 rounded-xl border border-line bg-ink-2">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[11.5px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[11.5px] font-semibold text-paper [&::-webkit-details-marker]:hidden">
                   {locale === "fil" ? "Tingnan ang isinumiteng resibo" : "View submitted receipt"}
                   <ArrowRight size={13} className="text-faint transition-transform group-open:rotate-90" />
                 </summary>
@@ -196,7 +196,7 @@ export default async function TrackOrderPage({
             <div className="flex items-start gap-2.5">
               <ShieldCheck size={15} className="mt-0.5 shrink-0 text-orange-bright" />
               <div className="min-w-0">
-                <p className="text-[12px] font-semibold text-white">
+                <p className="text-[12px] font-semibold text-paper">
                   {locale === "fil" ? "Ito ang iyong pribadong link" : "This is your private link"}
                 </p>
                 <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
@@ -232,9 +232,9 @@ function publicStatusHeadline(status: "pending" | "approved" | "declined", local
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-white/[0.05] pb-2 last:border-0 last:pb-0">
+    <div className="flex items-start justify-between gap-4 border-b border-line/70 pb-2 last:border-0 last:pb-0">
       <dt className="shrink-0 text-faint">{label}</dt>
-      <dd className="min-w-0 break-words text-right font-semibold text-white">{value}</dd>
+      <dd className="min-w-0 break-words text-right font-semibold text-paper">{value}</dd>
     </div>
   );
 }
@@ -247,9 +247,9 @@ function InvalidLink({ locale }: { locale: "en" | "fil" }) {
           <Logo height={22} />
         </div>
         <span className="mx-auto mt-7 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(248,113,113,0.35)] bg-[rgba(239,68,68,0.07)]">
-          <ShieldAlert size={20} className="text-red-300" />
+          <ShieldAlert size={20} className="text-red-700" />
         </span>
-        <h1 className="mt-4 text-[22px] tracking-[-0.03em] text-white">
+        <h1 className="mt-4 text-[22px] tracking-[-0.03em] text-paper">
           {locale === "fil" ? "Hindi mabuksan ang link na ito" : "This link cannot be opened"}
         </h1>
         <p className="mx-auto mt-2 max-w-[38ch] text-[12.5px] leading-relaxed text-muted">

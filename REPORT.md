@@ -180,7 +180,7 @@ scrolled, everything was simply cut off.
   feature/benefit items, video titles, delivery notes, order product names, category names and admin
   header copy; `overflow-wrap: break-word` globally for body copy, headings, list and table cells.
 - `min-w-0` on the flex column that refused to shrink; product header reflowed to its own row on phones.
-- `html { overflow-x: clip }` replaces the `body` clip so only the aria-hidden violet blooms bleed past
+- `html { overflow-x: clip }` replaces the `body` clip so only the aria-hidden brand-color blooms bleed past
   the edge; nothing else is hidden.
 - Replaced the root `overflow-hidden` on the product and checkout pages with **`overflow-x: clip`**, which
   contains the decorative bloom without creating a scroll container. That restores `position: sticky` on
@@ -288,7 +288,7 @@ See `README.md` for the full route map, deployment steps and an owner checklist.
 
 ## 7. Authentication email branding (Dec 2026)
 
-- Added 13 Supabase Auth HTML templates under `supabase/templates/`, based on the exact uploaded MasterLabX wordmark. They use a responsive dark/white/purple layout, inlined email-safe styles, a purple CTA with solid-color fallback, and secure Supabase action variables. Signup copy and subject match the requested welcome message. Signup, recovery, email change, invite, magic link, reauthentication, and notification templates are covered.
+- Added 13 Supabase Auth HTML templates under `supabase/templates/`, based on the exact supplied KitHaus wordmark. They use a responsive warm-ivory/white layout, inlined email-safe styles, an orange-to-red CTA with solid-color fallback, and secure Supabase action variables. Signup copy and subject match the requested welcome message. Signup, recovery, email change, invite, magic link, reauthentication, and notification templates are covered.
 - Added `public/brand/masterlabx-email-logo.png` (wide email header) and `public/brand/masterlabx-email-avatar.png` (square provider/profile asset), derived from the uploaded logo.
 - Updated the real Supabase Auth redirect config: site URL remains `https://masterlabx.vercel.app`; exact `/auth/callback` is explicitly allow-listed alongside the existing production/preview/local patterns. Signup and resend still send users to `/account`; password reset still routes to `/reset-password` after server-side token exchange.
 - **Not yet fully active in email delivery:** the latest live Auth configuration reports SMTP host `smtp.gmail.com`, port `465`, username/sender address set to the MasterLabX Gmail mailbox, and sender name `MasterLabX`. This confirms settings are saved but does not verify Google's SMTP authentication or successful delivery. Auth template content and subjects still show Supabase defaults until an owner pastes the provided files in Supabase Dashboard; the connector cannot mutate email templates.

@@ -24,7 +24,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.06]">
+    <section className="relative overflow-hidden border-b border-line/70">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="grid-bg absolute inset-0" />
         <div
@@ -43,7 +43,7 @@ export function PageHero({
         >
           <div className={aside ? "lg:col-span-7" : undefined}>
             {eyebrow && <p className="eyebrow animate-rise mb-4">{eyebrow}</p>}
-            <h1 className="h1 animate-rise text-white" style={{ animationDelay: "60ms" }}>
+            <h1 className="h1 animate-rise text-paper" style={{ animationDelay: "60ms" }}>
               {title}
             </h1>
             {description && (
@@ -97,13 +97,13 @@ export function HeroFacts({ locale }: { locale: Locale }) {
       {facts.map((fact) => (
         <li
           key={fact.title}
-          className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-3 backdrop-blur-sm"
+          className="flex items-start gap-3 rounded-xl border border-line/70 bg-white/[0.02] px-3.5 py-3 backdrop-blur-sm"
         >
           <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-bright/25 bg-orange/12 text-orange-light">
             <fact.icon size={13} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[12.5px] font-semibold tracking-[-0.015em] text-white">{fact.title}</span>
+            <span className="block text-[12.5px] font-semibold tracking-[-0.015em] text-paper">{fact.title}</span>
             <span className="mt-0.5 block text-[11px] leading-relaxed text-faint">{fact.body}</span>
           </span>
         </li>

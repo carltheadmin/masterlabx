@@ -25,18 +25,18 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
   const unread = notifications.filter((notification) => !notification.read).length;
 
   const tiles = [
-    { label: t(locale, "account.orders"), value: orders.length, icon: ShoppingBag, href: "/account/orders", tone: "text-white" },
-    { label: t(locale, "account.delivery"), value: delivered, icon: CheckCircle2, href: "/account/orders", tone: "text-emerald-300" },
-    { label: locale === "fil" ? "Naghihintay" : "Awaiting review", value: pending, icon: Clock3, href: "/account/orders", tone: "text-amber-300" },
-    { label: locale === "fil" ? "Tinanggihan" : "Rejected receipts", value: rejected, icon: XCircle, href: "/account/orders", tone: "text-red-300" },
+    { label: t(locale, "account.orders"), value: orders.length, icon: ShoppingBag, href: "/account/orders", tone: "text-paper" },
+    { label: t(locale, "account.delivery"), value: delivered, icon: CheckCircle2, href: "/account/orders", tone: "text-emerald-800" },
+    { label: locale === "fil" ? "Naghihintay" : "Awaiting review", value: pending, icon: Clock3, href: "/account/orders", tone: "text-amber-800" },
+    { label: locale === "fil" ? "Tinanggihan" : "Rejected receipts", value: rejected, icon: XCircle, href: "/account/orders", tone: "text-red-700" },
   ];
 
   return (
     <div className="space-y-6">
       {params.welcome === "1" && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.07)] px-4 py-3">
-          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-300" />
-          <p className="text-[12.5px] leading-relaxed text-emerald-100/90">
+          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-800" />
+          <p className="text-[12.5px] leading-relaxed text-emerald-800/90">
             {locale === "fil"
               ? "Aktibo na ang account mo. Pumili ng Claude Skill sa tindahan para mag-order."
               : "Your account is active. Pick a Claude Skill in the store to place your first order."}
@@ -46,24 +46,24 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
       {ordersError && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3">
-          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-300" />
-          <p className="break-words text-[12px] leading-relaxed text-red-100/90">
+          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-700" />
+          <p className="break-words text-[12px] leading-relaxed text-red-700/90">
             {locale === "fil"
               ? "Hindi makuha ngayon ang mga order — hindi ito nangangahulugang wala kang order."
               : "Orders could not be loaded just now — this does not mean you have none."}
-            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-200/70">{ordersError}</span>
+            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-700/70">{ordersError}</span>
           </p>
         </div>
       )}
 
       {!auth.emailVerified && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-4 py-3">
-          <MailCheck size={16} className="mt-0.5 shrink-0 text-amber-300" />
+          <MailCheck size={16} className="mt-0.5 shrink-0 text-amber-800" />
           <div>
-            <p className="text-[12.5px] font-semibold text-amber-100">
+            <p className="text-[12.5px] font-semibold text-amber-800">
               {locale === "fil" ? "I-verify ang email address mo" : "Verify your email address"}
             </p>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-amber-100/80">
+            <p className="mt-0.5 text-[12px] leading-relaxed text-amber-800/80">
               {t(locale, "auth.verifyHelp")}{" "}
               <Link href="/account/settings" className="underline underline-offset-2">
                 {locale === "fil" ? "Mag-request ng bagong link" : "Request a new link"}
@@ -77,7 +77,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
         {tiles.map((tile) => (
           <Link key={tile.label} href={tile.href} className="card card-hover group p-4">
             <div className="flex items-center justify-between">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-orange-bright">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line/70 bg-white/[0.03] text-orange-bright">
                 <tile.icon size={14} />
               </span>
               <ArrowRight size={13} className="text-faint transition-transform group-hover:translate-x-0.5" />
@@ -93,9 +93,9 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
       <div className="grid-stack gap-5 lg:grid-cols-[1fr_320px]">
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px] tracking-[-0.02em] text-white">{locale === "fil" ? "Kamakailang order" : "Recent orders"}</h2>
+            <h2 className="text-[15px] tracking-[-0.02em] text-paper">{locale === "fil" ? "Kamakailang order" : "Recent orders"}</h2>
             {orders.length > 0 && (
-              <Link href="/account/orders" className="text-[12px] text-orange-light hover:text-white">
+              <Link href="/account/orders" className="text-[12px] text-orange-light hover:text-paper">
                 {locale === "fil" ? "Lahat" : "View all"}
               </Link>
             )}
@@ -103,7 +103,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
           {orders.length === 0 ? (
             <div className="surface px-6 py-12 text-center">
               <Package size={22} className="mx-auto text-orange-bright" />
-              <h3 className="mt-3 text-[15px] text-white">{t(locale, "account.noOrders")}</h3>
+              <h3 className="mt-3 text-[15px] text-paper">{t(locale, "account.noOrders")}</h3>
               <p className="mt-1.5 text-[12.5px] text-muted">
                 {locale === "fil" ? "Simulan sa pagpili ng Claude Skill." : "Start by choosing a Claude Skill."}
               </p>
@@ -122,8 +122,8 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
         <aside>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px] tracking-[-0.02em] text-white">{t(locale, "account.notifications")}</h2>
-            <Link href="/account/notifications" className="text-[12px] text-orange-light hover:text-white">
+            <h2 className="text-[15px] tracking-[-0.02em] text-paper">{t(locale, "account.notifications")}</h2>
+            <Link href="/account/notifications" className="text-[12px] text-orange-light hover:text-paper">
               {unread > 0 ? `${unread} ${t(locale, "account.unread")}` : locale === "fil" ? "Lahat" : "View all"}
             </Link>
           </div>
@@ -136,7 +136,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
             ) : (
               notifications.map((notification) => (
                 <div key={notification.id} className="px-4 py-3">
-                  <p className="text-[12.5px] font-semibold text-white">
+                  <p className="text-[12.5px] font-semibold text-paper">
                     {locale === "fil" && notification.title_fil ? notification.title_fil : notification.title}
                   </p>
                   <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-muted">
@@ -147,7 +147,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
               ))
             )}
           </div>
-          <div className="mt-4 rounded-xl border border-white/[0.07] bg-[#111111] p-4">
+          <div className="mt-4 rounded-xl border border-line/70 bg-elevated p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-faint">{locale === "fil" ? "Paalala sa delivery" : "Delivery reminder"}</p>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{t(locale, "order.deliveryInstruction")}</p>
           </div>

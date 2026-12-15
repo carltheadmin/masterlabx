@@ -61,12 +61,12 @@ export default async function AdminOverviewPage() {
             className={`card card-hover p-4 ${stat.highlight ? "border-[rgba(251,191,36,0.4)]!" : ""}`}
           >
             <div className="flex items-center justify-between">
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated ${stat.highlight ? "text-amber-300" : "text-orange-bright"}`}>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated ${stat.highlight ? "text-amber-800" : "text-orange-bright"}`}>
                 <stat.icon size={15} />
               </span>
               <ArrowRight size={12} className="text-faint" />
             </div>
-            <p className="mt-3 font-[family-name:var(--font-display)] text-[25px] font-bold leading-none text-white">{stat.value}</p>
+            <p className="mt-3 font-[family-name:var(--font-display)] text-[25px] font-bold leading-none text-paper">{stat.value}</p>
             <p className="mt-1.5 text-[11px] text-faint">{stat.label}</p>
           </Link>
         ))}
@@ -75,8 +75,8 @@ export default async function AdminOverviewPage() {
       <div className="mt-4 grid-stack gap-4 lg:grid-cols-[1fr_320px]">
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-line/70 px-4 py-3">
-            <h2 className="text-[13.5px] text-white">Recent orders</h2>
-            <Link href="/admin/orders" className="text-[11.5px] text-orange-light hover:text-white">
+            <h2 className="text-[13.5px] text-paper">Recent orders</h2>
+            <Link href="/admin/orders" className="text-[11.5px] text-orange-light hover:text-paper">
               All orders
             </Link>
           </div>
@@ -98,13 +98,13 @@ export default async function AdminOverviewPage() {
                   {(recent.data ?? []).map((order) => (
                     <tr key={order.id}>
                       <td>
-                        <Link href={`/admin/orders/${order.id}`} className="font-semibold text-white hover:text-orange-light">
+                        <Link href={`/admin/orders/${order.id}`} className="font-semibold text-paper hover:text-orange-light">
                           {order.order_code}
                         </Link>
                         <p className="max-w-[180px] truncate text-[11px] text-faint">{order.product_name}</p>
                       </td>
                       <td className="break-all text-[12px] text-muted">{order.customer_email}</td>
-                      <td className="whitespace-nowrap text-[12px] text-white">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</td>
+                      <td className="whitespace-nowrap text-[12px] text-paper">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</td>
                       <td><StatusBadge status={order.status} locale={locale} /></td>
                       <td className="whitespace-nowrap text-[11.5px] text-faint">{formatDateTime(order.created_at, locale)}</td>
                     </tr>
@@ -117,10 +117,10 @@ export default async function AdminOverviewPage() {
 
         <aside className="space-y-4">
           <div className="card p-4">
-            <h2 className="text-[13.5px] text-white">Revenue from verified orders</h2>
+            <h2 className="text-[13.5px] text-paper">Revenue from verified orders</h2>
             <p className="mt-1 text-[11px] text-faint">Only verified or delivered orders are counted.</p>
             <div className="mt-3 space-y-1.5">
-              <p className="font-[family-name:var(--font-display)] text-[22px] font-bold text-white">{formatMoney(revenueByCurrency.PHP, "PHP")}</p>
+              <p className="font-[family-name:var(--font-display)] text-[22px] font-bold text-paper">{formatMoney(revenueByCurrency.PHP, "PHP")}</p>
               <p className="text-[12px] text-muted">USD {formatMoney(revenueByCurrency.USD, "USD").replace("US$", "")}</p>
             </div>
             <Link href="/admin/orders?status=verified" className="btn btn-secondary btn-sm mt-3 w-full">
@@ -129,23 +129,23 @@ export default async function AdminOverviewPage() {
           </div>
 
           <div className="card p-4">
-            <h2 className="text-[13.5px] text-white">Needs attention</h2>
+            <h2 className="text-[13.5px] text-paper">Needs attention</h2>
             <ul className="mt-2 space-y-2 text-[12px]">
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Receipts to review</span>
-                <Link href="/admin/verification" className="flex items-center gap-1 font-semibold text-orange-light hover:text-white">
+                <Link href="/admin/verification" className="flex items-center gap-1 font-semibold text-orange-light hover:text-paper">
                   <Bell size={12} /> {pendingReview.count ?? 0}
                 </Link>
               </li>
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Rejected receipts</span>
-                <Link href="/admin/orders?status=rejected" className="font-semibold text-orange-light hover:text-white">
+                <Link href="/admin/orders?status=rejected" className="font-semibold text-orange-light hover:text-paper">
                   {rejected.count ?? 0}
                 </Link>
               </li>
               <li className="flex items-center justify-between gap-2">
                 <span className="text-muted">Unpublished drafts</span>
-                <Link href="/admin/products?status=draft" className="font-semibold text-orange-light hover:text-white">
+                <Link href="/admin/products?status=draft" className="font-semibold text-orange-light hover:text-paper">
                   {(products.count ?? 0) - (published.count ?? 0)}
                 </Link>
               </li>

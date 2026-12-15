@@ -20,7 +20,7 @@ export function AuthShell({
 }) {
   return (
     <div className="grid-stack min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden border-r border-white/[0.06] bg-shell lg:block">
+      <div className="relative hidden overflow-hidden border-r border-line/70 bg-shell lg:block">
         <div
           aria-hidden
           className="absolute inset-0"
@@ -46,7 +46,7 @@ export function AuthShell({
           </Link>
           <div className="max-w-md">
             <p className="eyebrow mb-4">{locale === "fil" ? "Ang Iyong AI Mastery Hub" : "Your Hub for AI Mastery"}</p>
-            <h2 className="text-[clamp(2rem,3.2vw,2.7rem)] font-bold text-white">
+            <h2 className="text-[clamp(2rem,3.2vw,2.7rem)] font-bold text-paper">
               {locale === "fil" ? (
                 <>
                   Isang account para sa <span className="text-orange-light">lahat ng order</span>.
@@ -86,26 +86,26 @@ export function AuthShell({
       </div>
 
       <div className="relative flex flex-col bg-ink">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4 lg:justify-end lg:px-8">
+        <div className="flex items-center justify-between border-b border-line/70 px-5 py-4 lg:justify-end lg:px-8">
           <Link href="/" className="flex items-center gap-2 lg:hidden">
             <Logo height={19} />
           </Link>
           <div className="flex items-center gap-3">
             <LanguageSwitcher locale={locale} />
-            <Link href="/" className="inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-white">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-paper">
               <ArrowLeft size={13} /> {t(locale, "nav.home")}
             </Link>
           </div>
         </div>
         <div className="flex flex-1 items-center justify-center px-5 py-10 sm:px-8 lg:py-12">
           <div className="w-full max-w-[410px]">
-            <h1 className="text-[clamp(1.7rem,3vw,2.15rem)] font-bold text-white">{title}</h1>
+            <h1 className="text-[clamp(1.7rem,3vw,2.15rem)] font-bold text-paper">{title}</h1>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{subtitle}</p>
             <div className="mt-7">{children}</div>
             {footer && <div className="mt-6 text-center text-[13px] text-muted">{footer}</div>}
           </div>
         </div>
-        <div className="border-t border-white/[0.06] px-5 py-4 text-center text-[11px] text-faint lg:px-8">
+        <div className="border-t border-line/70 px-5 py-4 text-center text-[11px] text-faint lg:px-8">
           © {new Date().getFullYear()} KitHaus · {t(locale, "footer.madeFor")}
         </div>
       </div>

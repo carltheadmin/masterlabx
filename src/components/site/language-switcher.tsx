@@ -16,7 +16,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale; compact?: boolean
 
   return (
     <div
-      className="inline-flex items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-full border border-line/70 bg-white/[0.03] p-0.5"
       role="group"
       aria-label="Language"
     >
@@ -31,8 +31,8 @@ export function LanguageSwitcher({ locale }: { locale: Locale; compact?: boolean
             aria-pressed={active}
             className={`rounded-full px-2.5 py-[3px] text-[10.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
               active
-                ? "bg-white/[0.1] text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]"
-                : "text-faint hover:text-white"
+                ? "bg-white/[0.1] text-paper shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]"
+                : "text-faint hover:text-paper"
             }`}
           >
             {pending && active ? <Loader2 size={10} className="animate-spin" /> : item === "en" ? "EN" : "FIL"}

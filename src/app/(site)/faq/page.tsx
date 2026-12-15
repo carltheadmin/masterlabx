@@ -40,7 +40,7 @@ export default async function FaqPage() {
           <aside className="lg:col-span-4">
             <div className="space-y-3.5 lg:sticky lg:top-[calc(var(--sticky-offset)+8px)]">
               <div className="card p-5">
-                <h2 className="text-[14px] tracking-[-0.02em] text-white">{locale === "fil" ? "Hindi nasagot ang tanong mo?" : "Still have a question?"}</h2>
+                <h2 className="text-[14px] tracking-[-0.02em] text-paper">{locale === "fil" ? "Hindi nasagot ang tanong mo?" : "Still have a question?"}</h2>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                   {locale === "fil"
                     ? "Sumulat sa support o sumali sa Discord. Isama ang Order ID kung tungkol ito sa isang order."
@@ -51,7 +51,7 @@ export default async function FaqPage() {
                 </Link>
               </div>
               <div className="card p-5">
-                <h2 className="text-[14px] tracking-[-0.02em] text-white">{locale === "fil" ? "Tungkol sa delivery" : "About delivery"}</h2>
+                <h2 className="text-[14px] tracking-[-0.02em] text-paper">{locale === "fil" ? "Tungkol sa delivery" : "About delivery"}</h2>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                   {locale === "fil"
                     ? "Manu-manong ipinapadala ang produkto sa rehistradong Gmail. Tingnan ang Inbox, Spam, at Promotions bago mag-report ng missing delivery."

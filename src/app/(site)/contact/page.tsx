@@ -31,7 +31,7 @@ export default async function ContactPage() {
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                 <MessageCircle size={21} />
               </span>
-              <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Discord" : "Discord Support"}</h2>
+              <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-paper">{locale === "fil" ? "Suporta sa Discord" : "Discord Support"}</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{page.discordBody[locale]}</p>
               <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5">
                 {locale === "fil" ? "Sumali sa Aming Discord" : "Join Our Discord"}
@@ -44,7 +44,7 @@ export default async function ContactPage() {
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Mail size={21} />
             </span>
-            <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-white">{locale === "fil" ? "Suporta sa Email" : "Email Support"}</h2>
+            <h2 className="mt-5 text-[20px] tracking-[-0.03em] text-paper">{locale === "fil" ? "Suporta sa Email" : "Email Support"}</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{page.emailBody[locale]}</p>
             <a href={`mailto:${supportEmail}?subject=KitHaus%20support%20request`} className="btn btn-secondary mt-5">
               {locale === "fil" ? "Magpadala ng Email" : "Send an Email"}
@@ -59,7 +59,7 @@ export default async function ContactPage() {
                   <Clock size={16} />
                 </span>
                 <div>
-                  <h3 className="text-[14px] text-white">{locale === "fil" ? "Manu-manong suporta" : "Human support"}</h3>
+                  <h3 className="text-[14px] text-paper">{locale === "fil" ? "Manu-manong suporta" : "Human support"}</h3>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                     {locale === "fil"
                       ? "Walang chatbot dito. Sinasagot mismo ng support team ang mga mensahe, karaniwang may 1–2 araw na tagal."
@@ -72,7 +72,7 @@ export default async function ContactPage() {
                   <ShieldAlert size={16} />
                 </span>
                 <div>
-                  <h3 className="text-[14px] text-white">{locale === "fil" ? "Isama ang Order ID" : "Include your Order ID"}</h3>
+                  <h3 className="text-[14px] text-paper">{locale === "fil" ? "Isama ang Order ID" : "Include your Order ID"}</h3>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                     {locale === "fil"
                       ? "Makikita ang Order ID sa iyong account at hindi namin ito hihilingin sa pamamagitan ng password. Hindi kami kailanman hihingi ng password o OTP."

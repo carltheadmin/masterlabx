@@ -53,10 +53,10 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1 basis-full sm:basis-auto">
-          <Link href="/admin/products" className="inline-flex items-center gap-1.5 text-[11.5px] text-faint hover:text-white">
+          <Link href="/admin/products" className="inline-flex items-center gap-1.5 text-[11.5px] text-faint hover:text-paper">
             <ArrowLeft size={12} /> Products
           </Link>
-          <h1 className="break-token mt-1 text-[clamp(1.3rem,2.2vw,1.65rem)] text-white">
+          <h1 className="break-token mt-1 text-[clamp(1.3rem,2.2vw,1.65rem)] text-paper">
             {mode === "new" ? "Add a Claude Skill" : product?.name}
           </h1>
           <p className="break-token mt-1 text-[12px] text-muted">
@@ -81,8 +81,8 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
         <div
           className={`mb-4 flex items-start gap-2 rounded-xl border px-3.5 py-3 text-[12px] leading-relaxed ${
             error || (!state.ok && state.message)
-              ? "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-200"
-              : "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-200"
+              ? "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"
+              : "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800"
           }`}
           role="status"
         >
@@ -105,7 +105,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
         <div className="space-y-4">
           <section className="card p-5">
-            <h2 className="text-[14px] text-white">Product details</h2>
+            <h2 className="text-[14px] text-paper">Product details</h2>
             <p className="mt-0.5 text-[11.5px] text-faint">English is required. Filipino is optional and falls back to English.</p>
             <div className="mt-4 space-y-4">
               <div className="grid-stack gap-4 sm:grid-cols-2">
@@ -202,7 +202,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[14px] text-white">
+            <h2 className="flex items-center gap-2 text-[14px] text-paper">
               <ImageIcon size={15} className="text-orange-bright" /> Product banner
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Recommended 1280×720 (16:9). JPG, PNG, WebP, or AVIF up to 5 MB. Uploads are cropped to 16:9 and optimised automatically.</p>
@@ -227,7 +227,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[14px] text-white">
+            <h2 className="flex items-center gap-2 text-[14px] text-paper">
               <Gift size={15} className="text-orange-bright" /> Private product files
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">
@@ -278,7 +278,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[14px] text-white">
+            <h2 className="flex items-center gap-2 text-[14px] text-paper">
               <Film size={15} className="text-orange-bright" /> Public sample video
             </h2>
             <p className="mt-0.5 text-[11.5px] text-faint">Exactly one optional public sample per product. The private full video guide above is separate.</p>
@@ -331,10 +331,10 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
         <aside className="space-y-4">
           <section className="card p-5">
-            <h2 className="text-[14px] text-white">Publishing</h2>
+            <h2 className="text-[14px] text-paper">Publishing</h2>
             <div className="mt-3 space-y-2">
               {(["draft", "published", "archived"] as const).map((value) => (
-                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(255,121,0,0.1)] text-white" : "border-line text-muted"}`}>
+                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(255,121,0,0.1)] text-paper" : "border-line text-muted"}`}>
                   <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#FF7900]" />
                   <span className="flex-1 capitalize">{value === "published" ? "Published" : value === "draft" ? "Draft (hidden)" : "Archived (hidden)"}</span>
                   {value === "published" ? <Eye size={12} /> : <EyeOff size={12} />}
@@ -347,7 +347,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="text-[14px] text-white">Price & niche</h2>
+            <h2 className="text-[14px] text-paper">Price & niche</h2>
             <div className="mt-3 space-y-3">
               <div>
                 <span className="label">Product type</span>
@@ -360,7 +360,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                       key={option.value}
                       type="button"
                       onClick={() => setIsFree(option.value)}
-                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-orange-bright bg-[rgba(255,121,0,0.12)] text-white" : "border-line text-muted"}`}
+                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-orange-bright bg-[rgba(255,121,0,0.12)] text-paper" : "border-line text-muted"}`}
                     >
                       {option.label}
                     </button>
@@ -388,7 +388,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                   ))}
                 </select>
                 {state.errors?.categoryId && <p className="error-text">{state.errors.categoryId}</p>}
-                <Link href="/admin/categories" className="mt-1.5 inline-block text-[11px] text-orange-light hover:text-white">
+                <Link href="/admin/categories" className="mt-1.5 inline-block text-[11px] text-orange-light hover:text-paper">
                   Manage niches
                 </Link>
               </div>
@@ -396,7 +396,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="text-[14px] text-white">Badges</h2>
+            <h2 className="text-[14px] text-paper">Badges</h2>
             <div className="mt-3 space-y-2">
               <label className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-muted">
                 <span className="flex items-center gap-2"><Sparkles size={13} className="text-orange-bright" /> Featured on homepage</span>
@@ -410,7 +410,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[14px] text-red-300">
+            <h2 className="flex items-center gap-2 text-[14px] text-red-700">
               <Trash2 size={14} /> Danger zone
             </h2>
             {mode === "edit" ? (
@@ -458,9 +458,9 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           </section>
 
           <section className="card p-5">
-            <h2 className="text-[14px] text-white">Live preview</h2>
+            <h2 className="text-[14px] text-paper">Live preview</h2>
             <div className="mt-3 overflow-hidden rounded-xl border border-line bg-panel">
-              <div className="aspect-video w-full bg-[#111111]">
+              <div className="aspect-video w-full bg-elevated">
                 {banner?.publicUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={banner.publicUrl} alt="Preview" className="h-full w-full object-cover" />
@@ -472,7 +472,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 )}
               </div>
               <div className="p-3">
-                <p className="text-[12.5px] font-semibold text-white">{name || "Product name"}</p>
+                <p className="text-[12.5px] font-semibold text-paper">{name || "Product name"}</p>
                 <p className="mt-0.5 line-clamp-2 text-[11px] text-faint">Upload a banner and short description to see the store card.</p>
               </div>
             </div>

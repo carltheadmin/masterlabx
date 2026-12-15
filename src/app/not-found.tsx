@@ -17,7 +17,7 @@ export default function NotFound() {
         <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-bright/25 bg-orange/12 text-orange-light">
           <Compass size={20} />
         </div>
-        <h1 className="mt-5 text-[26px] tracking-[-0.035em] text-white">That page is not here.</h1>
+        <h1 className="mt-5 text-[26px] tracking-[-0.035em] text-paper">That page is not here.</h1>
         <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
           The link may be outdated, or the product may no longer be published. Explore the store or contact support.
         </p>

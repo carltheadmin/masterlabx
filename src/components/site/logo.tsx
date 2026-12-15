@@ -22,7 +22,7 @@ export function Logo({
   priority?: boolean;
 }) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-[4px] bg-[#FFF9E8] p-[3px] ${className}`} style={{ height: height + 6, width: height * LETTER_WIDTH + 6 }}>
+    <span className={`relative block shrink-0 overflow-hidden rounded-[4px] bg-transparent p-[3px] ${className}`} style={{ height: height + 6, width: height * LETTER_WIDTH + 6 }}>
       <span className="relative block h-full w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

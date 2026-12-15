@@ -18,7 +18,7 @@ export default async function OrdersPage() {
     <div>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[20px] text-white">{t(locale, "account.orders")}</h1>
+          <h1 className="text-[20px] text-paper">{t(locale, "account.orders")}</h1>
           <p className="mt-1 text-[12.5px] text-muted">
             {locale === "fil"
               ? "Kasama ang kasaysayan ng resibo at status ng delivery sa bawat order."
@@ -37,12 +37,12 @@ export default async function OrdersPage() {
 
       {error && (
         <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3">
-          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-300" />
-          <p className="break-words text-[12px] leading-relaxed text-red-100/90">
+          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-700" />
+          <p className="break-words text-[12px] leading-relaxed text-red-700/90">
             {locale === "fil"
               ? "Hindi makuha ngayon ang listahan ng order. I-reload ang page — naka-save pa rin ang mga order mo."
               : "Your order list could not be loaded just now. Reload the page — your orders are still saved."}
-            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-200/70">{error}</span>
+            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-700/70">{error}</span>
           </p>
         </div>
       )}
@@ -50,7 +50,7 @@ export default async function OrdersPage() {
       {orders.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
           <ShoppingBag size={22} className="mx-auto text-orange-bright" />
-          <h2 className="mt-3 text-[16px] text-white">{error ? (locale === "fil" ? "Pansamantalang hindi available" : "Temporarily unavailable") : t(locale, "account.noOrders")}</h2>
+          <h2 className="mt-3 text-[16px] text-paper">{error ? (locale === "fil" ? "Pansamantalang hindi available" : "Temporarily unavailable") : t(locale, "account.noOrders")}</h2>
           <p className="mx-auto mt-1.5 max-w-[38ch] text-[12.5px] leading-relaxed text-muted">
             {error
               ? locale === "fil"

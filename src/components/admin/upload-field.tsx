@@ -92,7 +92,7 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
       )}
 
       {imagePreview && previewSrc && (
-        <div className="mb-2 overflow-hidden rounded-xl border border-line bg-[#111111]">
+        <div className="mb-2 overflow-hidden rounded-xl border border-line bg-elevated">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={previewSrc} alt="Banner preview" className="aspect-video w-full object-cover" />
         </div>
@@ -100,8 +100,8 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
 
       {currentName ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5">
-          <p className="flex min-w-0 items-center gap-2 text-[12px] text-white">
-            {current ? <Check size={13} className="shrink-0 text-emerald-300" /> : <FileText size={13} className="shrink-0 text-orange-bright" />}
+          <p className="flex min-w-0 items-center gap-2 text-[12px] text-paper">
+            {current ? <Check size={13} className="shrink-0 text-emerald-800" /> : <FileText size={13} className="shrink-0 text-orange-bright" />}
             <span className="truncate">{currentName}</span>
             {current && <span className="shrink-0 text-[11px] text-faint">{formatBytes(current.size)}</span>}
             {!current && <span className="shrink-0 text-[10.5px] text-faint">(current)</span>}
@@ -132,7 +132,7 @@ export function UploadField({ purpose, productId, label, hint, accept, maxMb, im
           className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line-strong bg-ink-2 px-4 py-5 text-center transition-colors hover:border-orange-bright disabled:opacity-60"
         >
           {uploading ? <Loader2 size={18} className="animate-spin text-orange-bright" /> : <UploadCloud size={18} className="text-orange-bright" />}
-          <span className="text-[12px] font-semibold text-white">{uploading ? "Uploading…" : "Choose a file"}</span>
+          <span className="text-[12px] font-semibold text-paper">{uploading ? "Uploading…" : "Choose a file"}</span>
           <span className="text-[10.5px] text-faint">{progressLabel || hint}</span>
         </button>
       )}

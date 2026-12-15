@@ -16,7 +16,7 @@ test("every Supabase auth email template is branded and has valid template varia
     const html = readFileSync(join(templateDir, name), "utf8");
     assert.match(html, /KitHaus/, `${name} should carry the brand`);
     assert.match(html, /kithaus-wordmark\.png/, `${name} should use the supplied logo`);
-    assert.match(html, /#080808/i, `${name} should use the dark email canvas`);
+    assert.match(html, /background:#FFF9F0/i, `${name} should use the warm light email canvas`);
     assert.doesNotMatch(html, /Supabase Auth|supabase\.io/i, `${name} should not display default Supabase branding`);
     assert.doesNotMatch(html, /\{\{\{\{|\}\}\}\}/, `${name} should not contain malformed template braces`);
     for (const [, variable] of html.matchAll(/\{\{\s*\.([A-Za-z]+)\s*\}\}/g)) {

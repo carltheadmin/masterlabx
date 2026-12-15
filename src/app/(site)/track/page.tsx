@@ -37,7 +37,7 @@ export default async function FindOrderPage({ searchParams }: { searchParams: Pr
           <Logo height={22} />
         </div>
 
-        <h1 className="mt-7 text-center text-[23px] tracking-[-0.03em] text-white">
+        <h1 className="mt-7 text-center text-[23px] tracking-[-0.03em] text-paper">
           {fil ? "Hanapin ang order mo" : "Find your order"}
         </h1>
         <p className="mx-auto mt-2 max-w-[46ch] text-center text-[12.5px] leading-relaxed text-muted">
@@ -72,7 +72,7 @@ export default async function FindOrderPage({ searchParams }: { searchParams: Pr
         </form>
 
         {showError && (
-          <p className="mt-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] leading-relaxed text-amber-100/90">
+          <p className="mt-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] leading-relaxed text-amber-800/90">
             {codeOnly
               ? fil
                 ? `Reference lang ang naipaste. Kailangan din ang ?t=… na bahagi ng link para sa ${codeOnly[1].toUpperCase()}.`

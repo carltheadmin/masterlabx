@@ -16,7 +16,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
   return (
     <form action={formAction} className="space-y-4">
       {state.message && (
-        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-200" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-200"}`}>
+        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"}`}>
           {state.message}
         </p>
       )}
@@ -32,7 +32,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-ink-2 text-[9px] font-bold text-faint">N/A</div>
               )}
               <div>
-                <p className="text-[13.5px] font-semibold text-white">{method.label}</p>
+                <p className="text-[13.5px] font-semibold text-paper">{method.label}</p>
                 <p className="text-[10.5px] uppercase tracking-wider text-faint">{method.region === "PH" ? "Philippines · PHP" : "International · USD"}</p>
               </div>
             </div>
@@ -80,7 +80,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
           </div>
 
           {method.note.en && (
-            <p className="mt-2 flex items-start gap-2 rounded-lg border border-[rgba(251,191,36,0.25)] bg-[rgba(245,158,11,0.06)] px-3 py-2 text-[11px] leading-relaxed text-amber-100/80">
+            <p className="mt-2 flex items-start gap-2 rounded-lg border border-[rgba(251,191,36,0.25)] bg-[rgba(245,158,11,0.06)] px-3 py-2 text-[11px] leading-relaxed text-amber-800/80">
               <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {method.note.en}
             </p>
           )}

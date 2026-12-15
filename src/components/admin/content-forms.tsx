@@ -59,7 +59,7 @@ function SaveBar({ state, pending }: { state: FormState; pending: boolean }) {
         {pending ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} Save & publish
       </button>
       {state.message && (
-        <p role="status" className={`text-[12px] ${state.ok ? "text-emerald-300" : "text-red-300"}`}>
+        <p role="status" className={`text-[12px] ${state.ok ? "text-emerald-800" : "text-red-700"}`}>
           {state.message}
         </p>
       )}
@@ -85,7 +85,7 @@ export function HomepageContentForm({ content }: { content: SiteContent }) {
         <BilingualField label="Included list title" base="heroIncludedTitle" en={content.hero.includedTitle.en} fil={content.hero.includedTitle.fil} maxLength={120} />
       </div>
       <div className="rounded-xl border border-line bg-ink-2 p-4">
-        <h3 className="text-[12.5px] font-semibold text-white">Featured and latest sections</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Featured and latest sections</h3>
         <div className="mt-3 grid-stack gap-4 md:grid-cols-2">
           <BilingualField label="Featured eyebrow" base="featuredEyebrow" en={content.featured.eyebrow.en} fil={content.featured.eyebrow.fil} maxLength={80} />
           <BilingualField label="Featured heading" base="featuredTitle" en={content.featured.title.en} fil={content.featured.title.fil} maxLength={160} />
@@ -128,7 +128,7 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
       </div>
 
       <div className="rounded-xl border border-line bg-ink-2 p-4">
-        <h3 className="text-[12.5px] font-semibold text-white">Customer rating</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Customer rating</h3>
         <p className="mt-1 text-[11px] leading-relaxed text-faint">
           Only show a rating when you can support it with genuine customer feedback. It stays hidden otherwise.
         </p>
@@ -182,7 +182,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         <BilingualField label="How It Works intro" base="howDescription" en={content.howItWorks.description.en} fil={content.howItWorks.description.fil} textarea maxLength={500} />
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-white">Eight ordering steps</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Eight ordering steps</h3>
         {content.howItWorks.steps.map((step, index) => (
           <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <p className="mb-2 text-[10.5px] font-bold uppercase tracking-wider text-orange-light">Step {index + 1}</p>
@@ -194,7 +194,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         ))}
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-white">Why Choose KitHaus</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Why Choose KitHaus</h3>
         {content.why.items.map((item, index) => (
           <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <BilingualField label={`Card ${index + 1} title`} base={`why${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />
@@ -205,7 +205,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         ))}
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-white">Bonus section</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Bonus section</h3>
         <div className="grid-stack gap-4 md:grid-cols-2">
           <BilingualField label="Bonus heading" base="bonusTitle" en={content.bonuses.title.en} fil={content.bonuses.title.fil} maxLength={160} />
           <BilingualField label="Bonus intro" base="bonusDescription" en={content.bonuses.description.en} fil={content.bonuses.description.fil} textarea maxLength={500} />

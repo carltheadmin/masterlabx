@@ -17,7 +17,7 @@ export default async function MyProductsPage() {
   return (
     <div>
       <div className="mb-4">
-        <h1 className="text-[20px] text-white">{t(locale, "account.products")}</h1>
+        <h1 className="text-[20px] text-paper">{t(locale, "account.products")}</h1>
         <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
           {locale === "fil"
             ? "Dito nakalista ang mga order na na-verify at naihatid na. Pribadong ipinapadala sa Gmail ang aktwal na file — hindi kailanman may public download link."
@@ -28,7 +28,7 @@ export default async function MyProductsPage() {
       {products.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
           <Package size={22} className="mx-auto text-orange-bright" />
-          <h2 className="mt-3 text-[16px] text-white">{t(locale, "account.noProducts")}</h2>
+          <h2 className="mt-3 text-[16px] text-paper">{t(locale, "account.noProducts")}</h2>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-muted">
             {locale === "fil"
               ? "Kapag na-verify ang bayad at nakumpirma ang delivery, lalabas dito ang produktong kasama ang status."
@@ -50,7 +50,7 @@ export default async function MyProductsPage() {
                   {t(locale, item.status === "delivered" ? "order.status.delivered" : "order.status.verified")}
                 </span>
               </div>
-              <h2 className="mt-3 text-[16px] text-white">{item.product_name || item.products?.name}</h2>
+              <h2 className="mt-3 text-[16px] text-paper">{item.product_name || item.products?.name}</h2>
               <p className="mt-1 text-[11.5px] text-faint">
                 {item.order_code} · {formatDate(item.delivered_at, locale)}
               </p>

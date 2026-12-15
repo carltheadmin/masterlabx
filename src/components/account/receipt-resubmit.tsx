@@ -89,19 +89,19 @@ export function ReceiptResubmit({
       {/* Guests have no session: the tracking token is what proves they own this order. */}
       {token && <input type="hidden" name="token" value={token} />}
       <div>
-        <h3 className="text-[14px] text-white">
+        <h3 className="text-[14px] text-paper">
           {locale === "fil" ? "Magsumite ng resibo" : "Submit a receipt"}
         </h3>
         <p className="mt-1 text-[11.5px] leading-relaxed text-faint">{t(locale, "checkout.receiptHelp")}</p>
       </div>
 
       {error && (
-        <p className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[12px] text-red-200">
+        <p className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[12px] text-red-700">
           <AlertCircle size={14} className="mt-0.5 shrink-0" /> {error}
         </p>
       )}
       {success && (
-        <p className="flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] px-3 py-2 text-[12px] text-emerald-200">
+        <p className="flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] px-3 py-2 text-[12px] text-emerald-800">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" /> {success}
         </p>
       )}
@@ -136,7 +136,7 @@ export function ReceiptResubmit({
           className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-line-strong bg-ink-2 px-4 py-6 text-center transition-colors hover:border-orange-bright"
         >
           <UploadCloud size={19} className="text-orange-bright" />
-          <span className="text-[12px] font-semibold text-white">{file ? file.name : locale === "fil" ? "Pumili ng file" : "Choose a file"}</span>
+          <span className="text-[12px] font-semibold text-paper">{file ? file.name : locale === "fil" ? "Pumili ng file" : "Choose a file"}</span>
           <span className="text-[11px] text-faint">
             {file ? formatBytes(file.size) : "JPG · PNG · PDF · max 10 MB"}
           </span>

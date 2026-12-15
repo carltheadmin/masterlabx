@@ -36,7 +36,7 @@ export default async function AdminAuditPage() {
               <tr key={log.id}>
                 <td className="whitespace-nowrap text-[11px] text-faint">{formatDateTime(log.created_at, locale)}</td>
                 <td className="max-w-[180px] break-all text-[11.5px] text-muted">{log.actor_email || "system"}</td>
-                <td className="whitespace-nowrap font-medium text-white">{log.action}</td>
+                <td className="whitespace-nowrap font-medium text-paper">{log.action}</td>
                 <td className="text-[11.5px] text-faint">
                   {log.entity}
                   {log.entity_id ? ` · ${String(log.entity_id).slice(0, 8)}…` : ""}

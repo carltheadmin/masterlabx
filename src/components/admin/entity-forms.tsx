@@ -15,7 +15,7 @@ function Notice({ state }: { state: FormState }) {
     <p
       role="status"
       className={`mb-3 rounded-lg border px-3 py-2 text-[12px] ${
-        state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-200" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-200"
+        state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"
       }`}
     >
       {state.message}
@@ -57,7 +57,7 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
             {categories.map((category) => (
               <tr key={category.id}>
                 <td>
-                  <p className="font-semibold text-white">{category.name_en}</p>
+                  <p className="font-semibold text-paper">{category.name_en}</p>
                   <p className="text-[11px] text-faint">{category.name_fil}</p>
                 </td>
                 <td className="font-mono text-[11.5px] text-muted">{category.slug}</td>
@@ -88,8 +88,8 @@ function CategoryForm({ category, onDone }: { category: Category | null; onDone:
   return (
     <form action={formAction} className="card p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-[13.5px] text-white">{category ? "Edit category" : "New category"}</h2>
-        <button type="button" onClick={onDone} className="rounded p-1 text-faint hover:text-white" aria-label="Close">
+        <h2 className="text-[13.5px] text-paper">{category ? "Edit category" : "New category"}</h2>
+        <button type="button" onClick={onDone} className="rounded p-1 text-faint hover:text-paper" aria-label="Close">
           <X size={15} />
         </button>
       </div>
@@ -158,7 +158,7 @@ export function FaqManager({ faqs }: { faqs: Faq[] }) {
                 {!faq.is_published && <span className="badge badge-warn">Hidden</span>}
                 <span className="text-[10.5px] text-faint">#{faq.sort_order}</span>
               </div>
-              <p className="mt-1.5 text-[13px] font-semibold text-white">{faq.question_en}</p>
+              <p className="mt-1.5 text-[13px] font-semibold text-paper">{faq.question_en}</p>
               <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-muted">{faq.answer_en}</p>
               {faq.question_fil && <p className="mt-1 text-[11px] italic text-faint">FIL: {faq.question_fil}</p>}
             </div>
@@ -177,8 +177,8 @@ function FaqForm({ faq, onDone }: { faq: Faq | null; onDone: () => void }) {
   return (
     <form action={formAction} className="card p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-[13.5px] text-white">{faq ? "Edit FAQ" : "New FAQ"}</h2>
-        <button type="button" onClick={onDone} className="rounded p-1 text-faint hover:text-white" aria-label="Close">
+        <h2 className="text-[13.5px] text-paper">{faq ? "Edit FAQ" : "New FAQ"}</h2>
+        <button type="button" onClick={onDone} className="rounded p-1 text-faint hover:text-paper" aria-label="Close">
           <X size={15} />
         </button>
       </div>

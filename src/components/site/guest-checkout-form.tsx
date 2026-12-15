@@ -85,7 +85,7 @@ export function GuestCheckoutForm({
 
       {state.message && (
         <p
-          className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3.5 py-2.5 text-[12px] text-red-200"
+          className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3.5 py-2.5 text-[12px] text-red-700"
           role="status"
         >
           <AlertCircle size={14} className="mt-0.5 shrink-0" /> {state.message}
@@ -109,7 +109,7 @@ export function GuestCheckoutForm({
               className="field w-full"
               aria-invalid={Boolean(fieldError("fullName"))}
             />
-            {fieldError("fullName") && <span className="mt-1 block text-[11px] text-red-300">{fieldError("fullName")}</span>}
+            {fieldError("fullName") && <span className="mt-1 block text-[11px] text-red-700">{fieldError("fullName")}</span>}
           </label>
           <label className="block">
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
@@ -126,7 +126,7 @@ export function GuestCheckoutForm({
               aria-invalid={Boolean(fieldError("email"))}
             />
             {fieldError("email") ? (
-              <span className="mt-1 block text-[11px] text-red-300">{fieldError("email")}</span>
+              <span className="mt-1 block text-[11px] text-red-700">{fieldError("email")}</span>
             ) : (
               <span className="mt-1 block text-[11px] text-faint">
                 {locale === "fil" ? "Dito ipapadala ang produkto." : "Your product is delivered here."}
@@ -165,7 +165,7 @@ export function GuestCheckoutForm({
                   className="h-4 w-4 accent-[#FF7900]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-semibold text-white">{method.label}</span>
+                  <span className="block truncate text-[13px] font-semibold text-paper">{method.label}</span>
                   <span className="block text-[10.5px] uppercase tracking-wider text-faint">
                     {method.region === "PH" ? "Philippines" : "International"} · {method.currency}
                   </span>
@@ -176,27 +176,27 @@ export function GuestCheckoutForm({
           </div>
 
           {active && (
-            <div className="mt-4 rounded-xl border border-line bg-[#111111] p-4">
+            <div className="mt-4 rounded-xl border border-line bg-elevated p-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "checkout.instructions")}</p>
               <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{active.instructions}</p>
 
               <div className="mt-3 grid-stack gap-2 sm:grid-cols-2">
                 <div className="rounded-lg border border-line bg-elevated px-3 py-2">
                   <p className="text-[10px] uppercase tracking-wider text-faint">{locale === "fil" ? "Pangalan ng account" : "Account name"}</p>
-                  <p className="mt-0.5 break-all text-[12.5px] font-semibold text-white">{active.accountName}</p>
+                  <p className="mt-0.5 break-all text-[12.5px] font-semibold text-paper">{active.accountName}</p>
                 </div>
                 <div className="rounded-lg border border-line bg-elevated px-3 py-2">
                   <p className="text-[10px] uppercase tracking-wider text-faint">{locale === "fil" ? "Account number" : "Account number"}</p>
                   <div className="mt-0.5 flex items-center justify-between gap-2">
-                    <p className="break-all text-[12.5px] font-semibold text-white">{active.accountNumber || "—"}</p>
+                    <p className="break-all text-[12.5px] font-semibold text-paper">{active.accountNumber || "—"}</p>
                     {active.accountNumber && (
                       <button
                         type="button"
                         onClick={() => copy(active.accountNumber, "number")}
-                        className="shrink-0 rounded-md p-1 text-faint hover:text-white"
+                        className="shrink-0 rounded-md p-1 text-faint hover:text-paper"
                         aria-label={t(locale, "common.copy")}
                       >
-                        {copied === "number" ? <Check size={13} className="text-emerald-300" /> : <Copy size={13} />}
+                        {copied === "number" ? <Check size={13} className="text-emerald-800" /> : <Copy size={13} />}
                       </button>
                     )}
                   </div>
@@ -205,7 +205,7 @@ export function GuestCheckoutForm({
 
               {active.qrPath && (
                 <details className="group mt-3 rounded-lg border border-line bg-elevated">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[12px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-[12px] font-semibold text-paper [&::-webkit-details-marker]:hidden">
                     {locale === "fil" ? "Ipakita ang payment QR" : "Show payment QR"}
                     <ChevronDown size={14} className="text-faint transition-transform group-open:rotate-180" />
                   </summary>
@@ -250,7 +250,7 @@ export function GuestCheckoutForm({
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-elevated">
                 <Upload size={16} className="text-orange-bright" />
               </span>
-              <span className="text-[12.5px] font-semibold text-white">
+              <span className="text-[12.5px] font-semibold text-paper">
                 {locale === "fil" ? "I-upload ang screenshot ng resibo" : "Upload your payment screenshot"}
               </span>
               <span className="text-[11px] text-faint">JPG · PNG · PDF — max 10 MB</span>
@@ -262,12 +262,12 @@ export function GuestCheckoutForm({
                 <img src={preview} alt="Receipt preview" className="h-14 w-14 shrink-0 rounded-lg border border-line object-cover" />
               ) : (
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-line bg-ink-2">
-                  <FileText size={18} className="text-emerald-300" />
+                  <FileText size={18} className="text-emerald-800" />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[12.5px] font-semibold text-white">{receipt.name}</p>
-                <p className="text-[11px] text-emerald-200/80">
+                <p className="truncate text-[12.5px] font-semibold text-paper">{receipt.name}</p>
+                <p className="text-[11px] text-emerald-800/80">
                   {(receipt.size / 1024 / 1024).toFixed(2)} MB ·{" "}
                   {locale === "fil" ? "handa nang isumite" : "ready to submit"}
                 </p>
@@ -278,7 +278,7 @@ export function GuestCheckoutForm({
                   acceptFile(null);
                   if (inputRef.current) inputRef.current.value = "";
                 }}
-                className="shrink-0 rounded-md p-1.5 text-faint hover:text-white"
+                className="shrink-0 rounded-md p-1.5 text-faint hover:text-paper"
                 aria-label={locale === "fil" ? "Alisin" : "Remove"}
               >
                 <X size={15} />
@@ -286,7 +286,7 @@ export function GuestCheckoutForm({
             </div>
           )}
           {(receiptError || fieldError("receipt")) && (
-            <p className="mt-2 text-[11px] text-red-300">{receiptError || fieldError("receipt")}</p>
+            <p className="mt-2 text-[11px] text-red-700">{receiptError || fieldError("receipt")}</p>
           )}
 
           <div className="mt-4 grid-stack gap-3 sm:grid-cols-2">
@@ -301,7 +301,7 @@ export function GuestCheckoutForm({
                 className="field w-full"
                 aria-invalid={Boolean(fieldError("amount"))}
               />
-              {fieldError("amount") && <span className="mt-1 block text-[11px] text-red-300">{fieldError("amount")}</span>}
+              {fieldError("amount") && <span className="mt-1 block text-[11px] text-red-700">{fieldError("amount")}</span>}
             </label>
             <label className="block">
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
@@ -316,7 +316,7 @@ export function GuestCheckoutForm({
                 className="field w-full"
                 aria-invalid={Boolean(fieldError("paidOn"))}
               />
-              {fieldError("paidOn") && <span className="mt-1 block text-[11px] text-red-300">{fieldError("paidOn")}</span>}
+              {fieldError("paidOn") && <span className="mt-1 block text-[11px] text-red-700">{fieldError("paidOn")}</span>}
             </label>
             <label className="block sm:col-span-2">
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
@@ -337,15 +337,15 @@ export function GuestCheckoutForm({
         <dl className="mt-4 space-y-2 rounded-xl border border-line bg-ink-2 p-3.5 text-[12px]">
           <div className="flex items-center justify-between gap-3">
             <dt className="text-faint">{t(locale, "common.total")}</dt>
-            <dd className="font-[family-name:var(--font-display)] text-[18px] font-bold tracking-[-0.02em] text-white">{priceLabel}</dd>
+            <dd className="font-[family-name:var(--font-display)] text-[18px] font-bold tracking-[-0.02em] text-paper">{priceLabel}</dd>
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-line pt-2">
             <dt className="text-faint">{locale === "fil" ? "Pagbabayad" : "Payment"}</dt>
-            <dd className="text-right font-semibold text-white">{isFree ? (locale === "fil" ? "Libre" : "Free") : active?.label ?? "—"}</dd>
+            <dd className="text-right font-semibold text-paper">{isFree ? (locale === "fil" ? "Libre" : "Free") : active?.label ?? "—"}</dd>
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-line pt-2">
             <dt className="text-faint">{locale === "fil" ? "Resibo" : "Receipt"}</dt>
-            <dd className={`flex items-center gap-1.5 font-semibold ${receipt ? "text-emerald-300" : isFree ? "text-faint" : "text-amber-300"}`}>
+            <dd className={`flex items-center gap-1.5 font-semibold ${receipt ? "text-emerald-800" : isFree ? "text-faint" : "text-amber-800"}`}>
               <Receipt size={12} />
               {isFree
                 ? locale === "fil" ? "Hindi kailangan" : "Not required"
@@ -386,7 +386,7 @@ export function GuestCheckoutForm({
           )}
         </button>
         {!isFree && !receipt && (
-          <p className="mt-2 text-center text-[10.5px] text-amber-300/90">
+          <p className="mt-2 text-center text-[10.5px] text-amber-800/90">
             {locale === "fil" ? "I-upload ang resibo para makapagpatuloy." : "Upload your receipt to continue."}
           </p>
         )}
@@ -405,7 +405,7 @@ function SectionHeading({ title, required }: { title: string; required?: boolean
   return (
     <div className="flex items-center gap-2.5">
       <span className="h-5 w-[3px] shrink-0 rounded-full bg-orange-bright" aria-hidden />
-      <h2 className="text-[14px] tracking-[-0.02em] text-white">
+      <h2 className="text-[14px] tracking-[-0.02em] text-paper">
         {title} {required && <span className="text-orange-bright">*</span>}
       </h2>
     </div>

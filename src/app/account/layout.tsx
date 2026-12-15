@@ -21,7 +21,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
 
   return (
     <div className="min-h-screen bg-ink">
-      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-shell/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-shell/90 backdrop-blur-xl">
         <div className="container-x flex h-[64px] items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" aria-label="KitHaus home">
@@ -53,7 +53,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">{t(locale, "account.title")}</p>
-            <h1 className="mt-1 text-[clamp(1.5rem,2.6vw,2rem)] text-white">
+            <h1 className="mt-1 text-[clamp(1.5rem,2.6vw,2rem)] text-paper">
               {locale === "fil" ? "Kumusta" : "Welcome back"}, {name}
             </h1>
           </div>

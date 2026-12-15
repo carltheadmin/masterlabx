@@ -3,42 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="supported-color-schemes" content="dark">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
   <title>Welcome to KitHaus — Confirm Your Email</title>
 </head>
-<body style="margin:0;padding:0;background:#080808;color:#FFF9E8;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#080808" style="width:100%;background:#080808;">
+<body style="margin:0;padding:0;background:#FFF9F0;color:#211A14;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#FFF9F0" style="width:100%;background:#FFF9F0;">
     <tr><td align="center" style="padding:32px 16px;">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#171717;border:1px solid #303030;border-radius:18px;overflow:hidden;">
-        <tr><td align="center" style="padding:28px 28px 22px;background:#FFF9E8;border-bottom:1px solid #333333;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E8DCCB;border-radius:18px;overflow:hidden;">
+        <tr><td align="center" style="padding:28px 28px 22px;border-bottom:1px solid #E8DCCB;">
           <a href="{{ .SiteURL }}" target="_blank" style="text-decoration:none;">
-            <img src="{{ .SiteURL }}/brand/kithaus-wordmark.png" width="180" height="180" alt="KitHaus" style="display:block;width:180px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
+            <img src="{{ .SiteURL }}/brand/kithaus-wordmark.png" width="180" height="52" alt="KitHaus" style="display:block;width:180px;height:52px;max-width:100%;object-fit:cover;object-position:center 47%;border:0;outline:none;text-decoration:none;">
           </a>
         </td></tr>
         <tr><td style="padding:38px 36px 18px;">
-          <p style="margin:0 0 12px;color:#FF9A00;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:2px;text-transform:uppercase;">WELCOME TO THE LAB</p>
-          <h1 style="margin:0 0 18px;color:#ffffff;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.5px;">Welcome to KitHaus!</h1>
-          <p style="margin:0 0 16px;color:#e7e7e7;font-size:16px;line-height:1.7;">Thank you for joining KitHaus. We’re excited to have you with us.</p>
-          <p style="margin:0 0 26px;color:#c4c4c4;font-size:16px;line-height:1.7;">To complete your registration and activate your account, please confirm your email address by clicking the button below.</p>
+          <p style="margin:0 0 12px;color:#B84A12;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:2px;text-transform:uppercase;">WELCOME TO THE LAB</p>
+          <h1 style="margin:0 0 18px;color:#211A14;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.5px;">Welcome to KitHaus!</h1>
+          <p style="margin:0 0 16px;color:#3F342B;font-size:16px;line-height:1.7;">Thank you for joining KitHaus. We’re excited to have you with us.</p>
+          <p style="margin:0 0 26px;color:#65594D;font-size:16px;line-height:1.7;">To complete your registration and activate your account, please confirm your email address by clicking the button below.</p>
         </td></tr>
         <tr><td align="center" style="padding:0 36px 30px;">
           <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" bgcolor="#FF7900" style="border-radius:10px;background-color:#FF7900;background-image:linear-gradient(110deg,#FF9A00 0%,#FF7900 55%,#F04400 100%);">
-            <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:16px 30px;border:1px solid #FF9A00;border-radius:10px;color:#080808;font-size:16px;line-height:1.2;font-weight:700;text-decoration:none;">Confirm My Email</a>
+            <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:16px 30px;border:1px solid #FF9A00;border-radius:10px;color:#211A14;font-size:16px;line-height:1.2;font-weight:700;text-decoration:none;">Confirm My Email</a>
           </td></tr></table>
         </td></tr>
         <tr><td style="padding:0 36px 30px;">
-          <p style="margin:0 0 10px;color:#a5a5a5;font-size:13px;line-height:1.65;">If the button doesn’t work, copy and paste this secure link into your browser:</p>
-          <p style="margin:0;word-break:break-all;font-size:12px;line-height:1.7;"><a href="{{ .ConfirmationURL }}" style="color:#FFC27A;text-decoration:underline;">{{ .ConfirmationURL }}</a></p>
-          <p style="margin:22px 0 0;color:#909090;font-size:13px;line-height:1.6;">If you didn’t create a KitHaus account, you can safely ignore this email.</p>
+          <p style="margin:0 0 10px;color:#86786A;font-size:13px;line-height:1.65;">If the button doesn’t work, copy and paste this secure link into your browser:</p>
+          <p style="margin:0;word-break:break-all;font-size:12px;line-height:1.7;"><a href="{{ .ConfirmationURL }}" style="color:#B84A12;text-decoration:underline;">{{ .ConfirmationURL }}</a></p>
+          <p style="margin:22px 0 0;color:#86786A;font-size:13px;line-height:1.6;">If you didn’t create a KitHaus account, you can safely ignore this email.</p>
         </td></tr>
-        <tr><td align="center" style="padding:22px 24px 26px;border-top:1px solid #333333;background:#141414;">
-          <p style="margin:0 0 6px;color:#ffffff;font-size:15px;line-height:1.4;font-weight:700;">KitHaus</p>
-          <p style="margin:0 0 12px;color:#FF9A00;font-size:13px;line-height:1.5;">Your Hub for AI Mastery</p>
-          <p style="margin:0;color:#909090;font-size:12px;line-height:1.6;">Thank you for being part of KitHaus.</p>
+        <tr><td align="center" style="padding:22px 24px 26px;border-top:1px solid #E8DCCB;background:#FFF2E2;">
+          <p style="margin:0 0 6px;color:#211A14;font-size:15px;line-height:1.4;font-weight:700;">KitHaus</p>
+          <p style="margin:0 0 12px;color:#B84A12;font-size:13px;line-height:1.5;">Your Hub for AI Mastery</p>
+          <p style="margin:0;color:#86786A;font-size:12px;line-height:1.6;">Thank you for being part of KitHaus.</p>
         </td></tr>
       </table>
-      <p style="max-width:560px;margin:16px auto 0;color:#777777;font-size:11px;line-height:1.6;text-align:center;">This is an account security message for {{ .Email }}. The confirmation link is private and should not be shared.</p>
+      <p style="max-width:560px;margin:16px auto 0;color:#86786A;font-size:11px;line-height:1.6;text-align:center;">This is an account security message for {{ .Email }}. The confirmation link is private and should not be shared.</p>
     </td></tr>
   </table>
 </body>

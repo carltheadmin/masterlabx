@@ -38,7 +38,7 @@ export default async function AdminOrderPage({
     console.error("[admin/orders] detail query failed:", orderError.message);
     return (
       <div className="card p-6">
-        <h1 className="text-[18px] text-white">This order could not be loaded</h1>
+        <h1 className="text-[18px] text-paper">This order could not be loaded</h1>
         <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
           Reload the page. If it keeps happening, check the server log for this message:
           <code className="mx-1 break-all rounded bg-ink-2 px-1.5 py-0.5 text-[11px] text-orange-light">{orderError.message}</code>
@@ -96,7 +96,7 @@ export default async function AdminOrderPage({
 
   return (
     <div>
-      <Link href="/admin/orders" className="mb-3 inline-flex items-center gap-1.5 text-[11.5px] text-faint hover:text-white">
+      <Link href="/admin/orders" className="mb-3 inline-flex items-center gap-1.5 text-[11.5px] text-faint hover:text-paper">
         <ArrowLeft size={12} /> All orders
       </Link>
       <AdminPageHeader
@@ -106,12 +106,12 @@ export default async function AdminOrderPage({
       />
 
       {query.verified === "1" && (
-        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-200">
+        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-800">
           Payment verified. Now send the files through Gmail and confirm delivery below.
         </p>
       )}
       {query.error === "not_reviewable" && (
-        <p className="mb-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] text-amber-200">
+        <p className="mb-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] text-amber-800">
           That order is not waiting for receipt review.
         </p>
       )}
@@ -119,72 +119,72 @@ export default async function AdminOrderPage({
       <div className="grid-stack gap-4 lg:grid-cols-[1fr_320px]">
         <div className="space-y-4">
           <section className="card p-5">
-            <h2 className="text-[13.5px] text-white">Customer & delivery</h2>
+            <h2 className="text-[13.5px] text-paper">Customer & delivery</h2>
             <dl className="mt-3 grid-stack gap-3 text-[12px] sm:grid-cols-2">
               <div>
                 <dt className="text-faint">Full name</dt>
-                <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">
+                <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-paper">
                   <User size={12} className="text-orange-bright" /> {order.customer_name || profile?.full_name || "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-faint">Gmail {order.user_id ? "(account)" : "(guest checkout)"}</dt>
-                <dd className="mt-0.5 flex items-center gap-1.5 break-all font-semibold text-white">
+                <dd className="mt-0.5 flex items-center gap-1.5 break-all font-semibold text-paper">
                   <Mail size={12} className="text-orange-bright" /> {order.customer_email || profile?.email || "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-faint">Payment method</dt>
-                <dd className="mt-0.5 text-white">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>
+                <dd className="mt-0.5 text-paper">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>
               </div>
               <div>
                 <dt className="text-faint">Reference ID</dt>
-                <dd className="mt-0.5 break-all text-white">{order.reference_id || "—"}</dd>
+                <dd className="mt-0.5 break-all text-paper">{order.reference_id || "—"}</dd>
               </div>
               <div>
                 <dt className="text-faint">Expected amount</dt>
-                <dd className="mt-0.5 text-white">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
+                <dd className="mt-0.5 text-paper">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
               </div>
               <div>
                 <dt className="text-faint">Receipt amount</dt>
-                <dd className={`mt-0.5 ${order.amount_paid !== null && Number(order.amount_paid) < Number(order.amount_expected) ? "text-amber-300" : "text-white"}`}>
+                <dd className={`mt-0.5 ${order.amount_paid !== null && Number(order.amount_paid) < Number(order.amount_expected) ? "text-amber-800" : "text-paper"}`}>
                   {order.amount_paid !== null ? formatMoney(order.amount_paid, order.currency as "PHP" | "USD") : "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-faint">Date paid</dt>
-                <dd className="mt-0.5 text-white">{order.paid_on || "—"}</dd>
+                <dd className="mt-0.5 text-paper">{order.paid_on || "—"}</dd>
               </div>
               <div>
                 <dt className="text-faint">Submitted</dt>
-                <dd className="mt-0.5 text-white">{formatDateTime(order.created_at, locale)}</dd>
+                <dd className="mt-0.5 text-paper">{formatDateTime(order.created_at, locale)}</dd>
               </div>
               <div>
                 <dt className="text-faint">Verified</dt>
-                <dd className="mt-0.5 text-white">{order.verified_at ? formatDateTime(order.verified_at, locale) : "—"}</dd>
+                <dd className="mt-0.5 text-paper">{order.verified_at ? formatDateTime(order.verified_at, locale) : "—"}</dd>
               </div>
               <div>
                 <dt className="text-faint">Delivered</dt>
-                <dd className="mt-0.5 text-white">{order.delivered_at ? formatDateTime(order.delivered_at, locale) : "—"}</dd>
+                <dd className="mt-0.5 text-paper">{order.delivered_at ? formatDateTime(order.delivered_at, locale) : "—"}</dd>
               </div>
               {order.user_id && (
                 <div>
                   <dt className="text-faint">Country</dt>
-                  <dd className="mt-0.5 text-white">{profile?.country || "—"}</dd>
+                  <dd className="mt-0.5 text-paper">{profile?.country || "—"}</dd>
                 </div>
               )}
             </dl>
 
             {order.admin_message && (
               <div className="mt-3 rounded-lg border border-[rgba(52,211,153,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300/80">Message sent to customer</p>
-                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-emerald-50/90">{order.admin_message}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-800/80">Message sent to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-emerald-800/90">{order.admin_message}</p>
               </div>
             )}
             {order.rejection_reason && (
               <div className="mt-3 rounded-lg border border-[rgba(248,113,113,0.25)] bg-[rgba(239,68,68,0.05)] px-3 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-red-300/80">Decline reason shown to customer</p>
-                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-red-50/90">{order.rejection_reason}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-red-700/80">Decline reason shown to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-red-700/90">{order.rejection_reason}</p>
               </div>
             )}
 
@@ -200,12 +200,12 @@ export default async function AdminOrderPage({
           </section>
 
           <section className="card p-5">
-            <h2 className="text-[13.5px] text-white">Private product files</h2>
+            <h2 className="text-[13.5px] text-paper">Private product files</h2>
             <p className="mt-0.5 text-[11px] text-faint">Signed links expire in 15 minutes and are never shown to customers.</p>
             <div className="mt-3 space-y-2">
               {privateFiles.map((file) => (
                 <div key={file.label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2">
-                  <span className="text-[12px] text-white">{file.label}</span>
+                  <span className="text-[12px] text-paper">{file.label}</span>
                   {file.url ? (
                     <a href={file.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
                       <Download size={12} /> Download
@@ -219,7 +219,7 @@ export default async function AdminOrderPage({
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[13.5px] text-white">
+            <h2 className="flex items-center gap-2 text-[13.5px] text-paper">
               <FileText size={14} className="text-orange-bright" /> Receipt history ({receipts.length})
             </h2>
             {receipts.length === 0 ? (
@@ -231,7 +231,7 @@ export default async function AdminOrderPage({
                   return (
                     <div key={receipt.id} className="rounded-xl border border-line bg-ink-2 px-3.5 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-[12px] font-semibold text-white">{receipt.file_name || "receipt"}</p>
+                        <p className="text-[12px] font-semibold text-paper">{receipt.file_name || "receipt"}</p>
                         <span className={`badge ${receipt.status === "approved" ? "badge-success" : receipt.status === "rejected" ? "badge-danger" : "badge-warn"}`}>
                           {receipt.status}
                         </span>
@@ -239,7 +239,7 @@ export default async function AdminOrderPage({
                       <p className="mt-1 text-[11px] text-faint">
                         {formatMoney(receipt.amount, receipt.currency as "PHP" | "USD")} · ref {receipt.reference_id || "—"} · paid {receipt.paid_on} · submitted {formatDateTime(receipt.created_at, locale)}
                       </p>
-                      {receipt.admin_note && <p className="mt-1 text-[11px] text-red-200/80">Note: {receipt.admin_note}</p>}
+                      {receipt.admin_note && <p className="mt-1 text-[11px] text-red-700/80">Note: {receipt.admin_note}</p>}
                       {url && (
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           {/^image\//.test(receipt.mime_type) ? (
@@ -265,14 +265,14 @@ export default async function AdminOrderPage({
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[13.5px] text-white">
+            <h2 className="flex items-center gap-2 text-[13.5px] text-paper">
               <History size={14} className="text-orange-bright" /> Order events
             </h2>
             <ol className="mt-3 space-y-2">
               {(events ?? []).map((event) => (
                 <li key={event.id} className="flex items-start justify-between gap-3 border-b border-line/60 pb-2 text-[11.5px] last:border-0">
                   <div>
-                    <p className="font-semibold text-white">{String(event.event).replaceAll("_", " ")}</p>
+                    <p className="font-semibold text-paper">{String(event.event).replaceAll("_", " ")}</p>
                     <p className="text-[10.5px] text-faint">{event.actor_role}</p>
                   </div>
                   <span className="whitespace-nowrap text-[10.5px] text-faint">{formatDateTime(event.created_at, locale)}</span>
@@ -285,7 +285,7 @@ export default async function AdminOrderPage({
 
         <aside className="space-y-4">
           <section className="card p-4">
-            <h2 className="text-[13.5px] text-white">Payment review</h2>
+            <h2 className="text-[13.5px] text-paper">Payment review</h2>
             <div className="mt-3">
               <ApproveRejectControls
                 orderId={order.id}
@@ -296,7 +296,7 @@ export default async function AdminOrderPage({
             </div>
           </section>
           <section className="card p-4">
-            <h2 className="text-[13.5px] text-white">Manual delivery</h2>
+            <h2 className="text-[13.5px] text-paper">Manual delivery</h2>
             <div className="mt-3">
               <DeliveryConfirmation
                 orderId={order.id}

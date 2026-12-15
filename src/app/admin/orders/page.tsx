@@ -38,7 +38,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
       />
 
       {ordersError && (
-        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-100/90">
+        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-700/90">
           The order list could not be loaded: <span className="font-mono text-[11px]">{ordersError.message}</span>
         </p>
       )}
@@ -55,7 +55,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             key={value || "all"}
             href={value ? `/admin/orders?status=${value}${query ? `&q=${encodeURIComponent(query)}` : ""}` : "/admin/orders"}
             className={`rounded-full border px-3 py-1.5 text-[11.5px] font-semibold capitalize ${
-              status === value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-white" : "border-line text-muted hover:text-white"
+              status === value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-paper" : "border-line text-muted hover:text-paper"
             }`}
           >
             {value ? value.replace("_", " ") : "All"}
@@ -81,17 +81,17 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <tbody>
             {(orders ?? []).map((order) => (
               <tr key={order.id}>
-                <td className="whitespace-nowrap font-semibold text-white">{order.order_code}</td>
+                <td className="whitespace-nowrap font-semibold text-paper">{order.order_code}</td>
                 <td className="max-w-[210px]">
-                  <p className="truncate font-semibold text-white">{order.customer_name || "—"}</p>
+                  <p className="truncate font-semibold text-paper">{order.customer_name || "—"}</p>
                   <p className="break-all text-[11px] text-muted">{order.customer_email}</p>
                   {order.reference_id && <p className="mt-0.5 text-[10.5px] text-faint">ref {order.reference_id}</p>}
                 </td>
                 <td className="max-w-[170px] truncate text-[12px] text-muted">{order.product_name}</td>
-                <td className="whitespace-nowrap text-white">
+                <td className="whitespace-nowrap text-paper">
                   {formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}
                   {order.amount_paid !== null && Number(order.amount_paid) !== Number(order.amount_expected) && (
-                    <span className="block text-[10.5px] text-amber-300">paid {formatMoney(order.amount_paid, order.currency as "PHP" | "USD")}</span>
+                    <span className="block text-[10.5px] text-amber-800">paid {formatMoney(order.amount_paid, order.currency as "PHP" | "USD")}</span>
                   )}
                 </td>
                 <td className="whitespace-nowrap text-[11.5px] uppercase text-muted">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</td>

@@ -51,21 +51,21 @@ export function NotificationsPanel({
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-[13px] font-semibold text-white">{item.title}</p>
+                <p className="text-[13px] font-semibold text-paper">{item.title}</p>
                 {!item.read && <span className="h-1.5 w-1.5 rounded-full bg-orange-bright" aria-label="unread" />}
               </div>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.body}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-faint">
                 <span>{item.createdAt}</span>
                 {item.link && (
-                  <Link href={item.link} className="text-orange-light hover:text-white">
+                  <Link href={item.link} className="text-orange-light hover:text-paper">
                     {locale === "fil" ? "Tingnan" : "View"}
                   </Link>
                 )}
                 {!item.read && (
                   <button
                     type="button"
-                    className="text-faint hover:text-white"
+                    className="text-faint hover:text-paper"
                     onClick={() => startTransition(async () => {
                       await markNotificationReadAction(item.id);
                       setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, read: true } : entry)));

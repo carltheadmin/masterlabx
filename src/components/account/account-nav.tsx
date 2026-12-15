@@ -30,11 +30,11 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
               key={item.href}
               href={item.href}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-semibold transition-colors ${
-                active ? "bg-orange/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
+                active ? "bg-orange/16 text-paper" : "text-muted hover:bg-white/[0.04] hover:text-paper"
               }`}
             >
               <item.icon size={14} /> {item.label}
-              {item.badge ? <span className="ml-1 rounded-full bg-orange px-1.5 text-[10px] text-white">{item.badge}</span> : null}
+              {item.badge ? <span className="ml-1 rounded-full bg-orange px-1.5 text-[10px] text-paper">{item.badge}</span> : null}
             </Link>
           );
         })}
@@ -49,13 +49,13 @@ export function AccountNav({ locale, unread }: { locale: Locale; unread: number 
                 <Link
                   href={item.href}
                   className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition-colors ${
-                    active ? "border border-orange-bright/25 bg-orange/14 text-white" : "border border-transparent text-muted hover:bg-white/[0.04] hover:text-white"
+                    active ? "border border-orange-bright/25 bg-orange/14 text-paper" : "border border-transparent text-muted hover:bg-white/[0.04] hover:text-paper"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
                     <item.icon size={15} className={active ? "text-orange-light" : "text-faint"} /> {item.label}
                   </span>
-                  {item.badge ? <span className="rounded-full bg-orange px-1.5 text-[10px] font-bold text-white">{item.badge}</span> : null}
+                  {item.badge ? <span className="rounded-full bg-orange px-1.5 text-[10px] font-bold text-paper">{item.badge}</span> : null}
                 </Link>
               </li>
             );

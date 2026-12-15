@@ -18,7 +18,7 @@ export function FaqAccordion({ faqs, locale, groupByCategory = false }: { faqs: 
     return (
       <details key={faq.id} className="group border-b border-line/80 last:border-0">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left [&::-webkit-details-marker]:hidden">
-          <span className="text-[14.5px] font-semibold leading-snug text-white">{question}</span>
+          <span className="text-[14.5px] font-semibold leading-snug text-paper">{question}</span>
           <ChevronDown size={17} className="shrink-0 text-faint transition-transform duration-200 group-open:rotate-180 group-open:text-orange-bright" />
         </summary>
         <div className="pb-5 pr-8 text-[13.5px] leading-relaxed text-muted">

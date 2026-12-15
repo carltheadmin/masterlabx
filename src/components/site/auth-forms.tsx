@@ -76,7 +76,7 @@ export function LoginForm({ action, next, locale, googleEnabled }: { action: Act
           <PasswordField name="password" label={t(locale, "common.password")} autoComplete="current-password" />
         </div>
         <div className="mt-2 text-right">
-          <Link href="/forgot-password" className="text-[12px] text-orange-light hover:text-white">
+          <Link href="/forgot-password" className="text-[12px] text-orange-light hover:text-paper">
             {t(locale, "auth.forgot")}
           </Link>
         </div>
@@ -196,7 +196,7 @@ export function ResendVerificationForm({ action, locale, email }: { action: Acti
             <Mail size={15} className="mt-0.5 shrink-0 text-orange-bright" />
             <p className="text-[12px] leading-relaxed text-muted">
               {locale === "fil" ? "Ipinadala sa " : "Sent to "}
-              <strong className="text-white">{email}</strong>. {t(locale, "auth.verifyHelp")}
+              <strong className="text-paper">{email}</strong>. {t(locale, "auth.verifyHelp")}
             </p>
           </div>
         </>

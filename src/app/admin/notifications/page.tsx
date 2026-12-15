@@ -39,10 +39,10 @@ export default async function AdminNotificationsPage() {
             <tbody>
               {(notifications ?? []).map((notification) => (
                 <tr key={notification.id}>
-                  <td className="font-semibold text-white">{notification.title}</td>
+                  <td className="font-semibold text-paper">{notification.title}</td>
                   <td className="max-w-[380px] text-[11.5px] text-muted">{notification.body}</td>
                   <td><span className="badge badge-neutral">{notification.type}</span></td>
-                  <td className="text-[11.5px]">{notification.read ? <span className="text-emerald-300">Yes</span> : <span className="text-amber-300">No</span>}</td>
+                  <td className="text-[11.5px]">{notification.read ? <span className="text-emerald-800">Yes</span> : <span className="text-amber-800">No</span>}</td>
                   <td className="whitespace-nowrap text-[11px] text-faint">{formatDateTime(notification.created_at, locale)}</td>
                 </tr>
               ))}

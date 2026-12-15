@@ -18,7 +18,7 @@ export default async function AdminSettingsPage() {
       </div>
 
       <div className="mt-4 card p-5">
-        <h2 className="text-[13.5px] text-white">Security configuration</h2>
+        <h2 className="text-[13.5px] text-paper">Security configuration</h2>
         <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
           <li>• Exactly one admin account is authorized; there is no public admin registration.</li>
           <li>• Server-side authorization is required for every admin action, in addition to database row-level security.</li>

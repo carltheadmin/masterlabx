@@ -16,14 +16,14 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[20px] text-white">{t(locale, "account.settings")}</h1>
+        <h1 className="text-[20px] text-paper">{t(locale, "account.settings")}</h1>
         <p className="mt-1 text-[12.5px] text-muted">
           {locale === "fil" ? "Pamahalaan ang iyong profile, email, at seguridad." : "Manage your profile, email, and security."}
         </p>
       </div>
 
       <div className="card p-5">
-        <h2 className="text-[15px] text-white">{locale === "fil" ? "Impormasyon ng Profile" : "Profile information"}</h2>
+        <h2 className="text-[15px] text-paper">{locale === "fil" ? "Impormasyon ng Profile" : "Profile information"}</h2>
         <p className="mt-1 text-[12px] text-faint">
           {locale === "fil"
             ? "Gamitin ang aktibong Gmail — dito ipinapadala ang biniling produkto at mga bonus."
@@ -45,7 +45,7 @@ export default async function SettingsPage() {
 
       <div className="grid-stack gap-5 lg:grid-cols-2">
         <div className="card p-5">
-          <h2 className="flex items-center gap-2 text-[15px] text-white">
+          <h2 className="flex items-center gap-2 text-[15px] text-paper">
             <MailCheck size={16} className="text-orange-bright" /> {locale === "fil" ? "Email verification" : "Email verification"}
           </h2>
           <p className="mt-1 text-[12px] leading-relaxed text-faint">
@@ -57,7 +57,7 @@ export default async function SettingsPage() {
                 ? "Hindi pa na-verify. Buksan ang link sa iyong email o magpadala muli."
                 : "Not verified yet. Open the link in your email or resend it."}
           </p>
-          <p className="mt-3 break-all text-[12.5px] font-semibold text-white">{auth.user.email}</p>
+          <p className="mt-3 break-all text-[12.5px] font-semibold text-paper">{auth.user.email}</p>
           {!auth.emailVerified && (
             <div className="mt-4">
               <ResendVerification locale={locale} email={auth.user.email} />
@@ -66,7 +66,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card p-5">
-          <h2 className="flex items-center gap-2 text-[15px] text-white">
+          <h2 className="flex items-center gap-2 text-[15px] text-paper">
             <ShieldCheck size={16} className="text-orange-bright" /> {locale === "fil" ? "Seguridad" : "Security"}
           </h2>
           <p className="mt-1 text-[12px] leading-relaxed text-faint">

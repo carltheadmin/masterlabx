@@ -99,7 +99,7 @@ export function StoreBrowser({
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-faint transition-colors hover:text-white"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-faint transition-colors hover:text-paper"
                 aria-label={t(locale, "common.resetFilters")}
               >
                 <X size={13} />
@@ -128,7 +128,7 @@ export function StoreBrowser({
             >
               <SlidersHorizontal size={15} />
               {activeFilters > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-white">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-paper">
                   {activeFilters}
                 </span>
               )}
@@ -138,7 +138,7 @@ export function StoreBrowser({
 
         <div
           id="store-filters"
-          className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-2.5 border-t border-white/[0.06] pt-3 lg:flex lg:flex-row lg:items-center lg:justify-between lg:border-0 lg:pt-2.5`}
+          className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-2.5 border-t border-line/70 pt-3 lg:flex lg:flex-row lg:items-center lg:justify-between lg:border-0 lg:pt-2.5`}
         >
           <div className="flex flex-wrap gap-1.5">
             <button type="button" onClick={() => setCategory("all")} className="chip" data-active={category === "all"}>
@@ -180,7 +180,7 @@ export function StoreBrowser({
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+      <div className="mt-5 flex items-center justify-between gap-3 border-b border-line/70 pb-3">
         <p className="text-[11.5px] uppercase tracking-[0.1em] text-faint" aria-live="polite">
           <span className="font-semibold text-muted">{filtered.length}</span>{" "}
           {locale === "fil"
@@ -195,7 +195,7 @@ export function StoreBrowser({
           <button
             type="button"
             onClick={reset}
-            className="text-[11.5px] font-medium text-orange-light transition-colors hover:text-white"
+            className="text-[11.5px] font-medium text-orange-light transition-colors hover:text-paper"
           >
             {t(locale, "common.resetFilters")}
           </button>
@@ -213,7 +213,7 @@ export function StoreBrowser({
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-elevated text-orange-bright">
             <Search size={19} />
           </span>
-          <h2 className="mt-4 text-[17px] tracking-[-0.02em] text-white">{t(locale, "common.noResults")}</h2>
+          <h2 className="mt-4 text-[17px] tracking-[-0.02em] text-paper">{t(locale, "common.noResults")}</h2>
           <p className="mt-2 max-w-sm text-[12.5px] leading-relaxed text-muted">
             {products.length === 0
               ? locale === "fil"

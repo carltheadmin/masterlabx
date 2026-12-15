@@ -47,7 +47,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-6">
-      <Link href="/account/orders" className="inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-white">
+      <Link href="/account/orders" className="inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-paper">
         <ArrowLeft size={13} /> {t(locale, "account.orders")}
       </Link>
 
@@ -55,14 +55,14 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 bg-elevated px-5 py-4">
           <div>
             <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">{t(locale, "common.orderId")}</p>
-            <p className="mt-0.5 font-[family-name:var(--font-display)] text-[17px] font-bold text-white">{order.order_code}</p>
+            <p className="mt-0.5 font-[family-name:var(--font-display)] text-[17px] font-bold text-paper">{order.order_code}</p>
           </div>
           <StatusBadge status={order.status} locale={locale} />
         </div>
 
         <div className="grid-stack gap-6 p-5 lg:grid-cols-[1fr_300px]">
           <div>
-            <h1 className="text-[19px] text-white">{order.product_name || order.products?.name}</h1>
+            <h1 className="text-[19px] text-paper">{order.product_name || order.products?.name}</h1>
             <p className="mt-1 text-[12px] text-faint">
               {locale === "fil" ? "Nag-order noong" : "Placed on"} {formatDateTime(order.created_at, locale)}
             </p>
@@ -70,19 +70,19 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             <dl className="mt-5 grid-stack gap-3 text-[12.5px] sm:grid-cols-2">
               <div>
                 <dt className="text-faint">{t(locale, "checkout.method")}</dt>
-                <dd className="mt-0.5 font-semibold text-white">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>
+                <dd className="mt-0.5 font-semibold text-paper">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</dd>
               </div>
               <div>
                 <dt className="text-faint">{locale === "fil" ? "Halagang inaasahan" : "Expected amount"}</dt>
-                <dd className="mt-0.5 font-semibold text-white">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
+                <dd className="mt-0.5 font-semibold text-paper">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
               </div>
               <div>
                 <dt className="text-faint">{locale === "fil" ? "Rehistradong email" : "Registered email"}</dt>
-                <dd className="mt-0.5 break-all font-semibold text-white">{order.customer_email}</dd>
+                <dd className="mt-0.5 break-all font-semibold text-paper">{order.customer_email}</dd>
               </div>
               <div>
                 <dt className="text-faint">{t(locale, "account.delivery")}</dt>
-                <dd className="mt-0.5 font-semibold text-white">
+                <dd className="mt-0.5 font-semibold text-paper">
                   {order.status === "delivered" && order.delivered_at ? formatDateTime(order.delivered_at, locale) : locale === "fil" ? "Nakabinbin" : "Pending"}
                 </dd>
               </div>
@@ -90,21 +90,21 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
             {order.status === "rejected" && order.rejection_reason && (
               <div className="mt-4 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-red-300">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-red-700">
                   <XCircle size={13} /> {t(locale, "order.rejectionReason")}
                 </p>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-red-100/90">{order.rejection_reason}</p>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-red-700/90">{order.rejection_reason}</p>
               </div>
             )}
 
             {order.status === "delivered" && (
               <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.07)] px-4 py-3">
-                <Mail size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+                <Mail size={15} className="mt-0.5 shrink-0 text-emerald-800" />
                 <div>
-                  <p className="text-[12.5px] font-semibold text-emerald-100">
+                  <p className="text-[12.5px] font-semibold text-emerald-800">
                     {locale === "fil" ? "Naipadala na sa iyong Gmail" : "Sent to your registered Gmail"}
                   </p>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-emerald-100/80">
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-emerald-800/80">
                     {locale === "fil"
                       ? "Tingnan ang Inbox, Spam, at Promotions. Kung wala pa rin pagkatapos ng makatwirang panahon, makipag-ugnayan sa support."
                       : "Check Inbox, Spam, and Promotions. If it is still missing after a reasonable time, contact support."}
@@ -114,7 +114,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             )}
 
             <section className="mt-7">
-              <h2 className="text-[14px] text-white">{t(locale, "order.timeline")}</h2>
+              <h2 className="text-[14px] text-paper">{t(locale, "order.timeline")}</h2>
               <ol className="mt-3 space-y-3">
                 {timeline.map((item) => {
                   const active = reached[item.key];
@@ -125,7 +125,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                       ) : (
                         <Circle size={15} className="mt-0.5 shrink-0 text-[#4a4a4a]" />
                       )}
-                      <span className={`text-[12.5px] ${active ? "text-white" : "text-faint"}`}>
+                      <span className={`text-[12.5px] ${active ? "text-paper" : "text-faint"}`}>
                         {locale === "fil" ? item.labelFil : item.labelEn}
                       </span>
                     </li>
@@ -170,7 +170,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
       <section id="receipts" className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-[15px] text-white">{t(locale, "account.receipts")}</h2>
+          <h2 className="text-[15px] text-paper">{t(locale, "account.receipts")}</h2>
           <span className="text-[11px] text-faint">
             {receiptsWithUrls.length} {locale === "fil" ? "naka-record" : "on record"}
           </span>
@@ -185,7 +185,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             {receiptsWithUrls.map((receipt) => (
               <div key={receipt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-ink-2 px-4 py-3">
                 <div className="min-w-0">
-                  <p className="flex items-center gap-2 text-[12.5px] font-semibold text-white">
+                  <p className="flex items-center gap-2 text-[12.5px] font-semibold text-paper">
                     {receipt.file_name || "receipt"}
                     <span
                       className={`badge ${
@@ -198,7 +198,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   <p className="mt-1 text-[11.5px] text-faint">
                     {formatMoney(receipt.amount, receipt.currency as "PHP" | "USD")} · ref {receipt.reference_id || "—"} · {formatDate(receipt.paid_on, locale)}
                   </p>
-                  {receipt.admin_note && <p className="mt-1 text-[11.5px] text-red-200/80">{receipt.admin_note}</p>}
+                  {receipt.admin_note && <p className="mt-1 text-[11.5px] text-red-700/80">{receipt.admin_note}</p>}
                 </div>
                 {receipt.url ? (
                   <a href={receipt.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">

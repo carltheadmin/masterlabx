@@ -55,7 +55,7 @@ export function AdminSidebar({
             Admin
           </span>
         </Link>
-        <button type="button" onClick={() => setOpen(false)} className="rounded-md p-1 text-faint hover:text-white lg:hidden" aria-label="Close menu">
+        <button type="button" onClick={() => setOpen(false)} className="rounded-md p-1 text-faint hover:text-paper lg:hidden" aria-label="Close menu">
           <X size={18} />
         </button>
       </div>
@@ -76,13 +76,13 @@ export function AdminSidebar({
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors ${
-                        active ? "bg-orange/16 text-white" : "text-muted hover:bg-white/[0.04] hover:text-white"
+                        active ? "bg-orange/16 text-paper" : "text-muted hover:bg-white/[0.04] hover:text-paper"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <Icon size={15} className={active ? "text-orange-light" : "text-faint"} /> {item.label}
                       </span>
-                      {item.badge ? <span className="rounded-full bg-orange px-1.5 text-[10px] font-bold text-white">{item.badge}</span> : null}
+                      {item.badge ? <span className="rounded-full bg-orange px-1.5 text-[10px] font-bold text-paper">{item.badge}</span> : null}
                     </Link>
                   </li>
                 );
@@ -94,11 +94,11 @@ export function AdminSidebar({
 
       <div className="border-t border-line/70 p-3">
         <p className="truncate px-2 text-[11px] text-faint">{adminEmail}</p>
-        <Link href={storeUrl} className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-white">
+        <Link href={storeUrl} className="mt-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-paper">
           <ChevronLeft size={13} /> {storeUrl === "/store" ? "Back to store" : "View store"}
         </Link>
         <form action="/logout" method="post">
-          <button type="submit" className="mt-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-white">
+          <button type="submit" className="mt-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] text-muted hover:bg-white/[0.04] hover:text-paper">
             <LogOut size={13} /> Sign out
           </button>
         </form>
@@ -134,7 +134,7 @@ export function AdminPageHeader({ title, description, action }: { title: string;
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-[clamp(1.35rem,2.4vw,1.75rem)] text-white">{title}</h1>
+        <h1 className="text-[clamp(1.35rem,2.4vw,1.75rem)] text-paper">{title}</h1>
         {description && <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-muted">{description}</p>}
       </div>
       {action}

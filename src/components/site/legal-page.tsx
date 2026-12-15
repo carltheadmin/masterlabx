@@ -22,7 +22,7 @@ export function LegalShell({
 }) {
   return (
     <>
-      <div className="relative border-b border-white/[0.06]">
+      <div className="relative border-b border-line/70">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -39,13 +39,13 @@ export function LegalShell({
         <div className="container-x relative pb-10 pt-7 md:pb-14 md:pt-9">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[11.5px] text-faint transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-[11.5px] text-faint transition-colors hover:text-paper"
           >
             <ArrowLeft size={13} /> {t(locale, "nav.home")}
           </Link>
           <div className="mt-4 max-w-3xl">
             <p className="eyebrow mb-3.5">KitHaus</p>
-            <h1 className="h1 text-white">{title}</h1>
+            <h1 className="h1 text-paper">{title}</h1>
             <p className="mt-4 text-[12px] text-faint">
               {locale === "fil" ? "Huling na-update" : "Last updated"}:{" "}
               {updated} · {locale === "fil" ? "Bersyon" : "Version"} 1.0

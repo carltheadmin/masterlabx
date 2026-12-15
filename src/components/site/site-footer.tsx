@@ -23,7 +23,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#101010]">
+    <footer className="relative overflow-hidden border-t border-line/70 bg-ink-2">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-56 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full opacity-50 blur-[110px]"
@@ -41,7 +41,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
             <div className="mt-6 flex flex-col gap-2.5 text-[13px]">
               <a
                 href={`mailto:${supportEmail}`}
-                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-paper"
               >
                 <Mail size={14} className="text-orange-bright" /> {supportEmail}
               </a>
@@ -49,7 +49,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 href={discordUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-paper"
               >
                 <MessageCircle size={14} className="text-orange-bright" /> discord.gg/JDd8y8dxzn
               </a>
@@ -65,7 +65,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[12.5px] text-muted transition-colors hover:text-white"
+                    className="text-[12.5px] text-muted transition-colors hover:text-paper"
                   >
                     {item.label}
                   </Link>
@@ -83,7 +83,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[12.5px] text-muted transition-colors hover:text-white"
+                    className="text-[12.5px] text-muted transition-colors hover:text-paper"
                   >
                     {item.label}
                   </Link>

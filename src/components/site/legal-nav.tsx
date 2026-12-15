@@ -24,8 +24,8 @@ export function LegalNav({ locale }: { locale: Locale }) {
             aria-current={active ? "page" : undefined}
             className={`relative rounded-lg px-3 py-2 text-[12.5px] transition-colors ${
               active
-                ? "bg-white/[0.05] font-semibold text-white"
-                : "text-muted hover:bg-white/[0.03] hover:text-white"
+                ? "bg-white/[0.05] font-semibold text-paper"
+                : "text-muted hover:bg-white/[0.03] hover:text-paper"
             }`}
           >
             {active && (

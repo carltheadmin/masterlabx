@@ -9,7 +9,7 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
   return (
     <section className="section" id="contact">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[22px] border border-white/[0.08] bg-[linear-gradient(180deg,#171717,#111111)] p-7 sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-[22px] border border-line/70 bg-[linear-gradient(180deg,#FFFFFF,#FFF3E4)] p-7 sm:p-10 lg:p-12">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="grid-bg absolute inset-0 opacity-60" />
             <div
@@ -20,16 +20,16 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
           <div className="relative grid-stack gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               {showHeading && <p className="eyebrow mb-3.5">{content.contact.eyebrow[locale]}</p>}
-              <h2 className="h2 text-white">{content.contact.title[locale]}</h2>
+              <h2 className="h2 text-paper">{content.contact.title[locale]}</h2>
               <p className="lede mt-4 max-w-lg">{content.contact.description[locale]}</p>
               <p className="mt-4 max-w-lg text-[12.5px] leading-relaxed text-faint">{content.contact.responseNote[locale]}</p>
             </div>
             <div className="grid-stack gap-3.5 sm:grid-cols-2 lg:col-span-6">
-              <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+              <div className="flex flex-col rounded-2xl border border-line/70 bg-white/[0.025] p-5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
                   <MessageCircle size={16} />
                 </span>
-                <h3 className="mt-3.5 text-[14px] tracking-[-0.02em] text-white">Discord</h3>
+                <h3 className="mt-3.5 text-[14px] tracking-[-0.02em] text-paper">Discord</h3>
                 <p className="mt-1.5 flex-1 text-[12px] leading-relaxed text-muted">
                   {locale === "fil" ? "Sumali sa opisyal na KitHaus community." : "Join the official KitHaus community."}
                 </p>
@@ -37,11 +37,11 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
                   {locale === "fil" ? "Sumali sa Discord" : "Join Our Discord"} <ArrowRight size={12} />
                 </a>
               </div>
-              <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-orange-light">
+              <div className="flex flex-col rounded-2xl border border-line/70 bg-white/[0.025] p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line/70 bg-white/[0.03] text-orange-light">
                   <Mail size={16} />
                 </span>
-                <h3 className="mt-3.5 text-[14px] tracking-[-0.02em] text-white">Email</h3>
+                <h3 className="mt-3.5 text-[14px] tracking-[-0.02em] text-paper">Email</h3>
                 <p className="mt-1.5 flex-1 break-all text-[12px] leading-relaxed text-muted">{supportEmail}</p>
                 <a href={`mailto:${supportEmail}`} className="btn btn-secondary btn-sm mt-4">
                   {locale === "fil" ? "Mag-email sa Support" : "Send an Email"} <ArrowRight size={12} />

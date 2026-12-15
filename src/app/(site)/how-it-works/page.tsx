@@ -37,7 +37,7 @@ export default async function HowItWorksPage() {
         aside={<HeroFacts locale={locale} />}
       />
 
-      <div className="border-b border-white/[0.06]">
+      <div className="border-b border-line/70">
         <HowItWorks locale={locale} content={content} showEyebrow={false} />
       </div>
 
@@ -47,7 +47,7 @@ export default async function HowItWorksPage() {
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Wallet size={19} />
             </span>
-            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.paymentHeading[locale]}</h2>
+            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-paper">{page.paymentHeading[locale]}</h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{page.paymentBody[locale]}</p>
             <ul className="mt-4 space-y-2">
               {[
@@ -67,13 +67,13 @@ export default async function HowItWorksPage() {
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
               <Mail size={19} />
             </span>
-            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-white">{page.deliveryHeading[locale]}</h2>
+            <h2 className="mt-5 text-[19px] tracking-[-0.03em] text-paper">{page.deliveryHeading[locale]}</h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{page.deliveryBody[locale]}</p>
             <div className="mt-4">
               <SecurityNote locale={locale} />
             </div>
             <div className="mt-4 rounded-xl border border-line bg-ink-2 px-4 py-3">
-              <p className="text-[11.5px] font-semibold text-white">{locale === "fil" ? "Mga folder na dapat tingnan" : "Folders to check"}</p>
+              <p className="text-[11.5px] font-semibold text-paper">{locale === "fil" ? "Mga folder na dapat tingnan" : "Folders to check"}</p>
               <p className="mt-1 text-[12px] text-muted">Inbox · Spam · Promotions</p>
             </div>
           </div>
@@ -82,7 +82,7 @@ export default async function HowItWorksPage() {
         <div className="container-x mt-8">
           <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-orange-bright/25 bg-orange/[0.07] px-6 py-6 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-[18px] text-white">{locale === "fil" ? "Handa nang mag-order?" : "Ready to place an order?"}</h2>
+              <h2 className="text-[18px] text-paper">{locale === "fil" ? "Handa nang mag-order?" : "Ready to place an order?"}</h2>
               <p className="mt-1 text-[13px] text-muted">
                 {locale === "fil"
                   ? "Isang produkto kada order. Walang cart, walang komplikadong checkout."

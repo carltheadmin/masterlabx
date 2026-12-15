@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
     <div>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[20px] text-white">{t(locale, "account.notifications")}</h1>
+          <h1 className="text-[20px] text-paper">{t(locale, "account.notifications")}</h1>
           <p className="mt-1 text-[12.5px] text-muted">
             {unread > 0
               ? `${unread} ${t(locale, "account.unread")}`
@@ -34,7 +34,7 @@ export default async function NotificationsPage() {
       {notifications.length === 0 ? (
         <div className="surface px-6 py-14 text-center">
           <Bell size={22} className="mx-auto text-orange-bright" />
-          <h2 className="mt-3 text-[16px] text-white">{t(locale, "account.noNotifications")}</h2>
+          <h2 className="mt-3 text-[16px] text-paper">{t(locale, "account.noNotifications")}</h2>
           <p className="mt-1.5 text-[12.5px] text-muted">
             {locale === "fil" ? "Makakatanggap ka ng abiso tungkol sa order, bayad, at delivery." : "You will be notified about orders, payments, and delivery."}
           </p>

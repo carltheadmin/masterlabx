@@ -58,7 +58,7 @@ export default async function VerificationPage() {
       />
 
       <section>
-        <h2 className="mb-2 flex items-center gap-2 text-[13.5px] text-white">
+        <h2 className="mb-2 flex items-center gap-2 text-[13.5px] text-paper">
           <BadgeCheck size={14} className="text-orange-bright" /> Awaiting review ({awaiting.length})
         </h2>
         {awaiting.length === 0 ? (
@@ -69,10 +69,10 @@ export default async function VerificationPage() {
               <div key={order.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <Link href={`/admin/orders/${order.id}`} className="text-[13.5px] font-semibold text-white hover:text-orange-light">
+                    <Link href={`/admin/orders/${order.id}`} className="text-[13.5px] font-semibold text-paper hover:text-orange-light">
                       {order.order_code}
                     </Link>
-                    <p className="mt-0.5 truncate text-[12px] font-semibold text-white">{order.customer_name || "—"}</p>
+                    <p className="mt-0.5 truncate text-[12px] font-semibold text-paper">{order.customer_name || "—"}</p>
                     <p className="break-all text-[11.5px] text-faint">{order.customer_email}</p>
                   </div>
                   <StatusBadge status={order.status} locale={locale} />
@@ -80,25 +80,25 @@ export default async function VerificationPage() {
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                   <div>
                     <dt className="text-faint">Expected</dt>
-                    <dd className="font-semibold text-white">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
+                    <dd className="font-semibold text-paper">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</dd>
                   </div>
                   <div>
                     <dt className="text-faint">Receipt amount</dt>
-                    <dd className={`font-semibold ${Number(order.latest?.amount) === Number(order.amount_expected) ? "text-emerald-300" : "text-amber-300"}`}>
+                    <dd className={`font-semibold ${Number(order.latest?.amount) === Number(order.amount_expected) ? "text-emerald-800" : "text-amber-800"}`}>
                       {order.latest ? formatMoney(order.latest.amount, order.latest.currency as "PHP" | "USD") : "—"}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-faint">Reference</dt>
-                    <dd className="truncate text-white">{order.latest?.reference_id || "—"}</dd>
+                    <dd className="truncate text-paper">{order.latest?.reference_id || "—"}</dd>
                   </div>
                   <div>
                     <dt className="text-faint">Paid on</dt>
-                    <dd className="text-white">{order.latest?.paid_on ?? "—"}</dd>
+                    <dd className="text-paper">{order.latest?.paid_on ?? "—"}</dd>
                   </div>
                   <div className="col-span-2">
                     <dt className="text-faint">Submitted</dt>
-                    <dd className="text-white">{formatDateTime(order.latest?.created_at, locale)}</dd>
+                    <dd className="text-paper">{formatDateTime(order.latest?.created_at, locale)}</dd>
                   </div>
                 </dl>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -121,7 +121,7 @@ export default async function VerificationPage() {
 
       {others.length > 0 && (
         <section className="mt-7">
-          <h2 className="mb-2 text-[13.5px] text-white">Awaiting payment / rejected ({others.length})</h2>
+          <h2 className="mb-2 text-[13.5px] text-paper">Awaiting payment / rejected ({others.length})</h2>
           <div className="table-wrap">
             <table className="data-table">
               <thead>
@@ -137,9 +137,9 @@ export default async function VerificationPage() {
               <tbody>
                 {others.map((order) => (
                   <tr key={order.id}>
-                    <td className="font-semibold text-white">{order.order_code}</td>
+                    <td className="font-semibold text-paper">{order.order_code}</td>
                     <td className="break-all text-[11.5px] text-muted">{order.customer_email}</td>
-                    <td className="whitespace-nowrap text-white">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</td>
+                    <td className="whitespace-nowrap text-paper">{formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}</td>
                     <td><StatusBadge status={order.status} locale={locale} /></td>
                     <td className="whitespace-nowrap text-[11.5px] text-faint">{formatDateTime(order.created_at, locale)}</td>
                     <td className="text-right">
