@@ -13,6 +13,7 @@ export function normalizeProduct(row: Record<string, unknown>): Product {
     ...(row as unknown as Product),
     price_usd: Number(row.price_usd ?? 0),
     price_php: row.price_php === null || row.price_php === undefined ? null : Number(row.price_php),
+    notify_product_updates: row.notify_product_updates !== false,
     features: toArray(row.features),
     features_fil: toArray(row.features_fil),
     benefits: toArray(row.benefits),

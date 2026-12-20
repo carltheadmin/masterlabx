@@ -8,6 +8,7 @@ import { productDraftSchema, categorySchema, faqSchema, fieldErrors } from "@/li
 import { isValidSampleVideoUrl } from "@/lib/format";
 import { parseLines } from "@/lib/admin";
 import type { FormState } from "@/lib/actions/auth";
+import { processProductNotificationQueue } from "@/lib/product-notifications";
 
 function revalidateStore(slug?: string) {
   for (const path of ["/", "/store", "/admin/products", "/admin/categories", "/admin", slug ? `/product/${slug}` : "/store"]) {
@@ -151,6 +152,7 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     requires_skill_note: data.requiresSkillNote ?? "",
     is_featured: data.isFeatured === "true",
     is_new: data.isNew === "true",
+    notify_product_updates: formData.get("notifyProductUpdates") === "yes",
     status: data.status,
     published_at: data.status === "published" ? publishedAt ?? now : publishedAt,
     banner_path: bannerPath,
@@ -194,6 +196,15 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     }
   }
 
+  const newlyPublished = data.status === "published" && (!existing || existing.status !== "published");
+  if (newlyPublished) {
+    try {
+      await processProductNotificationQueue(5);
+    } catch (error) {
+      console.error("[product-updates] Queue processor failed after publishing:", error instanceof Error ? error.message : error);
+    }
+  }
+
   await logAudit({
     actorId: auth.context.user.id,
     actorEmail: auth.context.user.email,
@@ -222,14 +233,25 @@ export async function setProductStatusAction(formData: FormData) {
     redirect(`/admin/products/${id}?error=missing_files`);
   }
 
-  await admin
+  const notifySubscribers = formData.get("notifyProductUpdates") === "yes";
+  const { error: statusError } = await admin
     .from("products")
     .update({
       status,
       published_at: status === "published" ? product.published_at ?? new Date().toISOString() : product.published_at,
+      notify_product_updates: notifySubscribers,
       updated_by: auth.context.user.id,
     })
     .eq("id", id);
+  if (statusError) redirect(`/admin/products/${id}?error=save_failed`);
+
+  if (status === "published" && product.status !== "published") {
+    try {
+      await processProductNotificationQueue(5);
+    } catch (error) {
+      console.error("[product-updates] Queue processor failed after publishing:", error instanceof Error ? error.message : error);
+    }
+  }
 
   await logAudit({
     actorId: auth.context.user.id,

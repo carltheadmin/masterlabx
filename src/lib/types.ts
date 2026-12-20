@@ -46,6 +46,7 @@ export type Product = {
   video_guide_path: string | null;
   is_featured: boolean;
   is_new: boolean;
+  notify_product_updates?: boolean;
   status: ProductStatus;
   published_at: string | null;
   sales_count: number;

@@ -13,7 +13,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
   const admin = createSupabaseAdminClient();
   let query = admin
     .from("products")
-    .select("id,slug,name,short_desc,status,price_php,price_usd,is_free,is_featured,is_new,banner_path,created_at,published_at,categories(name_en)")
+    .select("id,slug,name,short_desc,status,price_php,price_usd,is_free,is_featured,is_new,notify_product_updates,banner_path,created_at,published_at,categories(name_en)")
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
   const { data: products } = await query;
@@ -105,7 +105,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                       View <ArrowRight size={12} />
                     </Link>
                   )}
-                  <ProductStatusControl id={product.id} status={product.status} />
+                  <ProductStatusControl id={product.id} status={product.status} notifyProductUpdates={product.notify_product_updates ?? true} />
                 </div>
               </div>
             );

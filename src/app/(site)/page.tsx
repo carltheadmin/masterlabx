@@ -14,6 +14,7 @@ import {
   WhyChooseUs,
 } from "@/components/site/home-sections";
 import { ContactSection } from "@/components/site/contact-section";
+import { ProductUpdatesSignup } from "@/components/site/product-updates-signup";
 
 export const metadata: Metadata = {
   title: "KitHaus — The Cheapest Claude Skills Store",
@@ -42,6 +43,7 @@ export default async function HomePage() {
       <HowItWorks locale={locale} content={content} />
       <WhyChooseUs locale={locale} content={content} />
       <FaqPreview locale={locale} content={content} faqs={faqs} />
+      <ProductUpdatesSignup />
       <ContactSection locale={locale} content={content} />
     </>
   );

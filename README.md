@@ -148,3 +148,12 @@ update profiles set role = 'admin' where email = 'your-admin@example.com';
 - [ ] Publish real products with 16:9 banners (≥1280×720), private skill files and video guides.
 - [ ] Keep homepage customer recommendations and order milestones aligned with verifiable customer feedback.
 - [ ] Configure Google OAuth before setting `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
+- [ ] For product update emails, verify a sender domain with Resend and set the server-only `RESEND_API_KEY`, `PRODUCT_UPDATES_FROM`, and `CRON_SECRET` variables in Vercel. The database queue and admin delivery tracking are still available before the sender is configured; failed sends can be retried after setup.
+
+## Product update subscriptions
+
+The homepage signup requires a valid email and a separate, unchecked-by-default consent checkbox. Active subscribers are stored separately from customer accounts, deduplicated case-insensitively, and can unsubscribe through the private token link in each email. The additive migration `supabase/migrations/20261210090000_product_update_subscriptions.sql` creates the subscriber list, campaign outbox, delivery ledger, and a database trigger that records only the first draft-to-published transition. Product edits and repeat publish actions do not create another campaign.
+
+The queue sends the first batch after a product is published and the scheduled Vercel Cron worker processes remaining/retryable deliveries daily (Hobby-plan schedule). The protected endpoint is `/api/cron/product-notifications`. Delivery uses a stable per-campaign/per-email idempotency key; successful recipients are never requeued when failures are retried. Admins can inspect subscribers and per-recipient delivery state under **Admin → Product Updates**.
+
+Supabase Auth is used for account emails and does not expose arbitrary campaign sending. Product updates therefore use Resend's server-side email API. Keep `RESEND_API_KEY` and `CRON_SECRET` out of browser-visible variables; never use a `NEXT_PUBLIC_` prefix for them.

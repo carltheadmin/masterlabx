@@ -32,6 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/notifications", label: "Notifications", icon: "notifications" as const },
     { href: "/admin/payments", label: "Payment Settings", icon: "payments" as const },
     { href: "/admin/email", label: "Email Settings", icon: "email" as const },
+    { href: "/admin/product-updates", label: "Product Updates", icon: "updates" as const },
     { href: "/admin/settings", label: "General Settings", icon: "settings" as const },
     { href: "/admin/audit", label: "Activity Log", icon: "audit" as const },
   ];

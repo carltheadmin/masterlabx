@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/site/logo";
 import {
-  Activity, Bell, ChevronLeft, CreditCard, FileQuestion, FolderTree, Globe2, LayoutDashboard, LogOut, Mail,
+  Activity, Bell, ChevronLeft, CreditCard, FileQuestion, FolderTree, Globe2, LayoutDashboard, LogOut, Mail, MailOpen,
   Menu, Package, Settings, ShoppingCart, Users, X, BadgeCheck,
 } from "lucide-react";
 
@@ -23,6 +23,7 @@ const icons = {
   notifications: Bell,
   payments: CreditCard,
   email: Mail,
+  updates: MailOpen,
   settings: Settings,
   audit: Activity,
 };
@@ -43,7 +44,7 @@ export function AdminSidebar({
     { title: "Store", keys: ["overview", "products", "categories"] },
     { title: "Operations", keys: ["orders", "verification", "customers"] },
     { title: "Content", keys: ["content", "faqs"] },
-    { title: "Configuration", keys: ["notifications", "payments", "email", "settings", "audit"] },
+    { title: "Configuration", keys: ["notifications", "payments", "email", "updates", "settings", "audit"] },
   ];
 
   const Nav = (

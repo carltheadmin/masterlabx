@@ -92,7 +92,9 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               ? "This product cannot be published until the Claude Skill, bonus Masterprompt, and full video guide files are uploaded."
               : error === "has_orders"
                 ? "This product has orders, so it was archived instead of deleted to preserve customer records."
-                : state.message ||
+                : error === "save_failed"
+                  ? "The product status could not be saved. Please try again."
+                  : state.message ||
                   "Product saved. Published products appear in the store, Latest Products, and the homepage immediately."}
           </span>
         </div>
@@ -341,8 +343,12 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 </label>
               ))}
             </div>
+            <label className="mt-4 flex cursor-pointer items-start gap-2 text-[11.5px] leading-relaxed text-muted">
+              <input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={product?.notify_product_updates ?? true} className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]" />
+              <span>Email subscribers when this product is first published. Uncheck to publish without an email.</span>
+            </label>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
-              Publishing requires a niche, a price (or Free), and for paid products all three private files.
+              Publishing requires a niche, a price (or Free), and for paid products all three private files. Editing an already-published product never sends another email.
             </p>
           </section>
 
