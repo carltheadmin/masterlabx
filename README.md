@@ -1,19 +1,18 @@
-# KitHaus
+# FlowSkill
 
-Your Hub for AI Mastery — a bilingual (English/Filipino) store for Claude Skills with manual payment
-verification and manual Gmail delivery.
+FlowSkill — Obsidian Gold. A bilingual (English/Filipino) store for practical workflow resources and Claude Skills, with the existing manual payment verification and Gmail delivery flows intact.
 
-- **Production host:** configured in Vercel via `NEXT_PUBLIC_SITE_URL`; current legacy hostname stays live until the KitHaus domain is confirmed and verified.
+- **Production host:** remains configured in Vercel via `NEXT_PUBLIC_SITE_URL`; this rebrand does not change the domain or DNS configuration.
 - **Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Supabase (Auth, Postgres, Storage) · Vercel
 
-Full architecture, security decisions and the honest verification status live in [REPORT.md](./REPORT.md).
+Full architecture, security decisions and verification status live in [REPORT.md](./REPORT.md).
 
 ## Brand and design system
 
-- **Wordmark:** `public/brand/kithaus-wordmark.png` is the supplied transparent KitHaus wordmark. The shared `Logo` component uses the original PNG unchanged and positions its transparent canvas to present the lettering consistently throughout the storefront, account area, and admin console.
-- **Standalone symbol:** `public/brand/kithaus-icon.png` is the exact separately supplied icon source. `npm run assets` exports right-sized favicon and app-icon copies from it and builds the social preview without redrawing the supplied artwork.
-- **Palette:** `src/app/globals.css` defines warm ivory and white surfaces, dark espresso text, light borders, and the logo-matched orange-to-red accent. There are no black page backgrounds. New UI should use those tokens and component classes.
-- **Type:** Manrope for readable UI, Barlow Condensed for bold display headings, and Instrument Serif italic for expressive accent phrases. Fonts are self-hosted via Fontsource.
+- **Wordmark:** `public/brand/flowskill-wordmark.png` is the supplied transparent FlowSkill logo. The shared `Logo` component displays the exact original artwork and crops only transparent canvas margins for consistent header sizing.
+- **Standalone symbol:** `public/brand/flowskill-icon-source.png` is the supplied FlowSkill emblem used by the favicon, app icons, and social preview. `npm run assets` makes proportional icon exports and a branded social card.
+- **Palette:** `src/app/globals.css` defines Obsidian Gold: `#0D0D0D` background, `#121212` shell, `#191814` surfaces, `#B8943E` gold accent, and warm ivory type. Use these shared tokens and component classes for new UI.
+- **Type:** Plus Jakarta Sans for bold rounded headings, Manrope for readable UI, and Instrument Serif italic for restrained accent phrases. Fonts are self-hosted via Fontsource.
 - **Responsiveness:** verified from 320px up on every route (see *Mobile layout rules* below).
 
 ---
@@ -33,7 +32,7 @@ keep it that way, and each one exists because a phone screenshot proved the fail
    also carry **`.break-token`** (`overflow-wrap: anywhere`) because those come straight from the admin
    console. Flex children that hold such text need `min-w-0` — a flex item's default `min-width: auto`
    refuses to shrink below its min-content width.
-3. **Clip only decoration, with `clip`.** `html` has `overflow-x: clip` so the aria-hidden orange blooms
+3. **Clip only decoration, with `clip`.** `html` has `overflow-x: clip` so the aria-hidden gold glows
    can bleed off the edge without the page scrolling sideways. Prefer `overflow-x-clip` over `overflow-
    hidden` on any section holding a glow: `hidden` creates a scroll container (so `position: sticky`
    inside it stops working), and an un-clipped wide bloom widens the initial containing block, which
@@ -64,7 +63,7 @@ npm run dev                    # http://localhost:3000
 ```bash
 npm run typecheck              # tsc --noEmit
 npm test                       # node:test suite (validation, format, security, i18n)
-npm run assets                 # regenerate icons + social card from the supplied KitHaus artwork
+npm run assets                 # regenerate icons + social card from the supplied FlowSkill artwork
 npm run build && npm start     # production build
 ```
 

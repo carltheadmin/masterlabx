@@ -20,7 +20,7 @@ export default async function LicensePage() {
       {locale === "fil" ? (
         <>
           <p>
-            Ang lisensyang ito ay para sa lahat ng digital na produktong binili sa KitHaus, kasama ang Claude Skill,
+            Ang lisensyang ito ay para sa lahat ng digital na produktong binili sa FlowSkill, kasama ang Claude Skill,
             bonus Masterprompt, at kumpletong video guide.
           </p>
           <h2>1. Pinapayagan</h2>
@@ -58,7 +58,7 @@ export default async function LicensePage() {
       ) : (
         <>
           <p>
-            This license applies to every digital product purchased from KitHaus, including the Claude Skill, the
+            This license applies to every digital product purchased from FlowSkill, including the Claude Skill, the
             bonus Masterprompt, and the full video guide.
           </p>
           <h2>1. Permitted</h2>

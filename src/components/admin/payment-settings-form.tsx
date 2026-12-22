@@ -16,7 +16,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
   return (
     <form action={formAction} className="space-y-4">
       {state.message && (
-        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"}`}>
+        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-300" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300"}`}>
           {state.message}
         </p>
       )}
@@ -42,7 +42,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
                 name={`${method.id}_enabled`}
                 checked={enabled[method.id]}
                 onChange={(event) => setEnabled((current) => ({ ...current, [method.id]: event.target.checked }))}
-                className="h-4 w-4 accent-[#FF7900]"
+                className="h-4 w-4 accent-[#B8943E]"
               />
               {enabled[method.id] ? "Enabled at checkout" : "Hidden at checkout"}
             </label>
@@ -80,7 +80,7 @@ export function PaymentSettingsForm({ settings, configuredSecret }: { settings: 
           </div>
 
           {method.note.en && (
-            <p className="mt-2 flex items-start gap-2 rounded-lg border border-[rgba(251,191,36,0.25)] bg-[rgba(245,158,11,0.06)] px-3 py-2 text-[11px] leading-relaxed text-amber-800/80">
+            <p className="mt-2 flex items-start gap-2 rounded-lg border border-[rgba(251,191,36,0.25)] bg-[rgba(245,158,11,0.06)] px-3 py-2 text-[11px] leading-relaxed text-amber-300/80">
               <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {method.note.en}
             </p>
           )}

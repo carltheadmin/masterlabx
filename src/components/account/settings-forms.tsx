@@ -26,7 +26,7 @@ export function ProfileSettingsForm({
       {state.message && (
         <p
           className={`rounded-lg border px-3 py-2 text-[12px] ${
-            state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"
+            state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-300" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300"
           }`}
           role="status"
         >

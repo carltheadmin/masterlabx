@@ -50,10 +50,10 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
         title="Customers"
         description="Registered customers only. There is exactly one admin account and no public admin registration."
       />
-      {params.saved === "1" && <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-800">Customer updated.</p>}
+      {params.saved === "1" && <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-300">Customer updated.</p>}
 
       {(customersError || ordersError) && (
-        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-700/90">
+        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-300/90">
           Some customer data could not be loaded: <span className="font-mono text-[11px]">{(customersError ?? ordersError)?.message}</span>
         </p>
       )}
@@ -89,7 +89,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                   </td>
                   <td className="text-[12px] text-muted">{customer.country || "—"}</td>
                   <td className="text-paper">{stats.total}</td>
-                  <td className="text-emerald-800">{stats.delivered}</td>
+                  <td className="text-emerald-300">{stats.delivered}</td>
                   <td className="whitespace-nowrap text-[11.5px] text-faint">{formatDate(customer.created_at)}</td>
                   <td>{customer.is_blocked ? <span className="badge badge-danger">Blocked</span> : <span className="badge badge-success">Active</span>}</td>
                   <td className="text-right">

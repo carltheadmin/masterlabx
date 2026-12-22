@@ -9,7 +9,7 @@ export default function NotFound() {
         <div className="grid-bg absolute inset-0 opacity-70" />
         <div
           className="absolute -top-40 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[130px]"
-          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.32), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(184,148,62,0.32), transparent 70%)" }}
         />
       </div>
       <div className="relative w-full max-w-md text-center">

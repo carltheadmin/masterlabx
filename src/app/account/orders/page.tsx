@@ -37,12 +37,12 @@ export default async function OrdersPage() {
 
       {error && (
         <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3">
-          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-700" />
-          <p className="break-words text-[12px] leading-relaxed text-red-700/90">
+          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-300" />
+          <p className="break-words text-[12px] leading-relaxed text-red-300/90">
             {locale === "fil"
               ? "Hindi makuha ngayon ang listahan ng order. I-reload ang page — naka-save pa rin ang mga order mo."
               : "Your order list could not be loaded just now. Reload the page — your orders are still saved."}
-            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-700/70">{error}</span>
+            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-300/70">{error}</span>
           </p>
         </div>
       )}

@@ -35,11 +35,11 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
           className="absolute -top-52 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full opacity-[0.55] blur-[130px]"
-          style={{ background: "radial-gradient(ellipse at center, rgba(255,121,0,0.42), transparent 68%)" }}
+          style={{ background: "radial-gradient(ellipse at center, rgba(184,148,62,0.42), transparent 68%)" }}
         />
         <div
           className="absolute -bottom-64 right-[-12%] h-[520px] w-[520px] rounded-full opacity-40 blur-[120px]"
-          style={{ background: "radial-gradient(circle, rgba(255,154,0,0.3), transparent 68%)" }}
+          style={{ background: "radial-gradient(circle, rgba(184,148,62,0.3), transparent 68%)" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
       </div>
@@ -107,16 +107,16 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
               <div
                 aria-hidden
                 className="absolute -inset-8 rounded-[36px] opacity-70 blur-2xl"
-                style={{ background: "radial-gradient(circle at 40% 20%, rgba(255,121,0,0.34), transparent 65%)" }}
+                style={{ background: "radial-gradient(circle at 40% 20%, rgba(184,148,62,0.34), transparent 65%)" }}
               />
-              <div className="relative overflow-hidden rounded-[20px] border border-line/70 bg-card/90 shadow-[0_50px_120px_-60px_rgba(255,121,0,0.45)] backdrop-blur-sm">
+              <div className="relative overflow-hidden rounded-[20px] border border-line/70 bg-card/90 shadow-[0_50px_120px_-60px_rgba(184,148,62,0.45)] backdrop-blur-sm">
                 <div className="flex items-center justify-between border-b border-line/70 px-4 py-3">
                   <Logo height={13} />
                   <div className="flex items-center gap-1.5">
                     <span className="rounded-full border border-line/70 bg-white/[0.03] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-faint">
                       Library
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-emerald-800">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
                       <span className="h-1 w-1 rounded-full bg-emerald-400" />
                       {locale === "fil" ? "Live" : "Live"}
                     </span>
@@ -208,7 +208,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
               </div>
 
               <div className="absolute -bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-line/70 bg-panel/95 px-3.5 py-2 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:flex">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-800">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
                   <BadgeCheck size={10} />
                 </span>
                 <span className="text-[10.5px] font-semibold text-paper">

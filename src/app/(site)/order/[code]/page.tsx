@@ -34,10 +34,10 @@ export default async function TrackOrderPage({
   const status = order.publicStatus;
   const tone =
     status === "approved"
-      ? { ring: "border-[rgba(52,211,153,0.35)]", bg: "bg-[rgba(16,185,129,0.07)]", text: "text-emerald-800", Icon: CheckCircle2 }
+      ? { ring: "border-[rgba(52,211,153,0.35)]", bg: "bg-[rgba(16,185,129,0.07)]", text: "text-emerald-300", Icon: CheckCircle2 }
       : status === "declined"
-        ? { ring: "border-[rgba(248,113,113,0.35)]", bg: "bg-[rgba(239,68,68,0.07)]", text: "text-red-700", Icon: AlertTriangle }
-        : { ring: "border-[rgba(251,191,36,0.35)]", bg: "bg-[rgba(245,158,11,0.07)]", text: "text-amber-800", Icon: Clock };
+        ? { ring: "border-[rgba(248,113,113,0.35)]", bg: "bg-[rgba(239,68,68,0.07)]", text: "text-red-300", Icon: AlertTriangle }
+        : { ring: "border-[rgba(251,191,36,0.35)]", bg: "bg-[rgba(245,158,11,0.07)]", text: "text-amber-300", Icon: Clock };
   const StatusIcon = tone.Icon;
 
   return (
@@ -46,7 +46,7 @@ export default async function TrackOrderPage({
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
-          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(184,148,62,0.3), transparent 70%)" }}
         />
       </div>
 
@@ -100,7 +100,7 @@ export default async function TrackOrderPage({
 
             {status === "approved" && order.admin_message && (
               <div className="mt-3.5 rounded-xl border border-[rgba(52,211,153,0.25)] bg-ink/50 p-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800/80">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300/80">
                   {locale === "fil" ? "Mensahe ng admin" : "Message from the admin"}
                 </p>
                 <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-paper">{order.admin_message}</p>
@@ -109,7 +109,7 @@ export default async function TrackOrderPage({
 
             {status === "declined" && order.rejection_reason && (
               <div className="mt-3.5 rounded-xl border border-[rgba(248,113,113,0.25)] bg-ink/50 p-3.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-700/80">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-300/80">
                   {locale === "fil" ? "Dahilan" : "Reason"}
                 </p>
                 <p className="mt-1.5 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-paper">{order.rejection_reason}</p>
@@ -247,7 +247,7 @@ function InvalidLink({ locale }: { locale: "en" | "fil" }) {
           <Logo height={22} />
         </div>
         <span className="mx-auto mt-7 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(248,113,113,0.35)] bg-[rgba(239,68,68,0.07)]">
-          <ShieldAlert size={20} className="text-red-700" />
+          <ShieldAlert size={20} className="text-red-300" />
         </span>
         <h1 className="mt-4 text-[22px] tracking-[-0.03em] text-paper">
           {locale === "fil" ? "Hindi mabuksan ang link na ito" : "This link cannot be opened"}

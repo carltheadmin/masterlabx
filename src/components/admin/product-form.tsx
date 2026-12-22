@@ -81,8 +81,8 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
         <div
           className={`mb-4 flex items-start gap-2 rounded-xl border px-3.5 py-3 text-[12px] leading-relaxed ${
             error || (!state.ok && state.message)
-              ? "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"
-              : "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800"
+              ? "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300"
+              : "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-300"
           }`}
           role="status"
         >
@@ -223,7 +223,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
               />
             </div>
             <label className="mt-2 flex items-center gap-2 text-[11.5px] text-faint">
-              <input type="checkbox" name="removeBanner" value="true" className="h-3.5 w-3.5 accent-[#FF7900]" />
+              <input type="checkbox" name="removeBanner" value="true" className="h-3.5 w-3.5 accent-[#B8943E]" />
               Remove the current banner when saving
             </label>
           </section>
@@ -336,15 +336,15 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <h2 className="text-[14px] text-paper">Publishing</h2>
             <div className="mt-3 space-y-2">
               {(["draft", "published", "archived"] as const).map((value) => (
-                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(255,121,0,0.1)] text-paper" : "border-line text-muted"}`}>
-                  <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#FF7900]" />
+                <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(184,148,62,0.1)] text-paper" : "border-line text-muted"}`}>
+                  <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#B8943E]" />
                   <span className="flex-1 capitalize">{value === "published" ? "Published" : value === "draft" ? "Draft (hidden)" : "Archived (hidden)"}</span>
                   {value === "published" ? <Eye size={12} /> : <EyeOff size={12} />}
                 </label>
               ))}
             </div>
             <label className="mt-4 flex cursor-pointer items-start gap-2 text-[11.5px] leading-relaxed text-muted">
-              <input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={product?.notify_product_updates ?? true} className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]" />
+              <input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={product?.notify_product_updates ?? true} className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]" />
               <span>Email subscribers when this product is first published. Uncheck to publish without an email.</span>
             </label>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
@@ -366,7 +366,7 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                       key={option.value}
                       type="button"
                       onClick={() => setIsFree(option.value)}
-                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-orange-bright bg-[rgba(255,121,0,0.12)] text-paper" : "border-line text-muted"}`}
+                      className={`flex-1 rounded-lg border px-3 py-2 text-[12px] font-semibold ${isFree === option.value ? "border-orange-bright bg-[rgba(184,148,62,0.12)] text-paper" : "border-line text-muted"}`}
                     >
                       {option.label}
                     </button>
@@ -406,17 +406,17 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
             <div className="mt-3 space-y-2">
               <label className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-muted">
                 <span className="flex items-center gap-2"><Sparkles size={13} className="text-orange-bright" /> Featured on homepage</span>
-                <input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} className="h-4 w-4 accent-[#FF7900]" />
+                <input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} className="h-4 w-4 accent-[#B8943E]" />
               </label>
               <label className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-muted">
                 <span>Mark as new</span>
-                <input type="checkbox" name="isNew" value="true" defaultChecked={product?.is_new ?? true} className="h-4 w-4 accent-[#FF7900]" />
+                <input type="checkbox" name="isNew" value="true" defaultChecked={product?.is_new ?? true} className="h-4 w-4 accent-[#B8943E]" />
               </label>
             </div>
           </section>
 
           <section className="card p-5">
-            <h2 className="flex items-center gap-2 text-[14px] text-red-700">
+            <h2 className="flex items-center gap-2 text-[14px] text-red-300">
               <Trash2 size={14} /> Danger zone
             </h2>
             {mode === "edit" ? (

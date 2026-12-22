@@ -26,7 +26,7 @@ export function AuthShell({
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 30% 20%, rgba(255,121,0,0.22), transparent 55%), radial-gradient(circle at 70% 80%, rgba(255,121,0,0.12), transparent 55%)",
+              "radial-gradient(circle at 30% 20%, rgba(184,148,62,0.22), transparent 55%), radial-gradient(circle at 70% 80%, rgba(184,148,62,0.12), transparent 55%)",
           }}
         />
         <svg aria-hidden className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 800 900" fill="none" preserveAspectRatio="none">
@@ -34,14 +34,14 @@ export function AuthShell({
           <path d="M-50 760C200 660 380 600 580 640C720 668 780 740 860 710" stroke="url(#auth-line)" strokeWidth="1" />
           <defs>
             <linearGradient id="auth-line" x1="0" y1="0" x2="800" y2="0">
-              <stop stopColor="#FF7900" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#FF9A00" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#FF7900" stopOpacity="0" />
+              <stop stopColor="#B8943E" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#E4C66E" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#B8943E" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
         <div className="relative flex h-full flex-col justify-between p-12">
-          <Link href="/" aria-label="KitHaus home">
+          <Link href="/" aria-label="FlowSkill home">
             <Logo height={26} />
           </Link>
           <div className="max-w-md">
@@ -69,7 +69,7 @@ export function AuthShell({
                 { icon: PlayCircle, text: locale === "fil" ? "Kumpletong video guide pagkatapos ng delivery" : "Full video guide after delivery" },
               ].map((item) => (
                 <li key={item.text} className="flex items-center gap-3 text-[13px] text-muted">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(255,121,0,0.3)] bg-[rgba(255,121,0,0.1)] text-orange-light">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(184,148,62,0.3)] bg-[rgba(184,148,62,0.1)] text-orange-light">
                     <item.icon size={15} />
                   </span>
                   {item.text}
@@ -106,7 +106,7 @@ export function AuthShell({
           </div>
         </div>
         <div className="border-t border-line/70 px-5 py-4 text-center text-[11px] text-faint lg:px-8">
-          © {new Date().getFullYear()} KitHaus · {t(locale, "footer.madeFor")}
+          © {new Date().getFullYear()} FlowSkill · {t(locale, "footer.madeFor")}
         </div>
       </div>
     </div>

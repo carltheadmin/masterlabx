@@ -46,7 +46,7 @@ export function NotificationsPanel({
           }`}
         >
           <div className="flex items-start gap-3">
-            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-elevated text-faint" : "bg-[rgba(255,121,0,0.16)] text-orange-light"}`}>
+            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.read ? "bg-elevated text-faint" : "bg-[rgba(184,148,62,0.16)] text-orange-light"}`}>
               <Bell size={13} />
             </span>
             <div className="min-w-0 flex-1">

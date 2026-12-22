@@ -29,7 +29,7 @@ export function ProductStatusControl({ id, status, notifyProductUpdates = true }
       <form action={setProductStatusAction} className="flex flex-wrap items-center gap-2">
         <input type="hidden" name="id" value={id} />
         <input type="hidden" name="status" value="published" />
-        <label className="flex items-center gap-1 text-[10px] text-faint"><input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={notifyProductUpdates} className="h-3.5 w-3.5 accent-[#FF7900]" /> Notify</label>
+        <label className="flex items-center gap-1 text-[10px] text-faint"><input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={notifyProductUpdates} className="h-3.5 w-3.5 accent-[#B8943E]" /> Notify</label>
         <button type="submit" className="btn btn-primary btn-sm" title="Publish">
           <Eye size={12} /> Publish
         </button>

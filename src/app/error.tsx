@@ -22,7 +22,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       </div>
       <div className="relative w-full max-w-md text-center">
         <Logo height={26} className="mx-auto" />
-        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700">
+        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300">
           <AlertTriangle size={20} />
         </div>
         <h1 className="mt-5 text-[26px] tracking-[-0.035em] text-paper">Something went wrong.</h1>

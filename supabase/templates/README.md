@@ -1,26 +1,26 @@
-# KitHaus Supabase Auth Email Templates
+# FlowSkill Supabase Auth Email Templates
 
 These HTML files are the branded versions of Supabase Auth messages. They keep Supabase template variables such as `{{ .ConfirmationURL }}`, `{{ .Token }}`, and `{{ .Email }}` intact; retain those variables when pasting templates into the Supabase dashboard.
 
 | Auth message | File | Suggested subject |
 | --- | --- | --- |
-| Confirm signup | `confirmation.html` | Welcome to KitHaus — Confirm Your Email |
-| Reset password | `recovery.html` | Reset your KitHaus password |
-| Change email | `email_change.html` | Confirm your new KitHaus email |
-| Invite | `invite.html` | You’re invited to KitHaus |
-| Magic link | `magic_link.html` | Your KitHaus sign-in link |
-| Reauthentication | `reauthentication.html` | `{{ .Token }}` is your KitHaus verification code |
-| Password changed | `password_changed_notification.html` | Your KitHaus password was changed |
-| Email changed | `email_changed_notification.html` | Your KitHaus email was changed |
-| Phone changed | `phone_changed_notification.html` | Your KitHaus phone number was changed |
-| MFA enrolled / unenrolled | `mfa_factor_enrolled_notification.html`, `mfa_factor_unenrolled_notification.html` | A security method was updated for KitHaus |
-| Identity linked / unlinked | `identity_linked_notification.html`, `identity_unlinked_notification.html` | A sign-in method was updated for KitHaus |
+| Confirm signup | `confirmation.html` | Welcome to FlowSkill — Confirm Your Email |
+| Reset password | `recovery.html` | Reset your FlowSkill password |
+| Change email | `email_change.html` | Confirm your new FlowSkill email |
+| Invite | `invite.html` | You’re invited to FlowSkill |
+| Magic link | `magic_link.html` | Your FlowSkill sign-in link |
+| Reauthentication | `reauthentication.html` | `{{ .Token }}` is your FlowSkill verification code |
+| Password changed | `password_changed_notification.html` | Your FlowSkill password was changed |
+| Email changed | `email_changed_notification.html` | Your FlowSkill email was changed |
+| Phone changed | `phone_changed_notification.html` | Your FlowSkill phone number was changed |
+| MFA enrolled / unenrolled | `mfa_factor_enrolled_notification.html`, `mfa_factor_unenrolled_notification.html` | A security method was updated for FlowSkill |
+| Identity linked / unlinked | `identity_linked_notification.html`, `identity_unlinked_notification.html` | A sign-in method was updated for FlowSkill |
 
 ## Branding and assets
 
-- Email HTML references `{{ .SiteURL }}/brand/kithaus-wordmark.png`; keep Supabase Auth Site URL aligned with the active site domain.
-- Keep current Auth URLs until a KitHaus domain is selected and verified, then add it while preserving the existing working host during transition.
-- The standalone KitHaus symbol is `public/brand/kithaus-icon.png`; it is used for browser and mobile icons.
+- Email HTML references `{{ .SiteURL }}/brand/flowskill-wordmark.png`; keep Supabase Auth Site URL aligned with the active site domain.
+- Keep the currently configured Supabase Auth Site URL, redirect URLs, website hostname, and DNS unchanged during this brand-only update.
+- The standalone FlowSkill symbol is `public/brand/flowskill-icon-source.png`; it is used for browser and mobile icons.
 
 ## SMTP status
 

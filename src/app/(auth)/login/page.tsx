@@ -34,7 +34,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       }
     >
       {params.error === "link_expired" && (
-        <div className="mb-4 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3.5 py-3 text-[12.5px] text-red-700">
+        <div className="mb-4 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3.5 py-3 text-[12.5px] text-red-300">
           {locale === "fil"
             ? "Nag-expire na o nagamit na ang link. Mag-request ng bago."
             : "That link expired or was already used. Request a new one."}

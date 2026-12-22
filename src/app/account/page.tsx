@@ -26,17 +26,17 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
   const tiles = [
     { label: t(locale, "account.orders"), value: orders.length, icon: ShoppingBag, href: "/account/orders", tone: "text-paper" },
-    { label: t(locale, "account.delivery"), value: delivered, icon: CheckCircle2, href: "/account/orders", tone: "text-emerald-800" },
-    { label: locale === "fil" ? "Naghihintay" : "Awaiting review", value: pending, icon: Clock3, href: "/account/orders", tone: "text-amber-800" },
-    { label: locale === "fil" ? "Tinanggihan" : "Rejected receipts", value: rejected, icon: XCircle, href: "/account/orders", tone: "text-red-700" },
+    { label: t(locale, "account.delivery"), value: delivered, icon: CheckCircle2, href: "/account/orders", tone: "text-emerald-300" },
+    { label: locale === "fil" ? "Naghihintay" : "Awaiting review", value: pending, icon: Clock3, href: "/account/orders", tone: "text-amber-300" },
+    { label: locale === "fil" ? "Tinanggihan" : "Rejected receipts", value: rejected, icon: XCircle, href: "/account/orders", tone: "text-red-300" },
   ];
 
   return (
     <div className="space-y-6">
       {params.welcome === "1" && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.07)] px-4 py-3">
-          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-800" />
-          <p className="text-[12.5px] leading-relaxed text-emerald-800/90">
+          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-300" />
+          <p className="text-[12.5px] leading-relaxed text-emerald-300/90">
             {locale === "fil"
               ? "Aktibo na ang account mo. Pumili ng Claude Skill sa tindahan para mag-order."
               : "Your account is active. Pick a Claude Skill in the store to place your first order."}
@@ -46,24 +46,24 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
 
       {ordersError && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-4 py-3">
-          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-700" />
-          <p className="break-words text-[12px] leading-relaxed text-red-700/90">
+          <AlertCircle size={15} className="mt-0.5 shrink-0 text-red-300" />
+          <p className="break-words text-[12px] leading-relaxed text-red-300/90">
             {locale === "fil"
               ? "Hindi makuha ngayon ang mga order — hindi ito nangangahulugang wala kang order."
               : "Orders could not be loaded just now — this does not mean you have none."}
-            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-700/70">{ordersError}</span>
+            <span className="mt-1 block break-all font-mono text-[10.5px] text-red-300/70">{ordersError}</span>
           </p>
         </div>
       )}
 
       {!auth.emailVerified && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-4 py-3">
-          <MailCheck size={16} className="mt-0.5 shrink-0 text-amber-800" />
+          <MailCheck size={16} className="mt-0.5 shrink-0 text-amber-300" />
           <div>
-            <p className="text-[12.5px] font-semibold text-amber-800">
+            <p className="text-[12.5px] font-semibold text-amber-300">
               {locale === "fil" ? "I-verify ang email address mo" : "Verify your email address"}
             </p>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-amber-800/80">
+            <p className="mt-0.5 text-[12px] leading-relaxed text-amber-300/80">
               {t(locale, "auth.verifyHelp")}{" "}
               <Link href="/account/settings" className="underline underline-offset-2">
                 {locale === "fil" ? "Mag-request ng bagong link" : "Request a new link"}

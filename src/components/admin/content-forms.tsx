@@ -59,7 +59,7 @@ function SaveBar({ state, pending }: { state: FormState; pending: boolean }) {
         {pending ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} Save & publish
       </button>
       {state.message && (
-        <p role="status" className={`text-[12px] ${state.ok ? "text-emerald-800" : "text-red-700"}`}>
+        <p role="status" className={`text-[12px] ${state.ok ? "text-emerald-300" : "text-red-300"}`}>
           {state.message}
         </p>
       )}
@@ -99,7 +99,7 @@ export function HomepageContentForm({ content }: { content: SiteContent }) {
             <label className="label" htmlFor="latestLimit">Latest product count</label>
             <input id="latestLimit" name="latestLimit" type="number" min={1} max={12} defaultValue={content.latest.limit} className="field" />
             <label className="mt-2 flex items-center gap-2 text-[12px] text-muted">
-              <input type="checkbox" name="latestEnabled" defaultChecked={content.latest.enabled} className="h-4 w-4 accent-[#FF7900]" /> Show Latest Products
+              <input type="checkbox" name="latestEnabled" defaultChecked={content.latest.enabled} className="h-4 w-4 accent-[#B8943E]" /> Show Latest Products
             </label>
           </div>
         </div>
@@ -134,10 +134,10 @@ export function TrustContentForm({ content }: { content: SiteContent }) {
         </p>
         <div className="mt-3 flex flex-wrap gap-4">
           <label className="flex items-center gap-2 text-[12px] text-muted">
-            <input type="radio" name="ratingMode" value="hidden" defaultChecked={content.trust.ratingMode !== "confirmed"} className="h-3.5 w-3.5 accent-[#FF7900]" /> Hide rating
+            <input type="radio" name="ratingMode" value="hidden" defaultChecked={content.trust.ratingMode !== "confirmed"} className="h-3.5 w-3.5 accent-[#B8943E]" /> Hide rating
           </label>
           <label className="flex items-center gap-2 text-[12px] text-muted">
-            <input type="radio" name="ratingMode" value="confirmed" defaultChecked={content.trust.ratingMode === "confirmed"} className="h-3.5 w-3.5 accent-[#FF7900]" /> Show confirmed rating
+            <input type="radio" name="ratingMode" value="confirmed" defaultChecked={content.trust.ratingMode === "confirmed"} className="h-3.5 w-3.5 accent-[#B8943E]" /> Show confirmed rating
           </label>
         </div>
         <div className="mt-3 grid-stack gap-4 md:grid-cols-3">
@@ -189,7 +189,7 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         ))}
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-paper">Why Choose KitHaus</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Why Choose FlowSkill</h3>
         {content.why.items.map((item, index) => (
           <div key={index} className="rounded-xl border border-line bg-ink-2 p-3">
             <BilingualField label={`Card ${index + 1} title`} base={`why${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />

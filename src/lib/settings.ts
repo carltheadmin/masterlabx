@@ -6,6 +6,15 @@ import { supabaseConfigured } from "@/lib/env";
 
 type SettingsKey = "content" | "payments" | "email" | "general";
 
+function currentBrand<T>(value: T): T {
+  if (typeof value === "string") return value.replace(/KitHaus|MasterLabX/gi, "FlowSkill") as T;
+  if (Array.isArray(value)) return value.map((item) => currentBrand(item)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, currentBrand(item)])) as T;
+  }
+  return value;
+}
+
 function merge<T>(base: T, patch: unknown): T {
   if (!patch || typeof patch !== "object") return base;
   if (Array.isArray(base)) {
@@ -43,7 +52,9 @@ async function readSetting<T>(key: SettingsKey, fallback: T, privileged = false)
     const supabase = privileged ? createSupabaseAdminClient() : await createSupabaseServerClient();
     if (!supabase) return fallback;
     const { data } = await supabase.from("app_settings").select("value").eq("key", key).maybeSingle();
-    return merge(fallback, data?.value);
+    // Rebrand persisted editable copy at presentation time without mutating
+    // existing settings rows or customer/product data in the database.
+    return currentBrand(merge(fallback, data?.value));
   } catch {
     return fallback;
   }

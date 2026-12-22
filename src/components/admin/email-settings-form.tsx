@@ -14,7 +14,7 @@ export function EmailSettingsForm({ settings }: { settings: EmailSettings }) {
   return (
     <form action={formAction} className="space-y-4">
       {state.message && (
-        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"}`}>
+        <p role="status" className={`rounded-lg border px-3 py-2 text-[12px] ${state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-300" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300"}`}>
           {state.message}
         </p>
       )}
@@ -44,7 +44,7 @@ export function EmailSettingsForm({ settings }: { settings: EmailSettings }) {
           { name: "securityNoticesEnabled", label: "Security notices", value: settings.securityNoticesEnabled },
         ].map((toggle) => (
           <label key={toggle.name} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-[12px] text-muted">
-            <input type="checkbox" name={toggle.name} defaultChecked={toggle.value} className="h-4 w-4 accent-[#FF7900]" /> {toggle.label}
+            <input type="checkbox" name={toggle.name} defaultChecked={toggle.value} className="h-4 w-4 accent-[#B8943E]" /> {toggle.label}
           </label>
         ))}
       </div>

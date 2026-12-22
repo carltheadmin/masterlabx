@@ -15,7 +15,7 @@ function Notice({ state }: { state: FormState }) {
     <p
       role="status"
       className={`mb-3 rounded-lg border px-3 py-2 text-[12px] ${
-        state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-700"
+        state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] text-emerald-300" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] text-red-300"
       }`}
     >
       {state.message}
@@ -121,10 +121,10 @@ function CategoryForm({ category, onDone }: { category: Category | null; onDone:
           <input id="descriptionFil" name="descriptionFil" defaultValue={category?.description_fil ?? ""} className="field" />
         </div>
         <label className="flex items-center gap-2 text-[12px] text-muted">
-          <input type="checkbox" name="isTrending" value="true" defaultChecked={category?.is_trending ?? true} className="h-4 w-4 accent-[#FF7900]" /> Show as trending niche
+          <input type="checkbox" name="isTrending" value="true" defaultChecked={category?.is_trending ?? true} className="h-4 w-4 accent-[#B8943E]" /> Show as trending niche
         </label>
         <label className="flex items-center gap-2 text-[12px] text-muted">
-          <input type="checkbox" name="isActive" value="true" defaultChecked={category?.is_active ?? true} className="h-4 w-4 accent-[#FF7900]" /> Active
+          <input type="checkbox" name="isActive" value="true" defaultChecked={category?.is_active ?? true} className="h-4 w-4 accent-[#B8943E]" /> Active
         </label>
       </div>
       <div className="mt-3 flex gap-2">
@@ -214,7 +214,7 @@ function FaqForm({ faq, onDone }: { faq: Faq | null; onDone: () => void }) {
           <input id="sortOrder" name="sortOrder" type="number" min={0} max={9999} defaultValue={faq?.sort_order ?? 100} className="field" />
         </div>
         <label className="flex items-end gap-2 pb-2.5 text-[12px] text-muted">
-          <input type="checkbox" name="isPublished" value="true" defaultChecked={faq?.is_published ?? true} className="h-4 w-4 accent-[#FF7900]" /> Published
+          <input type="checkbox" name="isPublished" value="true" defaultChecked={faq?.is_published ?? true} className="h-4 w-4 accent-[#B8943E]" /> Published
         </label>
       </div>
       <div className="mt-3 flex gap-2">

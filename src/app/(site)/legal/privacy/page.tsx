@@ -15,7 +15,7 @@ export default async function PrivacyPage() {
       {locale === "fil" ? (
         <>
           <p>
-            Iginagalang ng KitHaus ang privacy mo. Ipinapaliwanag ng patakarang ito kung anong impormasyon ang
+            Iginagalang ng FlowSkill ang privacy mo. Ipinapaliwanag ng patakarang ito kung anong impormasyon ang
             kinokolekta namin, bakit, at paano ito pinoprotektahan.
           </p>
           <h2>1. Impormasyong Kinokolekta</h2>
@@ -72,7 +72,7 @@ export default async function PrivacyPage() {
       ) : (
         <>
           <p>
-            KitHaus respects your privacy. This policy explains what information we collect, why we collect it, and
+            FlowSkill respects your privacy. This policy explains what information we collect, why we collect it, and
             how it is protected.
           </p>
           <h2>1. Information we collect</h2>

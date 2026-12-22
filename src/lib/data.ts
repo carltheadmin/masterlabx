@@ -109,12 +109,12 @@ export async function getFaqs(limit?: number): Promise<Faq[]> {
   // existing database rows so public pages and admin previews stay consistent.
   return ((data ?? []) as Faq[]).map((faq) => ({
     ...faq,
-    category_en: faq.category_en.replace(/MasterLabX/gi, "KitHaus"),
-    category_fil: faq.category_fil.replace(/MasterLabX/gi, "KitHaus"),
-    question_en: faq.question_en.replace(/MasterLabX/gi, "KitHaus"),
-    answer_en: faq.answer_en.replace(/MasterLabX/gi, "KitHaus"),
-    question_fil: faq.question_fil.replace(/MasterLabX/gi, "KitHaus"),
-    answer_fil: faq.answer_fil.replace(/MasterLabX/gi, "KitHaus"),
+    category_en: faq.category_en.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
+    category_fil: faq.category_fil.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
+    question_en: faq.question_en.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
+    answer_en: faq.answer_en.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
+    question_fil: faq.question_fil.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
+    answer_fil: faq.answer_fil.replace(/MasterLabX|KitHaus/gi, "FlowSkill"),
   }));
 }
 

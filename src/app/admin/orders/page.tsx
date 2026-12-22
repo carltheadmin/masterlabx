@@ -38,7 +38,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
       />
 
       {ordersError && (
-        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-700/90">
+        <p className="mb-3 break-words rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.06)] px-3 py-2 text-[12px] leading-relaxed text-red-300/90">
           The order list could not be loaded: <span className="font-mono text-[11px]">{ordersError.message}</span>
         </p>
       )}
@@ -55,7 +55,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             key={value || "all"}
             href={value ? `/admin/orders?status=${value}${query ? `&q=${encodeURIComponent(query)}` : ""}` : "/admin/orders"}
             className={`rounded-full border px-3 py-1.5 text-[11.5px] font-semibold capitalize ${
-              status === value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-paper" : "border-line text-muted hover:text-paper"
+              status === value ? "border-orange-bright bg-[rgba(184,148,62,0.16)] text-paper" : "border-line text-muted hover:text-paper"
             }`}
           >
             {value ? value.replace("_", " ") : "All"}
@@ -91,7 +91,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 <td className="whitespace-nowrap text-paper">
                   {formatMoney(order.amount_expected, order.currency as "PHP" | "USD")}
                   {order.amount_paid !== null && Number(order.amount_paid) !== Number(order.amount_expected) && (
-                    <span className="block text-[10.5px] text-amber-800">paid {formatMoney(order.amount_paid, order.currency as "PHP" | "USD")}</span>
+                    <span className="block text-[10.5px] text-amber-300">paid {formatMoney(order.amount_paid, order.currency as "PHP" | "USD")}</span>
                   )}
                 </td>
                 <td className="whitespace-nowrap text-[11.5px] uppercase text-muted">{PAYMENT_LABELS[order.payment_method] ?? order.payment_method}</td>

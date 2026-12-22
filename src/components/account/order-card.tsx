@@ -55,22 +55,22 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
 
           {order.status === "rejected" && order.rejection_reason && (
             <div className="mt-3 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.07)] px-3 py-2.5">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-red-700">{t(locale, "order.rejectionReason")}</p>
-              <p className="break-token mt-1 text-[12.5px] leading-relaxed text-red-700/90">{order.rejection_reason}</p>
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-red-300">{t(locale, "order.rejectionReason")}</p>
+              <p className="break-token mt-1 text-[12.5px] leading-relaxed text-red-300/90">{order.rejection_reason}</p>
             </div>
           )}
 
           {order.status === "delivered" && (
             <div className="mt-3 flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-2.5">
-              <Mail size={14} className="mt-0.5 shrink-0 text-emerald-800" />
-              <p className="text-[12px] leading-relaxed text-emerald-800/85">{t(locale, "order.deliveryInstruction")}</p>
+              <Mail size={14} className="mt-0.5 shrink-0 text-emerald-300" />
+              <p className="text-[12px] leading-relaxed text-emerald-300/85">{t(locale, "order.deliveryInstruction")}</p>
             </div>
           )}
 
           {latestReceipt && (
             <p className="mt-3 flex items-center gap-1.5 text-[11.5px] text-faint">
               <ReceiptText size={13} /> {locale === "fil" ? "Huling resibo" : "Latest receipt"}: {formatDate(latestReceipt.created_at, locale)} ·{" "}
-              <span className={latestReceipt.status === "rejected" ? "text-red-700" : latestReceipt.status === "approved" ? "text-emerald-800" : "text-amber-800"}>
+              <span className={latestReceipt.status === "rejected" ? "text-red-300" : latestReceipt.status === "approved" ? "text-emerald-300" : "text-amber-300"}>
                 {latestReceipt.status}
               </span>
             </p>

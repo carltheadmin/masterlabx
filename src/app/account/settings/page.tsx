@@ -88,8 +88,8 @@ export default async function SettingsPage() {
       <div className="rounded-xl border border-line bg-ink-2 px-4 py-3">
         <p className="text-[11.5px] leading-relaxed text-faint">
           {locale === "fil"
-            ? "Hindi kailanman hihingi ang KitHaus ng password, OTP, o bayad sa labas ng website. I-report ang kahina-hinalang mensahe sa official.masterlabx@gmail.com."
-            : "KitHaus never asks for your password, one-time code, or payment outside this website. Report suspicious messages to official.masterlabx@gmail.com."}
+            ? "Hindi kailanman hihingi ang FlowSkill ng password, OTP, o bayad sa labas ng website. I-report ang kahina-hinalang mensahe sa official.masterlabx@gmail.com."
+            : "FlowSkill never asks for your password, one-time code, or payment outside this website. Report suspicious messages to official.masterlabx@gmail.com."}
         </p>
       </div>
     </div>

@@ -9,12 +9,12 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
   return (
     <section className="section" id="contact">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[22px] border border-line/70 bg-[linear-gradient(180deg,#FFFFFF,#FFF3E4)] p-7 sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-[22px] border border-line/70 bg-[linear-gradient(180deg,#191814,#15140F)] p-7 sm:p-10 lg:p-12">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="grid-bg absolute inset-0 opacity-60" />
             <div
               className="absolute -right-28 -top-28 h-80 w-80 rounded-full opacity-60 blur-[90px]"
-              style={{ background: "radial-gradient(circle, rgba(255,121,0,0.32), transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, rgba(184,148,62,0.32), transparent 70%)" }}
             />
           </div>
           <div className="relative grid-stack gap-8 lg:grid-cols-12 lg:gap-12">
@@ -31,7 +31,7 @@ export function ContactSection({ locale, content, showHeading = true }: { locale
                 </span>
                 <h3 className="mt-3.5 text-[14px] tracking-[-0.02em] text-paper">Discord</h3>
                 <p className="mt-1.5 flex-1 text-[12px] leading-relaxed text-muted">
-                  {locale === "fil" ? "Sumali sa opisyal na KitHaus community." : "Join the official KitHaus community."}
+                  {locale === "fil" ? "Sumali sa opisyal na FlowSkill community." : "Join the official FlowSkill community."}
                 </p>
                 <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm mt-4">
                   {locale === "fil" ? "Sumali sa Discord" : "Join Our Discord"} <ArrowRight size={12} />

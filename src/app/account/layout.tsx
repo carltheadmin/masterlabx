@@ -24,7 +24,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <header className="sticky top-0 z-40 border-b border-line/70 bg-shell/90 backdrop-blur-xl">
         <div className="container-x flex h-[64px] items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link href="/" aria-label="KitHaus home">
+            <Link href="/" aria-label="FlowSkill home">
               <Logo height={24} />
             </Link>
             <span className="hidden h-5 w-px bg-line sm:block" />

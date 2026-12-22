@@ -16,7 +16,7 @@ export function UnsubscribeForm({ token }: { token: string }) {
       <button type="submit" disabled={pending} className="btn btn-primary">
         {pending ? "Updating…" : "Unsubscribe from product updates"}
       </button>
-      {state.message && <p role="status" className={`mt-4 text-[13px] ${state.ok ? "text-emerald-700" : "text-red-700"}`}>{state.message}</p>}
+      {state.message && <p role="status" className={`mt-4 text-[13px] ${state.ok ? "text-emerald-300" : "text-red-300"}`}>{state.message}</p>}
     </form>
   );
 }

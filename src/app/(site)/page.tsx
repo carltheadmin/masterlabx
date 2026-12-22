@@ -17,7 +17,7 @@ import { ContactSection } from "@/components/site/contact-section";
 import { ProductUpdatesSignup } from "@/components/site/product-updates-signup";
 
 export const metadata: Metadata = {
-  title: "KitHaus — The Cheapest Claude Skills Store",
+  title: "FlowSkill — Workflow Automation Skills",
   description:
     "Affordable Claude Skills for real workflows and trending niches. Every paid purchase includes a bonus Masterprompt and full video guide.",
 };

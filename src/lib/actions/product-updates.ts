@@ -33,7 +33,7 @@ export async function subscribeToProductUpdatesAction(_prev: FormState | undefin
       // A concurrent submission for this email is still a successful subscription.
       if (error && !/duplicate|unique/i.test(error.message)) throw error;
     }
-    return { ok: true, message: "You're subscribed to KitHaus product updates. You can unsubscribe from any update email." };
+    return { ok: true, message: "You're subscribed to FlowSkill product updates. You can unsubscribe from any update email." };
   } catch (error) {
     console.error("[product-updates] Subscription save failed:", error instanceof Error ? error.message : error);
     return { ok: false, message: "We couldn't save your subscription right now. Please try again shortly." };
@@ -52,7 +52,7 @@ export async function unsubscribeFromProductUpdatesAction(_prev: FormState | und
       .is("unsubscribed_at", null);
     if (error) throw error;
     revalidatePath("/unsubscribe");
-    return { ok: true, message: "You have been unsubscribed from KitHaus product updates." };
+    return { ok: true, message: "You have been unsubscribed from FlowSkill product updates." };
   } catch (error) {
     console.error("[product-updates] Unsubscribe failed:", error instanceof Error ? error.message : error);
     return { ok: false, message: "We couldn't complete that request. Please try again." };

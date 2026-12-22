@@ -96,12 +96,12 @@ export function ReceiptResubmit({
       </div>
 
       {error && (
-        <p className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[12px] text-red-700">
+        <p className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[12px] text-red-300">
           <AlertCircle size={14} className="mt-0.5 shrink-0" /> {error}
         </p>
       )}
       {success && (
-        <p className="flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] px-3 py-2 text-[12px] text-emerald-800">
+        <p className="flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] px-3 py-2 text-[12px] text-emerald-300">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" /> {success}
         </p>
       )}

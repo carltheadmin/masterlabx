@@ -43,7 +43,7 @@ export default async function MyProductsPage() {
           {products.map((item) => (
             <div key={item.id} className="card p-5">
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(255,121,0,0.3)] bg-[rgba(255,121,0,0.1)] text-orange-light">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(184,148,62,0.3)] bg-[rgba(184,148,62,0.1)] text-orange-light">
                   <CheckCircle2 size={16} />
                 </span>
                 <span className={`badge ${item.status === "delivered" ? "badge-success" : "badge-info"}`}>

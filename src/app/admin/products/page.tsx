@@ -31,7 +31,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       />
 
       {params.deleted === "1" && (
-        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-800">
+        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-300">
           Product deleted permanently.
         </p>
       )}
@@ -42,7 +42,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
             key={tab.value}
             href={tab.value ? `/admin/products?status=${tab.value}` : "/admin/products"}
             className={`rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ${
-              (status ?? "") === tab.value ? "border-orange-bright bg-[rgba(255,121,0,0.16)] text-paper" : "border-line text-muted hover:text-paper"
+              (status ?? "") === tab.value ? "border-orange-bright bg-[rgba(184,148,62,0.16)] text-paper" : "border-line text-muted hover:text-paper"
             }`}
           >
             {tab.label}

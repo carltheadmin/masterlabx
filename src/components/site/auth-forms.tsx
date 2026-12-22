@@ -133,7 +133,7 @@ export function RegisterForm({ action, next, locale, googleEnabled }: { action: 
           <PasswordField name="password" label={t(locale, "common.password")} help={t(locale, "auth.passwordHint")} />
           <PasswordField name="confirmPassword" label={t(locale, "auth.confirmPassword")} />
           <label className="flex items-start gap-2.5 text-[12px] leading-relaxed text-muted">
-            <input type="checkbox" name="agree" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]" />
+            <input type="checkbox" name="agree" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]" />
             <span>
               {locale === "fil" ? "Sang-ayon ako sa " : "I agree to the "}
               <Link href="/legal/terms" className="link">

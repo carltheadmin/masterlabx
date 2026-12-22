@@ -84,7 +84,7 @@ export default async function VerificationPage() {
                   </div>
                   <div>
                     <dt className="text-faint">Receipt amount</dt>
-                    <dd className={`font-semibold ${Number(order.latest?.amount) === Number(order.amount_expected) ? "text-emerald-800" : "text-amber-800"}`}>
+                    <dd className={`font-semibold ${Number(order.latest?.amount) === Number(order.amount_expected) ? "text-emerald-300" : "text-amber-300"}`}>
                       {order.latest ? formatMoney(order.latest.amount, order.latest.currency as "PHP" | "USD") : "—"}
                     </dd>
                   </div>

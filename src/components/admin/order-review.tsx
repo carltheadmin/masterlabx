@@ -55,7 +55,7 @@ export function ApproveRejectControls({
     return (
       <form action={approveAction} className="rounded-xl border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.05)] p-3">
         <input type="hidden" name="orderId" value={orderId} />
-        <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-800">
+        <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-300">
           <ShieldCheck size={13} /> Approve this payment
         </p>
         <p className="mt-1 text-[11px] leading-relaxed text-muted">
@@ -77,7 +77,7 @@ export function ApproveRejectControls({
           className="field min-h-[110px]! text-[12px]"
         />
         {approveState.message && (
-          <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${approveState.ok ? "text-emerald-800" : "text-red-700"}`} role="status">
+          <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${approveState.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
             <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {approveState.message}
           </p>
         )}
@@ -96,7 +96,7 @@ export function ApproveRejectControls({
   return (
     <form action={declineAction} className="rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.05)] p-3">
       <input type="hidden" name="orderId" value={orderId} />
-      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-red-700">
+      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-red-300">
         <XCircle size={13} /> Decline this receipt
       </p>
       <p className="mt-1 text-[11px] leading-relaxed text-muted">
@@ -115,7 +115,7 @@ export function ApproveRejectControls({
         placeholder="e.g. The amount received does not match the order total. Please resubmit the correct receipt."
       />
       {declineState.message && (
-        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${declineState.ok ? "text-emerald-800" : "text-red-700"}`} role="status">
+        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${declineState.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
           <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {declineState.message}
         </p>
       )}
@@ -148,10 +148,10 @@ export function DeliveryConfirmation({
   if (status === "delivered") {
     return (
       <div className="rounded-xl border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] p-4">
-        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-emerald-800">
+        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-emerald-300">
           <CheckCircle2 size={14} /> Delivered
         </p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-emerald-800/80">
+        <p className="mt-1 text-[11.5px] leading-relaxed text-emerald-300/80">
           Marked delivered{alreadyDeliveredAt ? ` on ${new Date(alreadyDeliveredAt).toLocaleString()}` : ""}. The customer was notified to check Inbox, Spam, and Promotions.
         </p>
       </div>
@@ -170,7 +170,7 @@ export function DeliveryConfirmation({
   }
 
   return (
-    <form action={formAction} className="rounded-xl border border-[rgba(255,121,0,0.32)] bg-[rgba(255,121,0,0.06)] p-4">
+    <form action={formAction} className="rounded-xl border border-[rgba(184,148,62,0.32)] bg-[rgba(184,148,62,0.06)] p-4">
       <input type="hidden" name="orderId" value={orderId} />
       <p className="flex items-center gap-2 text-[12.5px] font-semibold text-paper">
         <Mail size={14} className="text-orange-light" /> Manual Gmail delivery
@@ -180,7 +180,7 @@ export function DeliveryConfirmation({
         <strong className="break-all text-paper">{customerEmail}</strong>. The website does not send private links automatically.
       </p>
       <a
-        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent("Your KitHaus order")}`}
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent("Your FlowSkill order")}`}
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn-secondary btn-sm mt-3"
@@ -195,7 +195,7 @@ export function DeliveryConfirmation({
           value="on"
           checked={confirmed}
           onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]"
           required
         />
         <span>
@@ -209,7 +209,7 @@ export function DeliveryConfirmation({
       </div>
 
       {state.message && (
-        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${state.ok ? "text-emerald-800" : "text-red-700"}`} role="status">
+        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${state.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
           <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {state.message}
         </p>
       )}

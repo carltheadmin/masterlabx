@@ -36,7 +36,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
-          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(184,148,62,0.3), transparent 70%)" }}
         />
       </div>
       <div className="container-x relative pb-14 pt-6 md:pb-20 md:pt-8">
@@ -60,15 +60,15 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
               </h2>
               {product.is_free && (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.06)] px-4 py-3">
-                  <BadgeCheck size={15} className="mt-0.5 shrink-0 text-emerald-800" />
-                  <p className="text-[12.5px] leading-relaxed text-emerald-800/90">{t(locale, "checkout.freeProduct")}</p>
+                  <BadgeCheck size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+                  <p className="text-[12.5px] leading-relaxed text-emerald-300/90">{t(locale, "checkout.freeProduct")}</p>
                 </div>
               )}
               {!product.is_free && enabledMethods.length === 0 ? (
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.06)] px-4 py-3">
-                  <Info size={15} className="mt-0.5 shrink-0 text-amber-800" />
+                  <Info size={15} className="mt-0.5 shrink-0 text-amber-300" />
                   <div>
-                    <p className="text-[12.5px] leading-relaxed text-amber-800/90">{t(locale, "checkout.noMethods")}</p>
+                    <p className="text-[12.5px] leading-relaxed text-amber-300/90">{t(locale, "checkout.noMethods")}</p>
                     <Link href="/contact" className="btn btn-secondary btn-sm mt-3">
                       {t(locale, "nav.contact")}
                     </Link>

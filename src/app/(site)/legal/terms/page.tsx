@@ -16,12 +16,12 @@ export default async function TermsPage() {
       {locale === "fil" ? (
         <>
           <p>
-            Maligayang pagdating sa KitHaus. Ang paggamit ng website na ito at pagbili ng mga produkto ay
-            nangangahulugan ng pagsang-ayon sa mga tuntuning nakasaad dito. Ang KitHaus ay pinapatakbo ng {business}.
+            Maligayang pagdating sa FlowSkill. Ang paggamit ng website na ito at pagbili ng mga produkto ay
+            nangangahulugan ng pagsang-ayon sa mga tuntuning nakasaad dito. Ang FlowSkill ay pinapatakbo ng {business}.
           </p>
           <h2>1. Mga Produkto</h2>
           <p>
-            Ang KitHaus ay nagbebenta ng mga digital na Claude Skill, kasama ang bonus Masterprompt at kumpletong video
+            Ang FlowSkill ay nagbebenta ng mga digital na Claude Skill, kasama ang bonus Masterprompt at kumpletong video
             guide sa bawat bayad na order. Ang mga produkto ay para sa personal na paggamit at maaaring mangailangan ng
             compatible na Claude account. Ang mga requirement ay nakasaad sa product page.
           </p>
@@ -80,12 +80,12 @@ export default async function TermsPage() {
       ) : (
         <>
           <p>
-            Welcome to KitHaus. By using this website and purchasing our products you agree to these terms. KitHaus
+            Welcome to FlowSkill. By using this website and purchasing our products you agree to these terms. FlowSkill
             is operated by {business}.
           </p>
           <h2>1. Products</h2>
           <p>
-            KitHaus sells digital Claude Skills. Every paid order includes the Claude Skill, a bonus Masterprompt, and
+            FlowSkill sells digital Claude Skills. Every paid order includes the Claude Skill, a bonus Masterprompt, and
             a full video guide. Products are for personal use and may require a compatible Claude account; requirements
             are stated on each product page.
           </p>

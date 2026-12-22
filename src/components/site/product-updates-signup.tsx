@@ -15,7 +15,7 @@ export function ProductUpdatesSignup() {
     <section aria-labelledby="product-updates-title" className="border-y border-line/70 bg-panel">
       <div className="container-x grid gap-6 py-10 md:grid-cols-[1fr_minmax(340px,470px)] md:items-center md:py-14">
         <div>
-          <p className="eyebrow mb-3">KitHaus updates</p>
+          <p className="eyebrow mb-3">FlowSkill updates</p>
           <h2 id="product-updates-title" className="h2 text-paper">Get notified about new products</h2>
           <p className="lede mt-3 max-w-xl">Occasional emails when something new arrives. No order or account required, and you can unsubscribe anytime.</p>
         </div>
@@ -31,10 +31,10 @@ export function ProductUpdatesSignup() {
             </button>
           </div>
           <label className="mt-3 flex cursor-pointer items-start gap-2 text-[11.5px] leading-relaxed text-muted">
-            <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF7900]" />
-            <span>I agree to receive occasional KitHaus new-product emails. I can unsubscribe at any time.</span>
+            <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]" />
+            <span>I agree to receive occasional FlowSkill new-product emails. I can unsubscribe at any time.</span>
           </label>
-          {state.message && <p role="status" className={`mt-3 text-[12px] ${state.ok ? "text-emerald-700" : "text-red-700"}`}>{state.message}</p>}
+          {state.message && <p role="status" className={`mt-3 text-[12px] ${state.ok ? "text-emerald-300" : "text-red-300"}`}>{state.message}</p>}
         </form>
       </div>
     </section>

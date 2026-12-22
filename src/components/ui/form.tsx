@@ -33,7 +33,7 @@ export function ActionForm({
           role="status"
           aria-live="polite"
           className={`mb-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[12.5px] leading-relaxed ${
-            state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] text-emerald-800" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] text-red-700"
+            state.ok ? "border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.08)] text-emerald-300" : "border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.08)] text-red-300"
           }`}
         >
           {state.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0" /> : <AlertCircle size={15} className="mt-0.5 shrink-0" />}

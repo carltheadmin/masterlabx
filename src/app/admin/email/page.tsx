@@ -32,7 +32,7 @@ export default async function AdminEmailPage() {
       </div>
 
       {!status.customSmtp && (
-        <p className="mb-4 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.06)] px-4 py-3 text-[11.5px] leading-relaxed text-amber-800/85">
+        <p className="mb-4 rounded-xl border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.06)] px-4 py-3 text-[11.5px] leading-relaxed text-amber-300/85">
           Email delivery and sender identity are managed in Supabase Auth. This dashboard only displays the current sender status; it does not change SMTP settings. Contact your project administrator if delivery needs review, and never enter a regular mailbox password on this page.
         </p>
       )}

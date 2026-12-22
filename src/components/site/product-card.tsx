@@ -27,7 +27,7 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
         {product.banner_path ? (
           <ProductBanner path={product.banner_path} alt={product.banner_alt || title} />
         ) : (
-          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(255,121,0,0.16),transparent_70%)]">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(184,148,62,0.16),transparent_70%)]">
             <Logo height={16} className="opacity-85" />
           </div>
         )}

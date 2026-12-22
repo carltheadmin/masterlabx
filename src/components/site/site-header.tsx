@@ -92,9 +92,9 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
       >
         <div className="container-x">
           <div className="flex h-[64px] items-center justify-between gap-4 lg:h-[76px]">
-            <Link href="/" className="group flex shrink-0 items-center" aria-label="KitHaus home">
-              <Logo height={27} priority className="transition-opacity group-hover:opacity-85 sm:hidden" />
-              <Logo height={34} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
+            <Link href="/" className="group flex shrink-0 items-center" aria-label="FlowSkill home">
+              <Logo height={20} priority className="transition-opacity group-hover:opacity-85 sm:hidden" />
+              <Logo height={29} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
             </Link>
 
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">

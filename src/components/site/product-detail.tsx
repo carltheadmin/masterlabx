@@ -61,7 +61,7 @@ export function ProductDetail({
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-40 left-1/2 h-[400px] w-[760px] -translate-x-1/2 rounded-full opacity-45 blur-[120px]"
-          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(184,148,62,0.3), transparent 70%)" }}
         />
       </div>
       <div className="container-x relative pb-28 pt-6 md:pb-20 md:pt-8 lg:pb-20">
@@ -84,7 +84,7 @@ export function ProductDetail({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={banner} alt={product.banner_alt || title} className="aspect-video h-auto w-full max-w-full object-cover" />
               ) : (
-                <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(255,121,0,0.2),transparent_65%)]">
+                <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(184,148,62,0.2),transparent_65%)]">
                   <Logo height={22} className="opacity-90" />
                 </div>
               )}

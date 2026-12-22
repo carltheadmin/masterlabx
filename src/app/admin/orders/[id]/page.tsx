@@ -106,12 +106,12 @@ export default async function AdminOrderPage({
       />
 
       {query.verified === "1" && (
-        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-800">
+        <p className="mb-3 rounded-lg border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] px-3 py-2 text-[12px] text-emerald-300">
           Payment verified. Now send the files through Gmail and confirm delivery below.
         </p>
       )}
       {query.error === "not_reviewable" && (
-        <p className="mb-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] text-amber-800">
+        <p className="mb-3 rounded-lg border border-[rgba(251,191,36,0.3)] bg-[rgba(245,158,11,0.07)] px-3 py-2 text-[12px] text-amber-300">
           That order is not waiting for receipt review.
         </p>
       )}
@@ -147,7 +147,7 @@ export default async function AdminOrderPage({
               </div>
               <div>
                 <dt className="text-faint">Receipt amount</dt>
-                <dd className={`mt-0.5 ${order.amount_paid !== null && Number(order.amount_paid) < Number(order.amount_expected) ? "text-amber-800" : "text-paper"}`}>
+                <dd className={`mt-0.5 ${order.amount_paid !== null && Number(order.amount_paid) < Number(order.amount_expected) ? "text-amber-300" : "text-paper"}`}>
                   {order.amount_paid !== null ? formatMoney(order.amount_paid, order.currency as "PHP" | "USD") : "—"}
                 </dd>
               </div>
@@ -177,14 +177,14 @@ export default async function AdminOrderPage({
 
             {order.admin_message && (
               <div className="mt-3 rounded-lg border border-[rgba(52,211,153,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-800/80">Message sent to customer</p>
-                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-emerald-800/90">{order.admin_message}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300/80">Message sent to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-emerald-300/90">{order.admin_message}</p>
               </div>
             )}
             {order.rejection_reason && (
               <div className="mt-3 rounded-lg border border-[rgba(248,113,113,0.25)] bg-[rgba(239,68,68,0.05)] px-3 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-red-700/80">Decline reason shown to customer</p>
-                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-red-700/90">{order.rejection_reason}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-red-300/80">Decline reason shown to customer</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-[11.5px] leading-relaxed text-red-300/90">{order.rejection_reason}</p>
               </div>
             )}
 
@@ -239,7 +239,7 @@ export default async function AdminOrderPage({
                       <p className="mt-1 text-[11px] text-faint">
                         {formatMoney(receipt.amount, receipt.currency as "PHP" | "USD")} · ref {receipt.reference_id || "—"} · paid {receipt.paid_on} · submitted {formatDateTime(receipt.created_at, locale)}
                       </p>
-                      {receipt.admin_note && <p className="mt-1 text-[11px] text-red-700/80">Note: {receipt.admin_note}</p>}
+                      {receipt.admin_note && <p className="mt-1 text-[11px] text-red-300/80">Note: {receipt.admin_note}</p>}
                       {url && (
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           {/^image\//.test(receipt.mime_type) ? (

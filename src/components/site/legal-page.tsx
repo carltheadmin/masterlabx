@@ -32,7 +32,7 @@ export function LegalShell({
             className="absolute -top-40 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
             style={{
               background:
-                "radial-gradient(ellipse, rgba(255,121,0,0.3), transparent 70%)",
+                "radial-gradient(ellipse, rgba(184,148,62,0.3), transparent 70%)",
             }}
           />
         </div>
@@ -44,7 +44,7 @@ export function LegalShell({
             <ArrowLeft size={13} /> {t(locale, "nav.home")}
           </Link>
           <div className="mt-4 max-w-3xl">
-            <p className="eyebrow mb-3.5">KitHaus</p>
+            <p className="eyebrow mb-3.5">FlowSkill</p>
             <h1 className="h1 text-paper">{title}</h1>
             <p className="mt-4 text-[12px] text-faint">
               {locale === "fil" ? "Huling na-update" : "Last updated"}:{" "}

@@ -29,7 +29,7 @@ export function PageHero({
         <div className="grid-bg absolute inset-0" />
         <div
           className="absolute -top-48 left-1/2 h-[440px] w-[880px] -translate-x-1/2 rounded-full opacity-50 blur-[130px]"
-          style={{ background: "radial-gradient(ellipse, rgba(255,121,0,0.32), transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(184,148,62,0.32), transparent 70%)" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
       </div>

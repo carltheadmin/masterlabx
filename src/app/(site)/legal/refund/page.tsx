@@ -16,7 +16,7 @@ export default async function RefundPage() {
         <>
           <p>
             Dahil ang mga produkto ay digital at agad na ipinapadala sa pamamagitan ng email, ang nilalayong patakaran
-            ng KitHaus ay <strong>walang refund</strong>, alinsunod sa mga naaangkop na batas sa proteksyon ng
+            ng FlowSkill ay <strong>walang refund</strong>, alinsunod sa mga naaangkop na batas sa proteksyon ng
             mamimili at mandatory na legal na karapatan.
           </p>
           <h2>1. Bakit walang refund sa digital na produkto</h2>
@@ -50,7 +50,7 @@ export default async function RefundPage() {
       ) : (
         <>
           <p>
-            Because the products are digital and delivered by email, KitHaus&apos;s intended policy is{" "}
+            Because the products are digital and delivered by email, FlowSkill&apos;s intended policy is{" "}
             <strong>no refunds</strong>, subject to applicable consumer-protection laws and mandatory legal rights.
           </p>
           <h2>1. Why digital products are non-refundable</h2>
