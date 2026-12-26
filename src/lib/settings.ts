@@ -2,6 +2,7 @@ import { defaultContent, defaultEmailSettings, defaultGeneralSettings, defaultPa
 import type { EmailSettings, GeneralSettings, PaymentSettings, SiteContent } from "@/lib/types";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { cleanLegacyCopyValue } from "@/lib/product-copy";
 import { supabaseConfigured } from "@/lib/env";
 
 type SettingsKey = "content" | "payments" | "email" | "general";
@@ -61,7 +62,8 @@ async function readSetting<T>(key: SettingsKey, fallback: T, privileged = false)
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
-  return readSetting<SiteContent>("content", defaultContent);
+  const content = await readSetting<SiteContent>("content", defaultContent);
+  return cleanLegacyCopyValue(content);
 }
 
 export async function getPaymentSettings(): Promise<PaymentSettings> {
@@ -82,7 +84,8 @@ export async function getPaymentSettings(): Promise<PaymentSettings> {
 }
 
 export async function getEmailSettings(): Promise<EmailSettings> {
-  return readSetting<EmailSettings>("email", defaultEmailSettings);
+  const settings = await readSetting<EmailSettings>("email", defaultEmailSettings);
+  return cleanLegacyCopyValue(settings);
 }
 
 export async function getGeneralSettings(): Promise<GeneralSettings> {

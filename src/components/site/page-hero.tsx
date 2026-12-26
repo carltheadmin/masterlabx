@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Gift, ShieldCheck, Video } from "lucide-react";
+import { FileText, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -76,14 +76,9 @@ export function PageHero({
 export function HeroFacts({ locale }: { locale: Locale }) {
   const facts = [
     {
-      icon: Gift,
-      title: locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt",
-      body: locale === "fil" ? "Kasama sa bawat bayad na order." : "Included in every paid order.",
-    },
-    {
-      icon: Video,
-      title: locale === "fil" ? "Kumpletong video guide" : "Full video guide",
-      body: locale === "fil" ? "Hakbang-hakbang na walkthrough." : "A step-by-step walkthrough.",
+      icon: FileText,
+      title: locale === "fil" ? "Claude Skill file" : "Claude Skill file",
+      body: locale === "fil" ? "Tingnan ang detalye at requirement sa bawat produkto." : "Review each product's details and requirements.",
     },
     {
       icon: ShieldCheck,

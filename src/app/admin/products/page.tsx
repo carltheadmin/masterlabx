@@ -9,11 +9,11 @@ export const metadata = { title: "Products · Admin" };
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<{ status?: string; deleted?: string }> }) {
   const params = await searchParams;
-  const status = ["draft", "published", "archived"].includes(params.status ?? "") ? params.status! : null;
+  const status = ["draft", "coming_soon", "published", "archived"].includes(params.status ?? "") ? params.status! : null;
   const admin = createSupabaseAdminClient();
   let query = admin
     .from("products")
-    .select("id,slug,name,short_desc,status,price_php,price_usd,is_free,is_featured,is_new,notify_product_updates,banner_path,created_at,published_at,categories(name_en)")
+    .select("id,slug,name,short_desc,status,expected_release_date,price_php,price_usd,is_free,is_featured,is_new,notify_product_updates,banner_path,created_at,published_at,categories(name_en)")
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
   const { data: products } = await query;
@@ -22,7 +22,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
     <div>
       <AdminPageHeader
         title="Products"
-        description="Publish a new Claude Skill without touching code. Publishing a paid product requires the skill file, Masterprompt, and full video guide."
+        description="Manage Claude Skill listings, set an optional release date, and publish when the Skill file is ready."
         action={
           <Link href="/admin/products/new" className="btn btn-primary btn-sm">
             <PackagePlus size={14} /> Add Product
@@ -37,7 +37,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       )}
 
       <div className="mb-3 flex flex-wrap gap-1.5">
-        {[{ label: "All", value: "" }, { label: "Published", value: "published" }, { label: "Drafts", value: "draft" }, { label: "Archived", value: "archived" }].map((tab) => (
+        {[{ label: "All", value: "" }, { label: "Published", value: "published" }, { label: "Coming Soon", value: "coming_soon" }, { label: "Drafts", value: "draft" }, { label: "Archived", value: "archived" }].map((tab) => (
           <Link
             key={tab.value}
             href={tab.value ? `/admin/products?status=${tab.value}` : "/admin/products"}
@@ -55,7 +55,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           <Archive size={22} className="mx-auto text-orange-bright" />
           <h2 className="mt-3 text-[16px] text-paper">{status ? `No ${status} products` : "No products yet"}</h2>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-muted">
-            Add your first Claude Skill with a 16:9 banner, price, niche, the skill file, the bonus Masterprompt, and the full video guide.
+            Add a Claude Skill listing with its description, preview image, category, price, and private Skill file. You can publish it later from Coming Soon.
           </p>
           <Link href="/admin/products/new" className="btn btn-primary btn-sm mt-5">
             <PackagePlus size={13} /> Add Product
@@ -93,14 +93,14 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                   <p className="mt-0.5 line-clamp-1 text-[11.5px] text-faint">
                     {(product.categories as { name_en?: string } | null)?.name_en ?? "No niche"} ·{" "}
                     {product.is_free ? "Free" : product.price_php !== null ? formatMoney(product.price_php, "PHP") : formatMoney(product.price_usd, "USD")} ·{" "}
-                    {product.status === "published" ? `Published ${formatDate(product.published_at)}` : `Created ${formatDate(product.created_at)}`}
+                    {product.status === "published" ? `Published ${formatDate(product.published_at)}` : product.status === "coming_soon" ? `Expected ${product.expected_release_date ? formatDate(product.expected_release_date) : "date not set"}` : `Created ${formatDate(product.created_at)}`}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                   <Link href={`/admin/products/${product.id}`} className="btn btn-secondary btn-sm">
                     <Edit3 size={12} /> Edit
                   </Link>
-                  {product.status === "published" && (
+                  {["published", "coming_soon"].includes(product.status) && (
                     <Link href={`/product/${product.slug}`} target="_blank" className="btn btn-ghost btn-sm">
                       View <ArrowRight size={12} />
                     </Link>

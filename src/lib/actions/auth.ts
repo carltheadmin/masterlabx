@@ -62,12 +62,13 @@ export async function signInAction(_prev: FormState | undefined, formData: FormD
 
   await claimGuestOrders(supabase, parsed.data.email);
 
-  const target = safeNextPath(parsed.data.next);
-  if (target === "/admin") {
+  const requestedTarget = safeNextPath(parsed.data.next, "/");
+  if (requestedTarget === "/admin") {
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user?.id ?? "").maybeSingle();
-    if (profile?.role !== "admin") redirect("/account");
+    if (profile?.role !== "admin") redirect("/");
+    redirect("/admin");
   }
-  redirect(target);
+  redirect("/");
 }
 
 /**

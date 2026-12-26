@@ -5,8 +5,8 @@ const b = (en: string, fil: string): Bilingual => ({ en, fil });
 
 export const defaultContent: SiteContent = {
   announcement: b(
-    "Every paid Claude Skill includes a bonus Masterprompt and a full video guide.",
-    "Bawat bayad na Claude Skill ay may kasamang bonus Masterprompt at kumpletong video guide."
+    "Explore practical Claude Skills with clear details about their purpose, usage, and requirements.",
+    "Tuklasin ang mga Claude Skill na may malinaw na paliwanag tungkol sa gamit, paraan ng paggamit, at mga requirement."
   ),
   hero: {
     eyebrow: b("The Cheapest Claude Skills Store", "Ang Pinaka-abot-kayang Claude Skills Store"),
@@ -14,16 +14,14 @@ export const defaultContent: SiteContent = {
     titleHighlight: b("Affordable Claude Skills.", "Abot-kayang Claude Skills."),
     titleEnd: b("", ""),
     description: b(
-      "Discover useful Claude Skills built for real workflows, creative projects, and trending niches. Every paid purchase includes a bonus Masterprompt and a full video guide to help you get started.",
-      "Tuklasin ang mga kapaki-pakinabang na Claude Skill para sa totoong workflow, creative project, at trending niche. Kasama sa bawat bayad na order ang bonus Masterprompt at kumpletong video guide upang matulungan kang makapagsimula."
+      "Discover Claude Skills for practical workflows and creative tasks. Each listing explains the Skill's purpose, capabilities, Claude usage, and supported requirements.",
+      "Tuklasin ang mga Claude Skill para sa praktikal na workflow at malikhaing gawain. Ipinapaliwanag sa bawat listing ang layunin, kakayahan, paggamit sa Claude, at mga requirement."
     ),
     primaryLabel: b("Explore Store", "Tingnan ang Tindahan"),
     secondaryLabel: b("How It Works", "Paano Ito Gumagana"),
-    includedTitle: b("Inside every paid order", "Sa loob ng bawat bayad na order"),
+    includedTitle: b("What you receive", "Ang matatanggap mo"),
     included: [
-      { title: b("The Claude Skill", "Ang Claude Skill"), body: b("The ready-to-use skill file for your workflow.", "Ang handa nang gamitin na skill file para sa iyong workflow.") },
-      { title: b("Bonus Masterprompt", "Bonus Masterprompt"), body: b("A companion prompt that extends what the skill can do.", "Katuwang na prompt na nagpapalawak sa kakayahan ng skill.") },
-      { title: b("Full Video Guide", "Kumpletong Video Guide"), body: b("A private walkthrough so you can start with confidence.", "Pribadong walkthrough upang makapagsimula ka nang may kumpiyansa.") },
+      { title: b("Claude Skill file", "Claude Skill file"), body: b("The Skill file described on the product page.", "Ang Skill file na inilalarawan sa product page.") },
     ],
   },
   trust: {
@@ -60,19 +58,14 @@ export const defaultContent: SiteContent = {
     description: b("These niches are selected by the admin and updated as new Claude Skills are published.", "Pinipili ng admin ang mga niche na ito at ina-update habang may nailalathalang bagong Claude Skill."),
   },
   bonuses: {
-    eyebrow: b("Included, not extra", "Kasama, hindi dagdag"),
-    title: b("Two bonuses with every paid purchase", "Dalawang bonus sa bawat bayad na order"),
-    description: b("You pay once for the Claude Skill. The Masterprompt and the full video guide come with it — no upsells, no hidden add-ons.", "Isang bayad lang para sa Claude Skill. Kasama na ang Masterprompt at kumpletong video guide — walang upsell, walang itinatagong dagdag na bayad."),
+    eyebrow: b("Claude Skill files", "Mga Claude Skill file"),
+    title: b("Focused files for practical workflows", "Mga file para sa praktikal na workflow"),
+    description: b("Each product page explains the Skill's purpose, features, Claude usage, and supported requirements.", "Ipinapaliwanag sa bawat product page ang layunin, feature, paggamit sa Claude, at mga requirement ng Skill."),
     items: [
       {
         number: "01",
-        title: b("Bonus Masterprompt", "Bonus Masterprompt"),
-        body: b("Get an additional ready-to-use Masterprompt designed to complement the Claude Skill you purchased.", "Makakuha ng karagdagang Masterprompt na handa nang gamitin, dinisenyo upang kumplemento sa binili mong Claude Skill."),
-      },
-      {
-        number: "02",
-        title: b("Full Video Guide", "Kumpletong Video Guide"),
-        body: b("Follow a full video tutorial that explains how to set up and use the product you purchased.", "Panoorin ang kumpletong video tutorial na nagpapaliwanag kung paano i-set up at gamitin ang binili mong produkto."),
+        title: b("Claude Skill file", "Claude Skill file"),
+        body: b("A reusable set of instructions and resources for a specific task or workflow.", "Reusable na instructions at resources para sa partikular na gawain o workflow."),
       },
     ],
   },
@@ -88,7 +81,7 @@ export const defaultContent: SiteContent = {
       { title: b("Complete Your Payment", "Kumpletuhin ang Bayad"), body: b("Follow the displayed payment instructions and complete your payment.", "Sundin ang nakasaad na tagubilin sa pagbabayad at kumpletuhin ito.") },
       { title: b("Submit Your Receipt", "Isumite ang Resibo"), body: b("Upload your payment receipt through the website.", "I-upload ang resibo ng bayad sa website.") },
       { title: b("Payment Verification", "Pag-verify ng Bayad"), body: b("Our admin manually reviews and verifies the submitted payment.", "Manu-manong sinusuri at bine-verify ng aming admin ang isinumiteng bayad.") },
-      { title: b("Receive Your Product", "Tanggapin ang Produkto"), body: b("After verification, your purchased Claude Skill, bonus Masterprompt, and full video guide are sent to your registered Gmail address. Check your Inbox, Spam, and Promotions folders.", "Pagkatapos ng verification, ipapadala sa iyong rehistradong Gmail ang Claude Skill, bonus Masterprompt, at kumpletong video guide. Tingnan ang Inbox, Spam, at Promotions.") },
+      { title: b("Receive Your Product", "Tanggapin ang Produkto"), body: b("After payment verification, your Claude Skill file is delivered manually. Check your Inbox, Spam, and Promotions folders.", "Pagkatapos ma-verify ang bayad, manu-manong ihahatid ang Claude Skill file. Tingnan ang Inbox, Spam, at Promotions.") },
     ],
   },
   why: {
@@ -97,7 +90,7 @@ export const defaultContent: SiteContent = {
     description: b("Built for people who want useful Claude Skills without inflated prices or complicated funnels.", "Para sa mga taong gusto ng kapaki-pakinabang na Claude Skill na hindi sobrang mahal at hindi kumplikado."),
     items: [
       { title: b("Affordable Claude Skills", "Abot-kayang Claude Skills"), body: b("Discover useful Claude Skills at competitive prices.", "Tuklasin ang mga kapaki-pakinabang na Claude Skill sa abot-kayang presyo.") },
-      { title: b("Extra Bonuses Included", "May Kasamang Bonus"), body: b("Every paid purchase comes with a bonus Masterprompt and full video guide.", "Bawat bayad na order ay may kasamang bonus Masterprompt at kumpletong video guide.") },
+      { title: b("Claude Skill Files", "Mga Claude Skill File"), body: b("Product pages describe each Claude Skill and its intended use.", "Inilalarawan sa product page ang bawat Claude Skill at nilalayong gamit nito.") },
       { title: b("Niche-Focused Products", "Nakatuon sa Niche"), body: b("Explore Claude Skills designed for different workflows and emerging niches.", "Galugarin ang mga Claude Skill para sa iba't ibang workflow at umuusbong na niche.") },
       { title: b("Simple Ordering Process", "Simpleng Pag-order"), body: b("Browse, order, submit payment, and receive your product through Gmail.", "Tingnan, mag-order, magbayad, at tanggapin ang produkto sa Gmail.") },
     ],
@@ -105,7 +98,7 @@ export const defaultContent: SiteContent = {
   faqPreview: {
     eyebrow: b("Questions", "Mga Tanong"),
     title: b("Frequently asked questions", "Mga madalas itanong"),
-    description: b("Quick answers about the products, bonuses, payments, and delivery.", "Mabilis na sagot tungkol sa mga produkto, bonus, bayad, at delivery."),
+    description: b("Quick answers about Claude Skill files, payments, and delivery.", "Mabilis na sagot tungkol sa Claude Skill file, bayad, at delivery."),
     limit: 5,
   },
   contact: {
@@ -116,19 +109,19 @@ export const defaultContent: SiteContent = {
   },
   store: {
     title: b("Claude Skills for real workflows", "Mga Claude Skill para sa totoong workflow"),
-    description: b("Search the full catalog by name, niche, or keyword. Every paid product includes a Masterprompt and a full video guide.", "Hanapin sa buong catalog ayon sa pangalan, niche, o keyword. Kasama sa bawat bayad na produkto ang Masterprompt at kumpletong video guide."),
+    description: b("Search Claude Skill files by name, niche, or keyword. Review each product description and requirements before ordering.", "Maghanap ng Claude Skill file ayon sa pangalan, niche, o keyword. Basahin ang paglalarawan at requirements bago mag-order."),
   },
   howItWorksPage: {
     title: b("From browsing to Gmail delivery", "Mula pag-browse hanggang delivery sa Gmail"),
     description: b("FlowSkill keeps ordering deliberately simple: one product per order, manual payment review, and manual delivery to your registered Gmail.", "Sadyang simple ang pag-order sa FlowSkill: isang produkto kada order, manu-manong pag-verify ng bayad, at manu-manong delivery sa iyong rehistradong Gmail."),
     deliveryHeading: b("What arrives in your Gmail", "Ano ang dumarating sa iyong Gmail"),
-    deliveryBody: b("After your payment is verified, the admin sends three things manually: the Claude Skill, the bonus Masterprompt, and the full video guide. Check Inbox, Spam, and Promotions, and keep your registered email active.", "Pagkatapos ma-verify ang bayad, manu-manong ipinapadala ng admin ang tatlong bagay: ang Claude Skill, bonus Masterprompt, at kumpletong video guide. Tingnan ang Inbox, Spam, at Promotions, at panatilihing aktibo ang rehistradong email."),
+    deliveryBody: b("After your payment is verified, the admin manually delivers the Claude Skill file using the order delivery details. Check Inbox, Spam, and Promotions, and keep your registered email active.", "Pagkatapos ma-verify ang bayad, manu-manong ihahatid ng admin ang Claude Skill file gamit ang delivery details ng order. Tingnan ang Inbox, Spam, at Promotions."),
     paymentHeading: b("How payment review works", "Paano ang review ng bayad"),
     paymentBody: b("You pay through an enabled method, then upload a JPG, PNG, or PDF receipt with the amount, reference ID, and payment date. Nothing is auto-approved: the admin checks the actual payment and either approves it or rejects it with a reason so you can resubmit.", "Magbabayad ka sa enabled na paraan, pagkatapos mag-upload ng JPG, PNG, o PDF na resibo na may halaga, reference ID, at petsa ng bayad. Walang awtomatikong pag-apruba: sinusuri ng admin ang aktwal na bayad at inaaprubahan ito o tinatanggihan nang may dahilan upang makapagsumite ka muli."),
   },
   faqPage: {
     title: b("Answers before you buy", "Mga sagot bago ka bumili"),
-    description: b("Everything about the products, bonuses, payments, delivery, accounts, and licensing. Still unsure? Message us on Discord or email support.", "Lahat tungkol sa produkto, bonus, bayad, delivery, account, at lisensya. Hindi pa sigurado? Mag-message sa Discord o mag-email sa support."),
+    description: b("Answers about Claude Skill files, payments, delivery, accounts, and licensing. Still unsure? Message us on Discord or email support.", "Mga sagot tungkol sa Claude Skill file, bayad, delivery, account, at lisensya. Hindi pa sigurado? Mag-message sa Discord o mag-email sa support."),
   },
   contactPage: {
     title: b("Let's Get You the Help You Need.", "Tulungan Ka Namin sa Kailangan Mo."),
@@ -137,7 +130,7 @@ export const defaultContent: SiteContent = {
     emailBody: b("Best for receipt problems and anything that needs a private reply. Include your Order ID so support can find it fast.", "Pinakamainam para sa problema sa resibo at anumang kailangan ng pribadong sagot. Isama ang Order ID para mabilis itong mahanap."),
   },
   footer: {
-    description: b("Affordable Claude Skills for different workflows, tasks, and trending niches. Every paid purchase includes a bonus Masterprompt and a full video guide.", "Abot-kayang Claude Skills para sa iba't ibang workflow, gawain, at trending niche. Kasama sa bawat bayad na order ang bonus Masterprompt at kumpletong video guide."),
+    description: b("Claude Skill files for different workflows and tasks, with product details and requirements shown before purchase.", "Mga Claude Skill file para sa iba't ibang workflow at gawain, na may detalye at requirement bago bumili."),
   },
   legal: {
     businessName: "[Registered business name]",
@@ -237,8 +230,8 @@ export const defaultEmailSettings: EmailSettings = {
   resetEnabled: true,
   securityNoticesEnabled: true,
   deliveryTemplate: {
-    en: "Hello {{customer_name}},\n\nYour order {{order_id}} for {{product_name}} has been delivered to this Gmail address.\n\nThe email contains your Claude Skill, the bonus Masterprompt, and the full video guide. Please check Inbox, Spam, and Promotions.\n\nIf anything is missing, reply to this message or contact official.masterlabx@gmail.com.\n\n{{signature}}",
-    fil: "Kumusta {{customer_name}},\n\nAng order mong {{order_id}} para sa {{product_name}} ay naihatid na sa Gmail address na ito.\n\nNasa email ang iyong Claude Skill, bonus Masterprompt, at kumpletong video guide. Paki-check ang Inbox, Spam, at Promotions.\n\nKung may kulang, i-reply ang mensaheng ito o makipag-ugnayan sa official.masterlabx@gmail.com.\n\n{{signature}}",
+    en: "Hello {{customer_name}},\n\nYour order {{order_id}} for {{product_name}} has been delivered to this Gmail address.\n\nYour Claude Skill delivery details are included with this order. Please check Inbox, Spam, and Promotions.\n\nIf anything is missing, reply to this message or contact official.masterlabx@gmail.com.\n\n{{signature}}",
+    fil: "Kumusta {{customer_name}},\n\nAng order mong {{order_id}} para sa {{product_name}} ay naihatid na sa Gmail address na ito.\n\nNasa order na ito ang delivery details ng Claude Skill mo. Paki-check ang Inbox, Spam, at Promotions.\n\nKung may kulang, i-reply ang mensaheng ito o makipag-ugnayan sa official.masterlabx@gmail.com.\n\n{{signature}}",
   },
 };
 
@@ -254,18 +247,18 @@ export const defaultFaqs = [
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "What is FlowSkill?", answer_en: "FlowSkill is an online store offering affordable Claude Skills for different workflows, tasks, and trending niches.", question_fil: "Ano ang FlowSkill?", answer_fil: "Ang FlowSkill ay isang online store na nag-aalok ng abot-kayang Claude Skills para sa iba't ibang workflow, gawain, at trending niche.", sort_order: 10 },
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "What are Claude Skills?", answer_en: "Claude Skills are reusable instructions and resources designed to help Claude perform particular tasks and workflows more consistently.", question_fil: "Ano ang Claude Skills?", answer_fil: "Ang Claude Skills ay mga paulit-ulit na magagamit na tagubilin at resources na dinisenyo upang matulungan ang Claude na gawin ang partikular na gawain at workflow nang mas pare-pareho.", sort_order: 20 },
   { category_en: "General", category_fil: "Pangkalahatan", question_en: "Who can use the products?", answer_en: "Anyone with a compatible Claude account can use products that meet the requirements stated on their individual product pages.", question_fil: "Sino ang makakagamit ng mga produkto?", answer_fil: "Kahit sino na may compatible na Claude account ay makakagamit ng mga produktong tumutugma sa mga requirement na nakasaad sa kanilang product page.", sort_order: 30 },
-  { category_en: "General", category_fil: "Pangkalahatan", question_en: "Are your products beginner-friendly?", answer_en: "Our products are designed to be easy to understand. Each paid purchase also includes a bonus Masterprompt and full video guide.", question_fil: "Madali ba para sa mga beginner ang inyong produkto?", answer_fil: "Dinisenyo ang aming mga produkto upang madaling maintindihan. Kasama rin sa bawat bayad na order ang bonus Masterprompt at kumpletong video guide.", sort_order: 40 },
-  { category_en: "Products and Bonuses", category_fil: "Mga Produkto at Bonus", question_en: "What do I receive after purchasing?", answer_en: "You receive the purchased Claude Skill, a bonus Masterprompt, and a bonus full video guide.", question_fil: "Ano ang matatanggap ko pagkatapos bumili?", answer_fil: "Matatanggap mo ang biniling Claude Skill, bonus Masterprompt, at bonus na kumpletong video guide.", sort_order: 50 },
-  { category_en: "Products and Bonuses", category_fil: "Mga Produkto at Bonus", question_en: "Are the bonuses included in the price?", answer_en: "Yes. The Masterprompt and full video guide are included with every paid product purchase.", question_fil: "Kasama ba ang mga bonus sa presyo?", answer_fil: "Oo. Kasama sa bawat bayad na order ang Masterprompt at kumpletong video guide.", sort_order: 60 },
-  { category_en: "Products and Bonuses", category_fil: "Mga Produkto at Bonus", question_en: "Can I preview a product before purchasing?", answer_en: "Selected products have one public sample video on their product pages. Availability depends on the product.", question_fil: "Maaari ko bang i-preview ang produkto bago bumili?", answer_fil: "Ang piling produkto ay may isang pampublikong sample video sa kanilang product page. Depende ito sa produkto.", sort_order: 70 },
-  { category_en: "Products and Bonuses", category_fil: "Mga Produkto at Bonus", question_en: "Will you add new products?", answer_en: "Yes. We aim to continually expand our store with new Claude Skills for different workflows and emerging niches.", question_fil: "Magdadagdag ba kayo ng bagong produkto?", answer_fil: "Oo. Patuloy naming pinalalawak ang tindahan gamit ang mga bagong Claude Skill para sa iba't ibang workflow at umuusbong na niche.", sort_order: 80 },
-  { category_en: "Products and Bonuses", category_fil: "Mga Produkto at Bonus", question_en: "Will purchased products receive updates?", answer_en: "If a product receives an update, existing eligible customers can receive the updated version without an additional charge.", question_fil: "Makakatanggap ba ng update ang biniling produkto?", answer_fil: "Kung ma-update ang isang produkto, makakatanggap ng updated na bersyon ang mga eligible na customer nang walang karagdagang bayad.", sort_order: 90 },
+  { category_en: "General", category_fil: "Pangkalahatan", question_en: "Are your products beginner-friendly?", answer_en: "Each product page describes the Skill and its intended use. Review the listed requirements to confirm it fits your setup.", question_fil: "Madali ba para sa mga beginner ang inyong produkto?", answer_fil: "Inilalarawan sa bawat product page ang Skill at nilalayong gamit nito. Suriin ang requirements upang matiyak na tugma ito sa iyong setup.", sort_order: 40 },
+  { category_en: "Claude Skill Files", category_fil: "Mga Claude Skill file", question_en: "What do I receive after purchasing?", answer_en: "You receive the Claude Skill file for the product you purchased. Delivery details are available in your account and order email.", question_fil: "Ano ang matatanggap ko pagkatapos bumili?", answer_fil: "Matatanggap mo ang Claude Skill file ng produktong binili mo. Makikita ang delivery details sa account at email ng order mo.", sort_order: 50 },
+  { category_en: "Claude Skill Files", category_fil: "Mga Claude Skill file", question_en: "What does the product price include?", answer_en: "The product listing explains which Claude Skill file is included.", question_fil: "Ano ang kasama sa presyo ng produkto?", answer_fil: "Ipinapaliwanag sa product page kung aling Claude Skill file ang kasama.", sort_order: 60 },
+  { category_en: "Claude Skill Files", category_fil: "Mga Claude Skill file", question_en: "Can I preview a product before purchasing?", answer_en: "Selected products have one public sample video on their product pages. Availability depends on the product.", question_fil: "Maaari ko bang i-preview ang produkto bago bumili?", answer_fil: "Ang piling produkto ay may isang pampublikong sample video sa kanilang product page. Depende ito sa produkto.", sort_order: 70 },
+  { category_en: "Claude Skill Files", category_fil: "Mga Claude Skill file", question_en: "Will you add new products?", answer_en: "Yes. We aim to continually expand our store with new Claude Skills for different workflows and emerging niches.", question_fil: "Magdadagdag ba kayo ng bagong produkto?", answer_fil: "Oo. Patuloy naming pinalalawak ang tindahan gamit ang mga bagong Claude Skill para sa iba't ibang workflow at umuusbong na niche.", sort_order: 80 },
+  { category_en: "Claude Skill Files", category_fil: "Mga Claude Skill file", question_en: "Will purchased products receive updates?", answer_en: "If a product receives an update, existing eligible customers can receive the updated version without an additional charge.", question_fil: "Makakatanggap ba ng update ang biniling produkto?", answer_fil: "Kung ma-update ang isang produkto, makakatanggap ng updated na bersyon ang mga eligible na customer nang walang karagdagang bayad.", sort_order: 90 },
   { category_en: "Ordering and Payments", category_fil: "Pag-order at Bayad", question_en: "How do I order?", answer_en: "Browse the store, select your preferred product, log in or register, click Buy Now, follow the payment instructions, and submit your receipt.", question_fil: "Paano ako mag-oorder?", answer_fil: "Tingnan ang tindahan, piliin ang gustong produkto, mag-log in o mag-register, i-click ang Buy Now, sundin ang tagubilin sa pagbabayad, at isumite ang resibo.", sort_order: 100 },
   { category_en: "Ordering and Payments", category_fil: "Pag-order at Bayad", question_en: "What payment methods are accepted?", answer_en: "Available payment methods include GCash, Maya, GoTyme Bank, Wise, and PayPal, depending on your country. Only methods enabled in the admin dashboard appear at checkout.", question_fil: "Anong paraan ng pagbabayad ang tinatanggap?", answer_fil: "Kasama sa mga available na paraan ang GCash, Maya, GoTyme Bank, Wise, at PayPal, depende sa iyong bansa. Ang mga naka-enable na paraan lamang sa admin dashboard ang lumalabas sa checkout.", sort_order: 110 },
   { category_en: "Ordering and Payments", category_fil: "Pag-order at Bayad", question_en: "Is payment verification automatic?", answer_en: "No. Our team manually reviews submitted payment receipts before confirming an order.", question_fil: "Awtomatiko ba ang pag-verify ng bayad?", answer_fil: "Hindi. Manu-manong sinusuri ng aming team ang isinumiteng resibo ng bayad bago kumpirmahin ang order.", sort_order: 120 },
   { category_en: "Ordering and Payments", category_fil: "Pag-order at Bayad", question_en: "How long does verification take?", answer_en: "Verification and delivery are handled manually. Processing time may vary. Check your order status for updates.", question_fil: "Gaano katagal ang verification?", answer_fil: "Manu-manong ginagawa ang verification at delivery. Maaaring mag-iba ang tagal. Tingnan ang status ng order para sa update.", sort_order: 130 },
   { category_en: "Ordering and Payments", category_fil: "Pag-order at Bayad", question_en: "Can I submit a new receipt if my receipt is rejected?", answer_en: "Yes. Follow the rejection instructions and submit a corrected receipt. Your receipt history stays visible in your account.", question_fil: "Maaari ba akong magsumite ng bagong resibo kung tinanggihan ang una?", answer_fil: "Oo. Sundin ang tagubilin sa pagtanggi at magsumite ng tamang resibo. Mananatiling makikita sa account mo ang kasaysayan ng mga resibo.", sort_order: 140 },
-  { category_en: "Delivery", category_fil: "Delivery", question_en: "How will I receive my purchase?", answer_en: "Your purchased product and included bonuses are sent manually to the Gmail address registered with your order.", question_fil: "Paano ko matatanggap ang binili ko?", answer_fil: "Manu-manong ipinapadala sa Gmail address na nakarehistro sa order mo ang biniling produkto at mga kasamang bonus.", sort_order: 150 },
+  { category_en: "Delivery", category_fil: "Delivery", question_en: "How will I receive my purchase?", answer_en: "Your purchased Claude Skill file is delivered manually to the email address registered with your order.", question_fil: "Paano ko matatanggap ang binili ko?", answer_fil: "Manu-manong ihahatid sa email address na nakarehistro sa order mo ang biniling Claude Skill file.", sort_order: 150 },
   { category_en: "Delivery", category_fil: "Delivery", question_en: "Where should I check for my delivery?", answer_en: "Check your Gmail Inbox, Spam, and Promotions folders.", question_fil: "Saan ko titingnan ang delivery?", answer_fil: "Tingnan ang iyong Gmail Inbox, Spam, at Promotions folder.", sort_order: 160 },
   { category_en: "Delivery", category_fil: "Delivery", question_en: "Why haven't I received my product yet?", answer_en: "Your payment may still be under review or your delivery may still be processing. Check your order status or contact support.", question_fil: "Bakit wala pa ang produkto ko?", answer_fil: "Maaaring sinusuri pa ang bayad mo o ginagawa pa ang delivery. Tingnan ang status ng order o makipag-ugnayan sa support.", sort_order: 170 },
   { category_en: "Accounts and Support", category_fil: "Account at Suporta", question_en: "Do I need an account to order?", answer_en: "Yes. You need to register or log in to place an order and track its status.", question_fil: "Kailangan ba ng account para mag-order?", answer_fil: "Oo. Kailangan mong mag-register o mag-log in upang makapag-order at masubaybayan ang status nito.", sort_order: 180 },

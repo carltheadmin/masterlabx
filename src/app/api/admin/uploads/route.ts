@@ -15,7 +15,7 @@ import { publicEnv } from "@/lib/env";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const PURPOSES: UploadPurpose[] = ["banner", "product-skill", "product-masterprompt", "product-video", "sample-video"];
+const PURPOSES: UploadPurpose[] = ["banner", "product-skill", "sample-video"];
 
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin();
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
   }
   if (sniffed === "image/jpeg" || sniffed === "image/png" || sniffed === "image/webp" || sniffed === "application/pdf" || sniffed === "application/zip" || sniffed.startsWith("video/")) {
     // known good signature
-  } else if (purpose !== "product-skill" && purpose !== "product-masterprompt") {
+  } else if (purpose !== "product-skill") {
     return NextResponse.json({ error: "The file contents do not match a supported format." }, { status: 400 });
   }
 

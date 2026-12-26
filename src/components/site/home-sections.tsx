@@ -145,9 +145,7 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                             {locale === "fil" && product.name_fil ? product.name_fil : product.name}
                           </p>
                           <p className="mt-1 flex items-center gap-1 text-[10px] text-faint">
-                            <Gift size={9} className="text-orange-bright" /> Masterprompt
-                            <span className="text-paper/20">·</span>
-                            <Video size={9} className="text-orange-bright" /> Video
+                            <FileText size={9} className="text-orange-bright" /> Claude Skill file
                           </p>
                           <p className="mt-1.5 text-[12.5px] font-bold text-orange-light">{priceLabel(product, locale)}</p>
                         </div>
@@ -171,17 +169,9 @@ export function Hero({ locale, content, featured }: { locale: Locale; content: S
                           body: locale === "fil" ? "Handa nang i-import sa workflow mo." : "Ready to add to your workflow.",
                         },
                         {
-                          icon: Gift,
-                          title: "Masterprompt",
-                          body: locale === "fil" ? "Bonus na prompt, kasama sa bayad." : "Bonus prompt, included in the price.",
-                        },
-                        {
-                          icon: PlayCircle,
-                          title: "Full video guide",
-                          body:
-                            locale === "fil"
-                              ? "Pribadong walkthrough pagkatapos ng delivery."
-                              : "Private walkthrough after delivery.",
+                          icon: FileText,
+                          title: "Clear product requirements",
+                          body: locale === "fil" ? "Suriin ang suportadong setup bago bumili." : "Check the supported setup before purchase.",
                         },
                       ].map((item) => (
                         <div
@@ -418,10 +408,10 @@ export function BonusSection({ locale, content }: { locale: Locale; content: Sit
                 </span>
                 <div className="relative">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-bright/25 bg-orange/12 text-orange-light">
-                    {index === 0 ? <Gift size={17} /> : <PlayCircle size={17} />}
+                    <FileText size={17} />
                   </span>
                   <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-orange-bright">
-                    Bonus {item.number}
+                    Claude Skill
                   </p>
                   <h3 className="mt-2 text-[17px] tracking-[-0.025em] text-paper">{item.title[locale]}</h3>
                   <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.body[locale]}</p>

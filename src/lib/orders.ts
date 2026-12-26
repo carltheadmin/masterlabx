@@ -1,6 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { OrderDelivery } from "@/lib/types";
 
 export const PAYMENT_LABELS: Record<string, string> = {
   gcash: "GCash",
@@ -132,6 +133,7 @@ export type TrackedOrder = {
   customer_email: string;
   product_name: string;
   product_slug: string;
+  product_banner_path: string | null;
   payment_method: string;
   currency: string;
   amount_expected: number | null;
@@ -146,6 +148,7 @@ export type TrackedOrder = {
   approved_at: string | null;
   declined_at: string | null;
   delivered_at: string | null;
+  delivery: OrderDelivery | null;
 };
 
 /**
@@ -165,7 +168,7 @@ export async function getTrackedOrder(code: string, token: string | null): Promi
   const { data: order } = await admin
     .from("orders")
     .select(
-      "id,order_code,status,customer_name,customer_email,product_name,product_slug,payment_method,currency,amount_expected,amount_paid,reference_id,paid_on,receipt_path,admin_message,rejection_reason,created_at,approved_at,declined_at,delivered_at,tracking_token,current_receipt_id"
+      "id,order_code,status,customer_name,customer_email,product_id,product_name,product_slug,payment_method,currency,amount_expected,amount_paid,reference_id,paid_on,receipt_path,admin_message,rejection_reason,created_at,approved_at,declined_at,delivered_at,tracking_token,current_receipt_id"
     )
     .eq("order_code", trimmedCode)
     .maybeSingle();
@@ -175,6 +178,17 @@ export async function getTrackedOrder(code: string, token: string | null): Promi
 
   const receipt = order.current_receipt_id
     ? await admin.from("receipts").select("id,file_name").eq("id", order.current_receipt_id).maybeSingle()
+    : { data: null };
+  const delivery = order.status === "delivered"
+    ? await admin
+        .from("order_deliveries")
+        .select("id,order_id,message:sent_message,drive_folder_url:sent_drive_folder_url,additional_links:sent_additional_links,email_status,sent_at")
+        .eq("order_id", order.id)
+        .not("sent_at", "is", null)
+        .maybeSingle()
+    : { data: null };
+  const product = order.product_id
+    ? await admin.from("products").select("banner_path").eq("id", order.product_id).maybeSingle()
     : { data: null };
 
   return {
@@ -186,6 +200,7 @@ export async function getTrackedOrder(code: string, token: string | null): Promi
     customer_email: maskEmail(order.customer_email as string),
     product_name: order.product_name as string,
     product_slug: order.product_slug as string,
+    product_banner_path: (product.data?.banner_path as string | null) ?? null,
     payment_method: order.payment_method as string,
     currency: (order.currency as string) ?? "PHP",
     amount_expected: order.amount_expected === null ? null : Number(order.amount_expected),
@@ -202,6 +217,7 @@ export async function getTrackedOrder(code: string, token: string | null): Promi
     approved_at: (order.approved_at as string | null) ?? null,
     declined_at: (order.declined_at as string | null) ?? null,
     delivered_at: (order.delivered_at as string | null) ?? null,
+    delivery: (delivery.data as OrderDelivery | null) ?? null,
   };
 }
 

@@ -9,6 +9,8 @@ import { t } from "@/lib/i18n";
 import { getReceiptSignedUrl, PAYMENT_LABELS } from "@/lib/orders";
 import { StatusBadge } from "@/components/account/order-card";
 import { ReceiptResubmit } from "@/components/account/receipt-resubmit";
+import { OrderDeliveryDetails } from "@/components/account/order-delivery-details";
+import { ProductBanner } from "@/components/site/product-card";
 
 export const metadata = { title: "Order Details" };
 
@@ -24,7 +26,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   const auth = await getAuthContext();
   if (!auth) return null;
   const locale = await getLocale();
-  const order = await getOrderForUser(id, auth.user.id, auth.user.email);
+  const order = await getOrderForUser(id, auth.user.id, auth.emailVerified ? auth.user.email : null);
   if (!order) notFound();
 
   const receiptsWithUrls = await Promise.all(
@@ -62,10 +64,16 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
         <div className="grid-stack gap-6 p-5 lg:grid-cols-[1fr_300px]">
           <div>
-            <h1 className="text-[19px] text-paper">{order.product_name || order.products?.name}</h1>
-            <p className="mt-1 text-[12px] text-faint">
-              {locale === "fil" ? "Nag-order noong" : "Placed on"} {formatDateTime(order.created_at, locale)}
-            </p>
+            <div className="flex items-center gap-3">
+              <div className="relative h-[70px] w-[104px] shrink-0 overflow-hidden rounded-xl border border-line bg-elevated sm:h-[86px] sm:w-[128px]">
+                {order.products?.banner_path ? <ProductBanner path={order.products.banner_path} alt={order.product_name || order.products.name || ""} /> : <div className="flex h-full items-center justify-center text-[9px] font-bold uppercase tracking-[0.1em] text-orange-light">FlowSkill</div>}
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-[18px] leading-snug text-paper">{order.product_name || order.products?.name}</h1>
+                <p className="mt-1 text-[11.5px] text-faint">{locale === "fil" ? "Nag-order noong" : "Purchased"} {formatDateTime(order.created_at, locale)}</p>
+                <p className="mt-1 text-[10.5px] text-muted">{locale === "fil" ? "Bayad" : "Payment"}: {["verified", "delivered"].includes(order.status) ? (locale === "fil" ? "Na-verify" : "Verified") : order.status === "rejected" ? (locale === "fil" ? "Tinanggihan" : "Declined") : (locale === "fil" ? "Pending" : "Pending")} · {locale === "fil" ? "Delivery" : "Delivery"}: {order.delivery ? (locale === "fil" ? "Naihatid" : "Delivered") : (locale === "fil" ? "Pending" : "Pending")}</p>
+              </div>
+            </div>
 
             <dl className="mt-5 grid-stack gap-3 text-[12.5px] sm:grid-cols-2">
               <div>
@@ -97,21 +105,17 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               </div>
             )}
 
-            {order.status === "delivered" && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[rgba(52,211,153,0.28)] bg-[rgba(16,185,129,0.07)] px-4 py-3">
-                <Mail size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+            {order.delivery ? (
+              <OrderDeliveryDetails delivery={order.delivery} locale={locale} />
+            ) : order.status === "delivered" ? (
+              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-line bg-ink-2 px-4 py-3">
+                <Mail size={15} className="mt-0.5 shrink-0 text-orange-light" />
                 <div>
-                  <p className="text-[12.5px] font-semibold text-emerald-300">
-                    {locale === "fil" ? "Naipadala na sa iyong Gmail" : "Sent to your registered Gmail"}
-                  </p>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-emerald-300/80">
-                    {locale === "fil"
-                      ? "Tingnan ang Inbox, Spam, at Promotions. Kung wala pa rin pagkatapos ng makatwirang panahon, makipag-ugnayan sa support."
-                      : "Check Inbox, Spam, and Promotions. If it is still missing after a reasonable time, contact support."}
-                  </p>
+                  <p className="text-[12.5px] font-semibold text-paper">{locale === "fil" ? "Naipadala na sa iyong Gmail" : "Sent to your registered Gmail"}</p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{locale === "fil" ? "Tingnan ang Inbox, Spam, at Promotions." : "Check Inbox, Spam, and Promotions."}</p>
                 </div>
               </div>
-            )}
+            ) : null}
 
             <section className="mt-7">
               <h2 className="text-[14px] text-paper">{t(locale, "order.timeline")}</h2>

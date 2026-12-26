@@ -4,12 +4,14 @@ import { getAuthContext } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
 import { getSiteContent } from "@/lib/settings";
 import { t } from "@/lib/i18n";
+import { getStoreAnnouncements } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const [auth, content] = await Promise.all([getAuthContext(), getSiteContent()]);
+  const storeAnnouncements = auth ? await getStoreAnnouncements(auth.user.id, 6) : [];
 
   return (
     <div className="flex min-h-screen flex-col bg-ink">
@@ -17,6 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         locale={locale}
         authenticated={Boolean(auth)}
         isAdmin={Boolean(auth?.isAdmin)}
+        announcements={storeAnnouncements}
         announcement={content.announcement}
         labels={{
           home: t(locale, "nav.home"),

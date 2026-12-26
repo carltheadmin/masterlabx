@@ -111,8 +111,8 @@ export function RegisterForm({ action, next, locale, googleEnabled }: { action: 
             <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} className="field" placeholder="you@gmail.com" />
             <p className="help">
               {locale === "fil"
-                ? "Dito ipapadala ang produkto at mga bonus. Gumamit ng aktibong Gmail."
-                : "Your product and bonuses are delivered here. Use an active Gmail address."}
+                ? "Dito ipapadala ang delivery details ng Claude Skill mo. Gumamit ng aktibong email address."
+                : "Your Claude Skill delivery details are sent here. Use an active email address."}
             </p>
           </div>
           <div>

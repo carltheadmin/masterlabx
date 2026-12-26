@@ -3,15 +3,18 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, LayoutDashboard, Menu, Sparkles, UserRound, X } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Menu, Search, Sparkles, UserRound, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { Logo } from "@/components/site/logo";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { AnnouncementBell } from "@/components/site/announcement-bell";
+import type { StoreAnnouncement } from "@/lib/types";
 
 type Props = {
   locale: Locale;
   authenticated: boolean;
   isAdmin: boolean;
+  announcements: StoreAnnouncement[];
   labels: {
     home: string;
     store: string;
@@ -36,8 +39,9 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
-export function SiteHeader({ locale, authenticated, isAdmin, labels, announcement }: Props) {
+export function SiteHeader({ locale, authenticated, isAdmin, announcements, labels, announcement }: Props) {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -97,61 +101,99 @@ export function SiteHeader({ locale, authenticated, isAdmin, labels, announcemen
               <Logo height={29} priority className="hidden transition-opacity group-hover:opacity-85 sm:block" />
             </Link>
 
-            <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-              {navItems.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="nav-link"
-                  data-active={isActive(item.href)}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {labels[item.key]}
-                </Link>
-              ))}
-            </nav>
+            {!isHome && (
+              <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="nav-link"
+                    data-active={isActive(item.href)}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {labels[item.key]}
+                  </Link>
+                ))}
+              </nav>
+            )}
 
-            <div className="hidden items-center gap-2 lg:flex">
-              {authenticated ? (
-                <>
-                  {isAdmin && (
-                    <Link href="/admin" className="btn btn-ghost btn-sm" title={labels.admin}>
-                      <LayoutDashboard size={14} /> {labels.admin}
+            {isHome ? (
+              <div className="hidden items-center gap-2 lg:flex">
+                <Link href="/store" className="btn btn-secondary btn-sm" aria-label={labels.store}>
+                  <Search size={14} /> {labels.store}
+                </Link>
+                {isAdmin && (
+                  <Link href="/admin" className="btn btn-ghost btn-sm" title={labels.admin}>
+                    <LayoutDashboard size={14} /> {labels.admin}
+                  </Link>
+                )}
+                {authenticated && <AnnouncementBell announcements={announcements} locale={locale} />}
+                <Link href={authenticated ? "/account" : "/login"} className="btn btn-primary btn-sm">
+                  <UserRound size={14} /> {authenticated ? labels.account : labels.login}
+                </Link>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2 lg:flex">
+                {authenticated ? (
+                  <>
+                    {isAdmin && (
+                      <Link href="/admin" className="btn btn-ghost btn-sm" title={labels.admin}>
+                        <LayoutDashboard size={14} /> {labels.admin}
+                      </Link>
+                    )}
+                    <AnnouncementBell announcements={announcements} locale={locale} />
+                    <Link href="/account" className="btn btn-secondary btn-sm">
+                      <UserRound size={14} /> {labels.account}
                     </Link>
-                  )}
-                  <Link href="/account" className="btn btn-secondary btn-sm">
-                    <UserRound size={14} /> {labels.account}
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className="btn btn-ghost btn-sm">
-                    {labels.login}
-                  </Link>
-                  <Link href="/register" className="btn btn-primary btn-sm">
-                    {labels.signup} <ArrowUpRight size={13} />
-                  </Link>
-                </>
-              )}
-            </div>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/login" className="btn btn-ghost btn-sm">
+                      {labels.login}
+                    </Link>
+                    <Link href="/register" className="btn btn-primary btn-sm">
+                      {labels.signup} <ArrowUpRight size={13} />
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
 
-            <div className="flex items-center gap-1.5 lg:hidden">
-              {!authenticated && (
-                <Link href="/register" className="btn btn-primary btn-sm">
-                  {labels.signup}
+            {isHome ? (
+              <div className="flex items-center gap-1.5 lg:hidden">
+                <Link href="/store" className="btn btn-secondary btn-sm !h-9 !w-9 !p-0" aria-label={labels.store}>
+                  <Search size={17} />
                 </Link>
-              )}
-              <button
-                type="button"
-                onClick={() => setOpen((value) => !value)}
-                className="btn btn-secondary btn-sm px-2.5!"
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                aria-label={open ? labels.closeMenu : labels.openMenu}
-              >
-                {open ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
+                {isAdmin && (
+                  <Link href="/admin" className="btn btn-ghost btn-sm !h-9 !w-9 !p-0" aria-label={labels.admin}>
+                    <LayoutDashboard size={16} />
+                  </Link>
+                )}
+                {authenticated && <AnnouncementBell announcements={announcements} locale={locale} />}
+                <Link href={authenticated ? "/account" : "/login"} className="btn btn-primary btn-sm !h-9 !w-9 !p-0" aria-label={authenticated ? labels.account : labels.login}>
+                  <UserRound size={17} />
+                </Link>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5 lg:hidden">
+                {authenticated && <AnnouncementBell announcements={announcements} locale={locale} />}
+                {!authenticated && (
+                  <Link href="/register" className="btn btn-primary btn-sm">
+                    {labels.signup}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpen((value) => !value)}
+                  className="btn btn-secondary btn-sm px-2.5!"
+                  aria-expanded={open}
+                  aria-controls="mobile-nav"
+                  aria-label={open ? labels.closeMenu : labels.openMenu}
+                >
+                  {open ? <X size={18} /> : <Menu size={18} />}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

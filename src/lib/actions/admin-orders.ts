@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin, logAudit } from "@/lib/auth";
-import { approvalMessageSchema, declineReasonSchema, deliverySchema, fieldErrors } from "@/lib/validation";
+import { deliveryComposerSchema, declineReasonSchema, fieldErrors } from "@/lib/validation";
 import { addOrderEvent, notifyUser } from "@/lib/orders";
+import { sendOrderDeliveryEmail } from "@/lib/order-delivery-email";
 import type { FormState } from "@/lib/actions/auth";
 
 /**
@@ -34,29 +35,12 @@ function refreshOrder(orderId: string) {
   revalidatePath("/account");
 }
 
-/**
- * Approve a receipt. The admin writes the message the customer will read on the
- * tracking page; nothing is generated automatically and no email/Drive link is
- * sent by the site. The message is saved on the order and the customer is
- * notified inside their account when they have one.
- */
+/** Payment approval only unlocks the delivery composer; it never exposes delivery data. */
 export async function approvePaymentAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
   const auth = await requireAdmin();
   if (!auth.ok) return { ok: false, message: "Admin access is required." };
-
   const orderId = formData.get("orderId");
-  const message = String(formData.get("message") ?? "").replace(/\r\n/g, "\n").replace(/\u0000/g, "").trim();
-  if (typeof orderId !== "string" || !/^[0-9a-f-]{36}$/i.test(orderId)) {
-    return { ok: false, message: "Order not found." };
-  }
-  const parsedMessage = approvalMessageSchema.safeParse(message);
-  if (!parsedMessage.success) {
-    return {
-      ok: false,
-      message: "Write the message the customer should see (at least 10 characters).",
-      errors: { message: parsedMessage.error.issues[0]?.message ?? "Message required" },
-    };
-  }
+  if (typeof orderId !== "string" || !/^[0-9a-f-]{36}$/i.test(orderId)) return { ok: false, message: "Order not found." };
 
   const admin = createSupabaseAdminClient();
   const { data: order } = await admin
@@ -64,61 +48,52 @@ export async function approvePaymentAction(_prev: FormState | undefined, formDat
     .select("id,order_code,user_id,account_email,status,amount_paid,amount_expected,currency,current_receipt_id,customer_name,customer_email")
     .eq("id", orderId)
     .maybeSingle();
-
   if (!order) return { ok: false, message: "Order not found." };
-  if (!["receipt_submitted", "rejected", "pending"].includes(order.status)) {
-    return { ok: false, message: "This order has already been approved." };
-  }
+  if (!["receipt_submitted", "rejected", "pending"].includes(order.status)) return { ok: false, message: "This order has already been approved." };
 
   const now = new Date().toISOString();
-  const { error } = await admin
+  const { data: updated, error } = await admin
     .from("orders")
     .update({
       status: "verified",
       verified_at: now,
       verified_by: auth.context.user.id,
       approved_at: now,
-      admin_message: parsedMessage.data,
+      admin_message: "Payment confirmed. Your digital delivery is being prepared.",
       rejection_reason: null,
       declined_at: null,
     })
-    .eq("id", orderId);
-  if (error) return { ok: false, message: "The order could not be approved. Please try again." };
+    .eq("id", orderId)
+    .in("status", ["receipt_submitted", "rejected", "pending"])
+    .select("id")
+    .maybeSingle();
+  if (error?.code === "23505" || error?.message?.includes("orders_one_approved_purchase_per_product_customer")) {
+    return { ok: false, message: "This customer already has an approved purchase of this Claude Skill. This order cannot be approved a second time." };
+  }
+  if (error || !updated) return { ok: false, message: "The order could not be approved. It may have just been reviewed by another admin." };
 
   if (order.current_receipt_id) {
-    await admin
-      .from("receipts")
-      .update({ status: "approved", reviewed_by: auth.context.user.id, reviewed_at: now })
-      .eq("id", order.current_receipt_id);
+    await admin.from("receipts").update({ status: "approved", reviewed_by: auth.context.user.id, reviewed_at: now }).eq("id", order.current_receipt_id);
   }
-
+  const approvalMessage = "Payment verified. Your digital delivery is being prepared; the download details will appear in your order history after sending.";
   await addOrderEvent({
     orderId,
     actorId: auth.context.user.id,
     actorRole: "admin",
     event: "payment_approved",
-    detail: {
-      receipt_id: order.current_receipt_id,
-      amount_paid: order.amount_paid,
-      expected: order.amount_expected,
-      message: parsedMessage.data,
-    },
+    detail: { receipt_id: order.current_receipt_id, amount_paid: order.amount_paid, expected: order.amount_expected },
   });
-
   const notifyId = order.user_id ?? (await profileIdForEmails(order.account_email, order.customer_email));
-  if (notifyId) {
-    await notifyUser({
-      userId: notifyId,
-      title: "Payment approved",
-      body: parsedMessage.data,
-      titleFil: "Aprubado ang bayad",
-      bodyFil: parsedMessage.data,
-      type: "payment",
-      orderId,
-      link: `/account/orders/${orderId}`,
-    });
-  }
-
+  if (notifyId) await notifyUser({
+    userId: notifyId,
+    title: "Payment approved",
+    body: approvalMessage,
+    titleFil: "Aprubado ang bayad",
+    bodyFil: approvalMessage,
+    type: "payment",
+    orderId,
+    link: `/account/orders/${orderId}`,
+  });
   await logAudit({
     actorId: auth.context.user.id,
     actorEmail: auth.context.user.email,
@@ -127,9 +102,8 @@ export async function approvePaymentAction(_prev: FormState | undefined, formDat
     entityId: orderId,
     detail: { receipt_id: order.current_receipt_id, email: order.customer_email },
   });
-
   refreshOrder(orderId);
-  return { ok: true, message: `Approved. ${order.customer_name || "The customer"} will see your message on the tracking page.` };
+  return { ok: true, message: "Payment approved. The delivery composer is now available." };
 }
 
 /**
@@ -228,72 +202,159 @@ export async function declineReceiptAction(_prev: FormState | undefined, formDat
   return { ok: true, message: "Declined. The customer can see your reason and upload a corrected receipt." };
 }
 
-export async function markDeliveredAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
+export async function sendOrderDeliveryAction(_prev: FormState | undefined, formData: FormData): Promise<FormState> {
   const auth = await requireAdmin();
   if (!auth.ok) return { ok: false, message: "Admin access is required." };
-  const parsed = deliverySchema.safeParse({
+
+  const parsed = deliveryComposerSchema.safeParse({
     orderId: formData.get("orderId"),
-    confirmed: formData.get("confirmed"),
-    deliveryNote: formData.get("deliveryNote") ?? "",
+    requestKey: formData.get("requestKey"),
+    message: String(formData.get("message") ?? "").replace(/\r\n/g, "\n").replace(/\u0000/g, "").trim(),
+    driveFolderUrl: formData.get("driveFolderUrl"),
+    additionalLinks: formData.get("additionalLinks") ?? "",
+    resend: formData.get("resend") === "on",
   });
   if (!parsed.success) {
-    return { ok: false, message: "You must confirm the Gmail delivery before marking this order delivered." };
+    return {
+      ok: false,
+      message: parsed.error.issues[0]?.message ?? "Check the delivery message and links.",
+      errors: fieldErrors(parsed.error),
+    };
+  }
+  const manualDelivery = formData.get("manualDelivery") === "yes";
+  if (!manualDelivery && (!process.env.RESEND_API_KEY || !process.env.PRODUCT_UPDATES_FROM)) {
+    return { ok: false, message: "Automatic delivery email is not configured. Send the message and Drive links through your existing email account, then use the manual confirmation button." };
   }
 
   const admin = createSupabaseAdminClient();
-  const { data: order } = await admin
-    .from("orders")
-    .select("id,order_code,user_id,account_email,status,customer_email,product_name")
-    .eq("id", parsed.data.orderId)
-    .maybeSingle();
-  if (!order) return { ok: false, message: "Order not found." };
-  if (order.status !== "verified") {
-    return { ok: false, message: "Only orders with a verified payment can be marked delivered." };
+  const { data: prepared, error: prepareError } = await admin.rpc("begin_order_delivery", {
+    p_order_id: parsed.data.orderId,
+    p_actor_id: auth.context.user.id,
+    p_request_key: parsed.data.requestKey,
+    p_message: parsed.data.message,
+    p_drive_folder_url: parsed.data.driveFolderUrl,
+    p_additional_links: parsed.data.additionalLinks,
+    p_resend: parsed.data.resend,
+  });
+  if (prepareError || !prepared) {
+    const reason = prepareError?.message ?? "Could not save delivery details.";
+    if (reason.includes("delivery_send_in_progress")) return { ok: false, message: "A delivery email is already being sent for this order. Wait a moment and reload before trying again." };
+    if (reason.includes("delivery_already_sent")) return { ok: false, message: "This delivery was already sent. Reload the order page to intentionally resend it." };
+    if (reason.includes("payment_not_approved")) return { ok: false, message: "Approve the payment before preparing delivery." };
+    if (reason.includes("admin_required")) return { ok: false, message: "Admin access is required." };
+    return { ok: false, message: "Delivery information could not be saved. Confirm the delivery migration is applied and try again." };
   }
 
-  const deliveredAt = new Date().toISOString();
-  await admin
-    .from("orders")
-    .update({
-      status: "delivered",
-      delivered_at: deliveredAt,
-      delivered_by: auth.context.user.id,
-      delivery_confirmed: true,
-      delivery_note: parsed.data.deliveryNote ?? "",
-    })
-    .eq("id", order.id);
+  const job = prepared as {
+    delivery_id: string;
+    generation: number;
+    attempt: number;
+    order_code: string;
+    product_name: string;
+    customer_name: string;
+    customer_email: string;
+    first_delivery: boolean;
+    already_completed?: boolean;
+  };
+  if (job.already_completed) {
+    refreshOrder(parsed.data.orderId);
+    return { ok: true, message: "This delivery request was already completed; no duplicate email was sent." };
+  }
 
-  await addOrderEvent({
-    orderId: order.id,
-    actorId: auth.context.user.id,
-    actorRole: "admin",
-    event: "delivered",
-    detail: { delivered_at: deliveredAt, delivered_by: auth.context.user.id, email: order.customer_email, note: parsed.data.deliveryNote ?? "" },
-  });
+  try {
+    const email = manualDelivery
+      ? { emailId: `manual-confirmed:${parsed.data.requestKey}` }
+      : await sendOrderDeliveryEmail({
+          recipient: job.customer_email,
+          customerName: job.customer_name ?? "",
+          orderCode: job.order_code,
+          productName: job.product_name,
+          message: parsed.data.message,
+          driveFolderUrl: parsed.data.driveFolderUrl,
+          additionalLinks: parsed.data.additionalLinks,
+          deliveryId: job.delivery_id,
+          generation: job.generation,
+        });
 
-  const deliveredNotifyId = order.user_id ?? (await profileIdForEmails(order.account_email, order.customer_email));
-  if (deliveredNotifyId) await notifyUser({
-    userId: deliveredNotifyId,
-    title: "Product delivered",
-    body: `Your order ${order.order_code} for ${order.product_name} was sent to ${order.customer_email}. Check Inbox, Spam, and Promotions.`,
-    titleFil: "Naihatid ang produkto",
-    bodyFil: `Ipinadala ang order ${order.order_code} para sa ${order.product_name} sa ${order.customer_email}. Tingnan ang Inbox, Spam, at Promotions.`,
-    type: "delivery",
-    orderId: order.id,
-    link: `/account/orders/${order.id}`,
-  });
+    const { data: completed, error: completeError } = await admin.rpc("complete_order_delivery", {
+      p_order_id: parsed.data.orderId,
+      p_delivery_id: job.delivery_id,
+      p_actor_id: auth.context.user.id,
+      p_generation: job.generation,
+      p_email_id: email.emailId,
+    });
+    let completion = completed as { first_delivery?: boolean } | null;
+    if (completeError) {
+      // The database may have committed while the response was lost. Reconcile
+      // before reporting failure; this keeps a successful email and delivered
+      // order from being shown as an undelivered error to the admin.
+      const [{ data: currentOrder }, { data: currentDelivery }] = await Promise.all([
+        admin.from("orders").select("status").eq("id", parsed.data.orderId).maybeSingle(),
+        admin.from("order_deliveries").select("email_status").eq("id", job.delivery_id).eq("order_id", parsed.data.orderId).maybeSingle(),
+      ]);
+      if (currentOrder?.status === "delivered" && currentDelivery?.email_status === "sent") {
+        completion = { first_delivery: job.first_delivery };
+      } else {
+        throw new Error(manualDelivery ? "The delivery email was sent manually, but the order status could not be finalized. Check the order before confirming again." : "The email provider accepted the message, but the order status could not be finalized. Retry safely; the provider idempotency key prevents a duplicate email.");
+      }
+    }
 
-  await logAudit({
-    actorId: auth.context.user.id,
-    actorEmail: auth.context.user.email,
-    action: "order.delivered",
-    entity: "order",
-    entityId: order.id,
-    detail: { delivered_at: deliveredAt },
-  });
+    const firstDelivery = Boolean(completion?.first_delivery);
+    if (firstDelivery) {
+      try {
+        const notifyId = await profileIdForEmails(job.customer_email);
+        if (notifyId) await notifyUser({
+            userId: notifyId,
+            title: "Your product is ready",
+            body: `Order ${job.order_code} for ${job.product_name} has been delivered. Open My Orders to revisit the download folder.`,
+            titleFil: "Handa na ang produkto mo",
+            bodyFil: `Naihatid na ang order ${job.order_code} para sa ${job.product_name}. Buksan ang My Orders para balikan ang download folder.`,
+            type: "delivery",
+            orderId: parsed.data.orderId,
+          link: `/account/orders/${parsed.data.orderId}`,
+        });
+      } catch (notificationError) {
+        console.error("[orders] delivery notification failed:", notificationError);
+      }
+    }
 
-  refreshOrder(order.id);
-  return { ok: true, message: "Order marked delivered. The customer was notified to check Gmail Inbox, Spam, and Promotions." };
+    try {
+      await logAudit({
+        actorId: auth.context.user.id,
+        actorEmail: auth.context.user.email,
+        action: firstDelivery ? "order.delivery_sent" : "order.delivery_resent",
+        entity: "order",
+        entityId: parsed.data.orderId,
+        detail: { delivery_id: job.delivery_id, generation: job.generation, attempt: job.attempt, recipient: job.customer_email, manual_delivery: manualDelivery },
+      });
+    } catch (auditError) {
+      console.error("[orders] delivery audit log failed:", auditError);
+    }
+    refreshOrder(parsed.data.orderId);
+    return { ok: true, message: manualDelivery ? `Manual email delivery confirmed for ${job.customer_email}. The order is now marked Delivered.` : `Delivery email sent to ${job.customer_email}. The order is now marked Delivered.` };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Email sending failed.";
+    await admin.rpc("fail_order_delivery", {
+      p_order_id: parsed.data.orderId,
+      p_delivery_id: job.delivery_id,
+      p_actor_id: auth.context.user.id,
+      p_generation: job.generation,
+      p_error: message,
+    });
+    await logAudit({
+      actorId: auth.context.user.id,
+      actorEmail: auth.context.user.email,
+      action: "order.delivery_send_failed",
+      entity: "order",
+      entityId: parsed.data.orderId,
+      detail: { delivery_id: job.delivery_id, generation: job.generation, attempt: job.attempt },
+    });
+    refreshOrder(parsed.data.orderId);
+    const deliveryState = job.first_delivery
+      ? "Delivery information is saved, but the order remains payment-approved and is not marked delivered."
+      : "The prior delivered files remain available to the customer; the updated delivery email can be retried safely.";
+    return { ok: false, message: `${message} ${deliveryState}` };
+  }
 }
 
 export async function updateCustomerAction(formData: FormData) {

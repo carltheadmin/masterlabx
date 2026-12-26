@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import {
-  AlertTriangle, ArrowLeft, Eye, EyeOff, Film, Gift, Image as ImageIcon, Loader2, Save, Sparkles, Trash2,
+  AlertTriangle, ArrowLeft, Clock3, Eye, EyeOff, Film, Image as ImageIcon, Loader2, Save, Sparkles, Trash2,
 } from "lucide-react";
 import type { Category, Product } from "@/lib/types";
 import { initialState } from "@/components/ui/form";
@@ -28,8 +28,6 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
   const [status, setStatus] = useState(product?.status ?? "draft");
   const [banner, setBanner] = useState<UploadedFile | null>(null);
   const [skill, setSkill] = useState<UploadedFile | null>(null);
-  const [masterprompt, setMasterprompt] = useState<UploadedFile | null>(null);
-  const [videoGuide, setVideoGuide] = useState<UploadedFile | null>(null);
   const [sampleVideo, setSampleVideo] = useState<UploadedFile | null>(null);
   const [confirmDelete, setConfirmDelete] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -88,8 +86,8 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
         >
           <AlertTriangle size={14} className="mt-0.5 shrink-0" />
           <span>
-            {error === "missing_files"
-              ? "This product cannot be published until the Claude Skill, bonus Masterprompt, and full video guide files are uploaded."
+            {error === "missing_skill_file"
+              ? "Upload the private Claude Skill file before publishing this product."
               : error === "has_orders"
                 ? "This product has orders, so it was archived instead of deleted to preserve customer records."
                 : error === "save_failed"
@@ -230,12 +228,10 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[14px] text-paper">
-              <Gift size={15} className="text-orange-bright" /> Private product files
+              <Sparkles size={15} className="text-orange-bright" /> Claude Skill file
             </h2>
-            <p className="mt-0.5 text-[11.5px] text-faint">
-              Stored in a private bucket. Never exposed publicly — delivered manually through Gmail. Paid products cannot be published without all three.
-            </p>
-            <div className="mt-4 grid-stack gap-4 sm:grid-cols-3">
+            <p className="mt-0.5 text-[11.5px] text-faint">The private Claude AI Skill file customers receive after approval and manual delivery.</p>
+            <div className="mt-4 max-w-xl">
               <UploadField
                 purpose="product-skill"
                 productId={product?.id}
@@ -243,47 +239,20 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
                 hint="PDF, ZIP, DOCX, MD · max 50 MB"
                 accept=".pdf,.zip,.md,.txt,.docx,application/pdf,application/zip,text/markdown,text/plain"
                 maxMb={50}
-                required
+                required={status === "published"}
                 initial={product?.skill_file_path ? { path: product.skill_file_path, url: null, name: product.skill_file_path.split("/").pop() ?? "skill" } : null}
                 onUploaded={setSkill}
                 hiddenName="skillUpload"
               />
-              <UploadField
-                purpose="product-masterprompt"
-                productId={product?.id}
-                label="Bonus Masterprompt"
-                hint="PDF, DOCX, MD, TXT · max 50 MB"
-                accept=".pdf,.md,.txt,.docx,application/pdf,text/markdown,text/plain"
-                maxMb={50}
-                required
-                initial={product?.masterprompt_file_path ? { path: product.masterprompt_file_path, url: null, name: product.masterprompt_file_path.split("/").pop() ?? "masterprompt" } : null}
-                onUploaded={setMasterprompt}
-                hiddenName="masterpromptUpload"
-              />
-              <UploadField
-                purpose="product-video"
-                productId={product?.id}
-                label="Full video guide"
-                hint="MP4, WebM, MOV, or PDF · max 50 MB"
-                accept=".mp4,.webm,.mov,.pdf,video/mp4,video/webm,video/quicktime,application/pdf"
-                maxMb={50}
-                required
-                initial={product?.video_guide_path ? { path: product.video_guide_path, url: null, name: product.video_guide_path.split("/").pop() ?? "video-guide" } : null}
-                onUploaded={setVideoGuide}
-                hiddenName="videoGuideUpload"
-              />
             </div>
-            <p className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">
-              Keep the delivered guide within 50 MB. The files in this section are private: they are only downloadable from this admin
-              screen with a 15-minute signed link, so nothing here is ever exposed on the public product page.
-            </p>
+            <p className="mt-3 rounded-lg border border-line bg-ink-2 px-3 py-2 text-[11px] leading-relaxed text-faint">Coming Soon listings can be prepared before the file is ready. A Claude Skill file is required before publishing for purchase.</p>
           </section>
 
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-[14px] text-paper">
               <Film size={15} className="text-orange-bright" /> Public sample video
             </h2>
-            <p className="mt-0.5 text-[11.5px] text-faint">Exactly one optional public sample per product. The private full video guide above is separate.</p>
+            <p className="mt-0.5 text-[11.5px] text-faint">Optional public preview clip for the Skill. This is not an order file or a separate download.</p>
             <div className="mt-3 grid-stack gap-3">
               <UploadField
                 purpose="sample-video"
@@ -335,20 +304,21 @@ export function ProductForm({ mode, product, categories, saved, error }: Props) 
           <section className="card p-5">
             <h2 className="text-[14px] text-paper">Publishing</h2>
             <div className="mt-3 space-y-2">
-              {(["draft", "published", "archived"] as const).map((value) => (
+              {(["draft", "coming_soon", "published", "archived"] as const).map((value) => (
                 <label key={value} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] ${status === value ? "border-orange-bright bg-[rgba(184,148,62,0.1)] text-paper" : "border-line text-muted"}`}>
                   <input type="radio" name="statusChoice" checked={status === value} onChange={() => setStatus(value)} className="h-3.5 w-3.5 accent-[#B8943E]" />
-                  <span className="flex-1 capitalize">{value === "published" ? "Published" : value === "draft" ? "Draft (hidden)" : "Archived (hidden)"}</span>
-                  {value === "published" ? <Eye size={12} /> : <EyeOff size={12} />}
+                  <span className="flex-1 capitalize">{value === "published" ? "Published" : value === "coming_soon" ? "Coming Soon (visible, not purchasable)" : value === "draft" ? "Draft (hidden)" : "Archived (hidden)"}</span>
+                  {value === "published" ? <Eye size={12} /> : value === "coming_soon" ? <Clock3 size={12} /> : <EyeOff size={12} />}‌
                 </label>
               ))}
             </div>
+            <div className={status === "coming_soon" ? "mt-3" : "hidden"}><label className="label" htmlFor="expectedReleaseDate">Expected release date (optional)</label><input id="expectedReleaseDate" name="expectedReleaseDate" type="date" defaultValue={product?.expected_release_date ?? ""} className="field" /></div>
             <label className="mt-4 flex cursor-pointer items-start gap-2 text-[11.5px] leading-relaxed text-muted">
               <input type="checkbox" name="notifyProductUpdates" value="yes" defaultChecked={product?.notify_product_updates ?? true} className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]" />
               <span>Email subscribers when this product is first published. Uncheck to publish without an email.</span>
             </label>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
-              Publishing requires a niche, a price (or Free), and for paid products all three private files. Editing an already-published product never sends another email.
+              Publishing requires a niche, a price (or Free), and one private Claude Skill file. Coming Soon listings stay visible but cannot be purchased.
             </p>
           </section>
 

@@ -14,7 +14,7 @@ export type UploadedFile = {
 };
 
 type Props = {
-  purpose: "banner" | "product-skill" | "product-masterprompt" | "product-video" | "sample-video";
+  purpose: "banner" | "product-skill" | "sample-video";
   productId?: string;
   label: string;
   hint: string;

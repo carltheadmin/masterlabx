@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Gift, PlayCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
@@ -65,8 +65,8 @@ export function AuthShell({
             <ul className="mt-7 space-y-3">
               {[
                 { icon: ShieldCheck, text: locale === "fil" ? "Manu-manong pag-verify ng bayad" : "Manual payment verification" },
-                { icon: Gift, text: locale === "fil" ? "Bonus Masterprompt sa bawat bayad na order" : "Bonus Masterprompt in every paid order" },
-                { icon: PlayCircle, text: locale === "fil" ? "Kumpletong video guide pagkatapos ng delivery" : "Full video guide after delivery" },
+                { icon: ShieldCheck, text: locale === "fil" ? "Pribadong delivery sa account mo" : "Private delivery in your account" },
+                { icon: ShieldCheck, text: locale === "fil" ? "Subaybayan ang order at resibo" : "Track orders and receipts" },
               ].map((item) => (
                 <li key={item.text} className="flex items-center gap-3 text-[13px] text-muted">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(184,148,62,0.3)] bg-[rgba(184,148,62,0.1)] text-orange-light">

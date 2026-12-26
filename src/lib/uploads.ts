@@ -4,7 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { sniffFileType } from "@/lib/file-signatures";
 import { publicEnv } from "@/lib/env";
 
-export type UploadPurpose = "banner" | "product-skill" | "product-masterprompt" | "product-video" | "sample-video";
+export type UploadPurpose = "banner" | "product-skill" | "sample-video";
 export type UploadSession = {
   id: string;
   user_id: string;
@@ -22,8 +22,6 @@ export const MAX_UPLOAD_BYTES: Record<UploadPurpose, number> = {
   banner: 5 * 1024 * 1024,
   "sample-video": 50 * 1024 * 1024,
   "product-skill": 50 * 1024 * 1024,
-  "product-masterprompt": 50 * 1024 * 1024,
-  "product-video": 50 * 1024 * 1024,
 };
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/avif"];

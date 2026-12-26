@@ -20,8 +20,7 @@ export default async function LicensePage() {
       {locale === "fil" ? (
         <>
           <p>
-            Ang lisensyang ito ay para sa lahat ng digital na produktong binili sa FlowSkill, kasama ang Claude Skill,
-            bonus Masterprompt, at kumpletong video guide.
+            Ang lisensyang ito ay para sa Claude Skill file na binili sa FlowSkill. Tingnan ang product page para sa detalye at requirement ng produkto.
           </p>
           <h2>1. Pinapayagan</h2>
           <ul>
@@ -58,8 +57,7 @@ export default async function LicensePage() {
       ) : (
         <>
           <p>
-            This license applies to every digital product purchased from FlowSkill, including the Claude Skill, the
-            bonus Masterprompt, and the full video guide.
+            This license applies to the Claude Skill file purchased from FlowSkill. Refer to the product page for its details and requirements.
           </p>
           <h2>1. Permitted</h2>
           <ul>

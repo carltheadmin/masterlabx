@@ -200,16 +200,16 @@ export function HowContentForm({ content }: { content: SiteContent }) {
         ))}
       </div>
       <div className="space-y-3">
-        <h3 className="text-[12.5px] font-semibold text-paper">Bonus section</h3>
+        <h3 className="text-[12.5px] font-semibold text-paper">Claude Skill details section</h3>
         <div className="grid-stack gap-4 md:grid-cols-2">
-          <BilingualField label="Bonus heading" base="bonusTitle" en={content.bonuses.title.en} fil={content.bonuses.title.fil} maxLength={160} />
-          <BilingualField label="Bonus intro" base="bonusDescription" en={content.bonuses.description.en} fil={content.bonuses.description.fil} textarea maxLength={500} />
+          <BilingualField label="Skill details heading" base="bonusTitle" en={content.bonuses.title.en} fil={content.bonuses.title.fil} maxLength={160} />
+          <BilingualField label="Skill details introduction" base="bonusDescription" en={content.bonuses.description.en} fil={content.bonuses.description.fil} textarea maxLength={500} />
         </div>
         {content.bonuses.items.map((item, index) => (
           <div key={item.number} className="rounded-xl border border-line bg-ink-2 p-3">
-            <BilingualField label={`Bonus ${item.number} title`} base={`bonus${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />
+            <BilingualField label={`Skill detail ${item.number} title`} base={`bonus${index}Title`} en={item.title.en} fil={item.title.fil} maxLength={120} />
             <div className="mt-2">
-              <BilingualField label={`Bonus ${item.number} description`} base={`bonus${index}Body`} en={item.body.en} fil={item.body.fil} textarea maxLength={500} />
+              <BilingualField label={`Skill detail ${item.number} description`} base={`bonus${index}Body`} en={item.body.en} fil={item.body.fil} textarea maxLength={500} />
             </div>
           </div>
         ))}

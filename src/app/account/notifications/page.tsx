@@ -1,9 +1,10 @@
 import { Bell } from "lucide-react";
 import { getAuthContext } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
-import { getMyNotifications } from "@/lib/data";
+import { getMyNotifications, getStoreAnnouncements } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { formatDateTime } from "@/lib/format";
+import { AnnouncementFeed } from "@/components/account/announcement-feed";
 import { NotificationsPanel } from "@/components/account/notifications-panel";
 
 export const metadata = { title: "Notifications" };
@@ -12,7 +13,10 @@ export default async function NotificationsPage() {
   const auth = await getAuthContext();
   if (!auth) return null;
   const locale = await getLocale();
-  const notifications = await getMyNotifications(auth.user.id, 100);
+  const [notifications, announcements] = await Promise.all([
+    getMyNotifications(auth.user.id, 100),
+    getStoreAnnouncements(auth.user.id, 100),
+  ]);
   const unread = notifications.filter((notification) => !notification.read).length;
 
   return (
@@ -30,6 +34,8 @@ export default async function NotificationsPage() {
         </div>
         {unread > 0 && <NotificationsPanel locale={locale} mode="mark-all" />}
       </div>
+
+      <AnnouncementFeed announcements={announcements} locale={locale} />
 
       {notifications.length === 0 ? (
         <div className="surface px-6 py-14 text-center">

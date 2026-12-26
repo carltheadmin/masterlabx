@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s · FlowSkill",
   },
   description:
-    "Practical workflow automation resources and Claude Skills, with a bonus Masterprompt and full video guide included in every paid purchase.",
+    "Discover practical Claude Skill files for workflows and creative tasks, with clear product descriptions and supported requirements.",
   applicationName: "FlowSkill",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     siteName: "FlowSkill",
     title: "FlowSkill — Workflow Automation Skills",
     description:
-      "Explore practical Claude Skills and workflow resources. Every paid purchase includes a bonus Masterprompt and full video guide.",
+      "Explore practical Claude Skills for workflows and creative tasks. Review each Skill's purpose, usage, and supported requirements.",
     images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "FlowSkill" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "FlowSkill — Workflow Automation Skills",
-    description: "Practical workflow resources and Claude Skills with a full video guide included.",
+    description: "Practical Claude Skill files with clear descriptions and supported requirements.",
     images: ["/opengraph-image.png"],
   },
   robots: { index: true, follow: true },

@@ -54,6 +54,26 @@ export async function placeOrderAction(_prev: FormState | undefined, formData: F
     return { ok: false, message: "This product is not available right now." };
   }
 
+  const auth = await getAuthContext();
+  const verifiedAccountEmail = auth?.emailVerified ? auth.user.email.trim().toLowerCase() : "";
+  const purchaseEmail = verifiedAccountEmail || parsed.data.email;
+  const identityQueries = [
+    ...(auth ? [admin.from("orders").select("id,order_code").eq("product_id", product.id).eq("user_id", auth.user.id).in("status", ["verified", "delivered"]).limit(1)] : []),
+    ...(verifiedAccountEmail ? [
+      admin.from("orders").select("id,order_code").eq("product_id", product.id).ilike("account_email", verifiedAccountEmail).in("status", ["verified", "delivered"]).limit(1),
+      admin.from("orders").select("id,order_code").eq("product_id", product.id).ilike("customer_email", verifiedAccountEmail).in("status", ["verified", "delivered"]).limit(1),
+    ] : []),
+    ...(!verifiedAccountEmail ? [admin.from("orders").select("id,order_code").eq("product_id", product.id).ilike("customer_email", purchaseEmail).in("status", ["verified", "delivered"]).limit(1)] : []),
+  ];
+  const completedPurchases = await Promise.all(identityQueries);
+  if (completedPurchases.some((result) => result.error)) {
+    return { ok: false, message: "We could not verify purchase history right now. Please try again in a moment." };
+  }
+  const priorPurchase = completedPurchases.map((result) => result.data?.[0]).find(Boolean);
+  if (priorPurchase) {
+    return { ok: false, message: "You have already purchased this Claude Skill. Open My Orders to access your files." };
+  }
+
   let method = "free";
   let currency: "PHP" | "USD" = product.price_php !== null ? "PHP" : "USD";
   if (!product.is_free) {
@@ -98,11 +118,9 @@ export async function placeOrderAction(_prev: FormState | undefined, formData: F
     receiptMime = sniffed;
   }
 
-  const auth = await getAuthContext();
   const trackingToken = newTrackingToken();
-  // A signed-in customer always keeps the order in their history, even if they
-  // typed a different Gmail for delivery. Guests keep the address they typed.
-  const accountEmail = auth?.user.email?.trim().toLowerCase() ?? "";
+  // Only a verified auth address is used as the durable purchase identity.
+  const accountEmail = verifiedAccountEmail;
   const deliveryEmail = parsed.data.email;
 
   const { data: inserted, error } = await admin

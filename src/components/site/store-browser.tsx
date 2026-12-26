@@ -15,17 +15,20 @@ export function StoreBrowser({
   locale,
   initialCategory,
   initialSort,
+  ownership = {},
 }: {
   products: Product[];
   categories: Category[];
   locale: Locale;
   initialCategory: string;
   initialSort: Sort;
+  ownership?: Record<string, string>;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(initialCategory);
   const [sort, setSort] = useState<Sort>(initialSort);
   const [priceFilter, setPriceFilter] = useState<"all" | "free" | "paid">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "published" | "coming_soon">("all");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
@@ -33,6 +36,7 @@ export function StoreBrowser({
     const list = products.filter((product) => {
       const categorySlug = product.categories?.slug ?? "";
       if (category !== "all" && categorySlug !== category) return false;
+      if (statusFilter !== "all" && product.status !== statusFilter) return false;
       if (priceFilter === "free" && !product.is_free) return false;
       if (priceFilter === "paid" && product.is_free) return false;
       if (!needle) return true;
@@ -69,14 +73,15 @@ export function StoreBrowser({
           );
       }
     });
-  }, [products, query, category, sort, priceFilter]);
+  }, [products, query, category, sort, priceFilter, statusFilter]);
 
-  const activeFilters = (category !== "all" ? 1 : 0) + (priceFilter !== "all" ? 1 : 0);
+  const activeFilters = (category !== "all" ? 1 : 0) + (priceFilter !== "all" ? 1 : 0) + (statusFilter !== "all" ? 1 : 0);
 
   function reset() {
     setQuery("");
     setCategory("all");
     setPriceFilter("all");
+    setStatusFilter("all");
     setSort("newest");
   }
 
@@ -177,6 +182,13 @@ export function StoreBrowser({
               </button>
             ))}
           </div>
+          <div className="flex gap-1.5">
+            {(["all", "published", "coming_soon"] as const).map((value) => (
+              <button key={value} type="button" onClick={() => setStatusFilter(value)} className="chip" data-active={statusFilter === value}>
+                {value === "all" ? (locale === "fil" ? "Lahat" : "All") : value === "published" ? (locale === "fil" ? "Available" : "Available") : (locale === "fil" ? "Paparating" : "Coming Soon")}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -205,7 +217,7 @@ export function StoreBrowser({
       {filtered.length > 0 ? (
         <div className="grid-stack mt-4 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} locale={locale} />
+            <ProductCard key={product.id} product={product} locale={locale} ownedOrderId={ownership[product.id]} />
           ))}
         </div>
       ) : (

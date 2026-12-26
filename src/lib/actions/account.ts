@@ -42,6 +42,41 @@ export async function markAllNotificationsReadAction() {
   return { ok: true };
 }
 
+export async function markStoreAnnouncementReadAction(id: string) {
+  const auth = await getAuthContext();
+  if (!auth || !/^[0-9a-f-]{36}$/i.test(id)) return { ok: false };
+  const admin = createSupabaseAdminClient();
+  const { data: state } = await admin.from("store_announcement_reads").select("announcement_id,read_at").eq("announcement_id", id).eq("user_id", auth.user.id).maybeSingle();
+  if (state?.read_at) return { ok: true };
+  if (state) {
+    const { error } = await admin.from("store_announcement_reads").update({ read_at: new Date().toISOString() }).eq("announcement_id", id).eq("user_id", auth.user.id);
+    if (error) return { ok: false };
+  } else {
+    const { error } = await admin.from("store_announcement_reads").insert({ announcement_id: id, user_id: auth.user.id, read_at: new Date().toISOString() });
+    if (error) return { ok: false };
+  }
+  revalidatePath("/account/notifications");
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function markAllStoreAnnouncementsReadAction() {
+  const auth = await getAuthContext();
+  if (!auth) return { ok: false };
+  const admin = createSupabaseAdminClient();
+  const { data: announcements, error } = await admin.from("store_announcements").select("id");
+  if (error) return { ok: false };
+  const timestamp = new Date().toISOString();
+  const rows = (announcements ?? []).map((item) => ({ announcement_id: item.id, user_id: auth.user.id, read_at: timestamp }));
+  if (rows.length) {
+    const { error: upsertError } = await admin.from("store_announcement_reads").upsert(rows, { onConflict: "announcement_id,user_id" });
+    if (upsertError) return { ok: false };
+  }
+  revalidatePath("/account/notifications");
+  revalidatePath("/");
+  return { ok: true };
+}
+
 export async function markNotificationReadAction(id: string) {
   const auth = await getAuthContext();
   if (!auth) return { ok: false };

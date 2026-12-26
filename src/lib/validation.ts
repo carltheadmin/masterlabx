@@ -89,6 +89,63 @@ export const approvalMessageSchema = z.string().trim().min(10, "Write at least 1
 /** Admin decline reason. Shown to the customer, who can then resubmit. */
 export const declineReasonSchema = z.string().trim().min(10, "Write at least 10 characters").max(2000);
 
+const driveFolderUrlSchema = z
+  .string()
+  .trim()
+  .url("Enter a valid Google Drive folder link")
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && url.hostname === "drive.google.com" && /^\/drive\/folders\/[A-Za-z0-9_-]+\/?$/.test(url.pathname);
+    } catch {
+      return false;
+    }
+  }, "Use a secure Google Drive folder URL");
+
+const additionalDeliveryLinkSchema = z.object({
+  label: z.string().trim().min(1, "Give each additional link a label").max(80),
+  url: z.string().trim().url("Enter a valid additional link").refine((value) => new URL(value).protocol === "https:", "Additional links must use HTTPS"),
+});
+
+const additionalDeliveryLinksTextSchema = z.string().max(5000).optional().default("").transform((raw, context) => {
+  const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (lines.length > 8) {
+    context.addIssue({ code: "custom", message: "Add no more than eight additional links." });
+    return z.NEVER;
+  }
+  const links: { label: string; url: string }[] = [];
+  for (const line of lines) {
+    const separator = line.indexOf("|");
+    if (separator < 1) {
+      context.addIssue({ code: "custom", message: "Use one link per line in the format Label | https://..." });
+      return z.NEVER;
+    }
+    const parsed = additionalDeliveryLinkSchema.safeParse({ label: line.slice(0, separator), url: line.slice(separator + 1) });
+    if (!parsed.success) {
+      context.addIssue({ code: "custom", message: parsed.error.issues[0]?.message ?? "Check the additional link." });
+      return z.NEVER;
+    }
+    links.push(parsed.data);
+  }
+  return links;
+});
+
+export const deliveryComposerSchema = z.object({
+  orderId: z.string().uuid(),
+  requestKey: z.string().uuid(),
+  message: z.string().trim().min(10, "Write at least 10 characters").max(4000),
+  driveFolderUrl: driveFolderUrlSchema,
+  additionalLinks: additionalDeliveryLinksTextSchema,
+  resend: z.boolean().default(false),
+});
+
+export const announcementSchema = z.object({
+  requestKey: z.string().uuid(),
+  title: z.string().trim().min(3, "Use at least 3 characters").max(120),
+  message: z.string().trim().min(10, "Use at least 10 characters").max(4000),
+  category: z.string().trim().max(40).optional().default("General"),
+});
+
 export const profileSchema = z.object({
   fullName: fullNameSchema,
   country: countrySchema,
@@ -160,6 +217,12 @@ export const productDraftSchema = z.object({
     .optional()
     .default(""),
   isFree: z.enum(["true", "false"]).default("false"),
+  expectedReleaseDate: z.string().trim().optional().default("").refine((value) => {
+    if (!value) return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }, "Choose a valid expected release date"),
   categoryId: z.string().uuid("Choose a niche"),
   features: z.string().max(2000).optional().default(""),
   featuresFil: z.string().max(2000).optional().default(""),
@@ -168,13 +231,11 @@ export const productDraftSchema = z.object({
   sampleVideoUrl: sampleVideoSchema,
   sampleVideoTitle: z.string().trim().max(140).optional().default(""),
   requiresSkillNote: z.string().trim().max(500).optional().default(""),
-  status: z.enum(["draft", "published", "archived"]).default("draft"),
+  status: z.enum(["draft", "published", "coming_soon", "archived"]).default("draft"),
   isFeatured: z.enum(["true", "false"]).default("false"),
   isNew: z.enum(["true", "false"]).default("false"),
   banners: z.array(z.string().uuid()).max(1).optional().default([]),
   skillFiles: z.array(z.string().uuid()).max(1).optional().default([]),
-  masterpromptFiles: z.array(z.string().uuid()).max(1).optional().default([]),
-  videoGuideFiles: z.array(z.string().uuid()).max(1).optional().default([]),
   sampleVideoFiles: z.array(z.string().uuid()).max(1).optional().default([]),
   removeBanner: z.enum(["true", "false"]).optional().default("false"),
   removeSampleVideo: z.enum(["true", "false"]).optional().default("false"),

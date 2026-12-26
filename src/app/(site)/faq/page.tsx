@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/site/contact-section";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about FlowSkill products, bonuses, payments, manual verification, Gmail delivery, accounts, refunds, and licensing.",
+  description: "Answers about FlowSkill Claude Skill files, payments, manual verification, email delivery, accounts, refunds, and licensing.",
 };
 
 export default async function FaqPage() {

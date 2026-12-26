@@ -2,169 +2,121 @@
 
 import { useActionState, useState } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Loader2, Mail, ShieldCheck, XCircle } from "lucide-react";
-import { approvePaymentAction, declineReceiptAction, markDeliveredAction } from "@/lib/actions/admin-orders";
+import { approvePaymentAction, declineReceiptAction, sendOrderDeliveryAction } from "@/lib/actions/admin-orders";
 import { initialState } from "@/components/ui/form";
 import type { FormState } from "@/lib/actions/auth";
+import type { OrderDelivery } from "@/lib/types";
 
 export function ApproveRejectControls({
   orderId,
   receiptId,
   canReview,
-  trackingUrl,
 }: {
   orderId: string;
   receiptId: string | null;
   canReview: boolean;
   trackingUrl?: string | null;
 }) {
-  const [mode, setMode] = useState<"idle" | "approve" | "decline">("idle");
+  const [mode, setMode] = useState<"idle" | "decline">("idle");
   const [approveState, approveAction, approvePending] = useActionState(
     approvePaymentAction as (s: FormState | undefined, f: FormData) => Promise<FormState>,
-    initialState
+    initialState,
   );
   const [declineState, declineAction, declinePending] = useActionState(
     declineReceiptAction as (s: FormState | undefined, f: FormData) => Promise<FormState>,
-    initialState
+    initialState,
   );
 
   if (!canReview) {
-    return (
-      <p className="rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">
-        This order is already decided. Review controls appear while an order is waiting for a decision.
-      </p>
-    );
+    return <p className="rounded-lg border border-line bg-ink-2 px-3 py-2.5 text-[11.5px] leading-relaxed text-faint">Payment review is complete. Delivery can be managed below.</p>;
   }
 
   if (mode === "idle") {
     return (
       <div className="space-y-2.5">
-        <button type="button" onClick={() => setMode("approve")} className="btn btn-primary btn-sm w-full">
-          <ShieldCheck size={13} /> Approve payment…
-        </button>
+        <form action={approveAction}>
+          <input type="hidden" name="orderId" value={orderId} />
+          <button type="submit" className="btn btn-primary btn-sm w-full" disabled={approvePending}>
+            {approvePending ? <Loader2 size={13} className="animate-spin" /> : <ShieldCheck size={13} />} Approve payment
+          </button>
+        </form>
+        {approveState.message && <p className={`text-[11.5px] ${approveState.ok ? "text-emerald-300" : "text-red-300"}`} role="status">{approveState.message}</p>}
         <button type="button" onClick={() => setMode("decline")} className="btn btn-danger btn-sm w-full">
           <XCircle size={13} /> Decline receipt…
         </button>
-        <p className="text-center text-[10.5px] leading-relaxed text-faint">
-          Both actions ask for the message the customer will read first. Nothing is sent automatically.
-        </p>
+        <p className="text-center text-[10.5px] leading-relaxed text-faint">Approval unlocks the delivery composer. Nothing is delivered until you send it.</p>
       </div>
-    );
-  }
-
-  if (mode === "approve") {
-    return (
-      <form action={approveAction} className="rounded-xl border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.05)] p-3">
-        <input type="hidden" name="orderId" value={orderId} />
-        <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-300">
-          <ShieldCheck size={13} /> Approve this payment
-        </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          Write the message the customer sees on their tracking page — for example where you sent the product, or what to look
-          for in Gmail.
-        </p>
-        <label className="label mt-2.5" htmlFor="approve-message">
-          Message to the customer *
-        </label>
-        <textarea
-          id="approve-message"
-          name="message"
-          required
-          minLength={10}
-          maxLength={4000}
-          defaultValue={
-            `Payment verified. I have sent ${"the product"} and its bonuses to your Gmail. Please check Inbox, Spam, and Promotions.`
-          }
-          className="field min-h-[110px]! text-[12px]"
-        />
-        {approveState.message && (
-          <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${approveState.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
-            <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {approveState.message}
-          </p>
-        )}
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <button type="submit" className="btn btn-primary btn-sm" disabled={approvePending}>
-            {approvePending ? <Loader2 size={12} className="animate-spin" /> : <ShieldCheck size={12} />} Approve &amp; save message
-          </button>
-          <button type="button" onClick={() => setMode("idle")} className="btn btn-ghost btn-sm">
-            Cancel
-          </button>
-        </div>
-      </form>
     );
   }
 
   return (
     <form action={declineAction} className="rounded-xl border border-[rgba(248,113,113,0.3)] bg-[rgba(239,68,68,0.05)] p-3">
       <input type="hidden" name="orderId" value={orderId} />
-      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-red-300">
-        <XCircle size={13} /> Decline this receipt
-      </p>
-      <p className="mt-1 text-[11px] leading-relaxed text-muted">
-        The customer sees your reason on their tracking page and can upload a corrected receipt.
-      </p>
-      <label className="label mt-2.5" htmlFor="reason">
-        Reason shown to the customer *
-      </label>
-      <textarea
-        id="reason"
-        name="reason"
-        required
-        minLength={10}
-        maxLength={2000}
-        className="field min-h-[100px]! text-[12px]"
-        placeholder="e.g. The amount received does not match the order total. Please resubmit the correct receipt."
-      />
-      {declineState.message && (
-        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${declineState.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
-          <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {declineState.message}
-        </p>
-      )}
+      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-red-300"><XCircle size={13} /> Decline this receipt</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-muted">The customer sees your reason on their tracking page and can upload a corrected receipt.</p>
+      <label className="label mt-2.5" htmlFor="reason">Reason shown to the customer *</label>
+      <textarea id="reason" name="reason" required minLength={10} maxLength={2000} className="field min-h-[100px]! text-[12px]" placeholder="Explain what needs to be corrected." />
+      {declineState.message && <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${declineState.ok ? "text-emerald-300" : "text-red-300"}`} role="status"><AlertTriangle size={12} className="mt-0.5 shrink-0" /> {declineState.message}</p>}
       <div className="mt-2.5 flex flex-wrap gap-2">
-        <button type="submit" className="btn btn-danger btn-sm" disabled={declinePending}>
-          {declinePending ? <Loader2 size={12} className="animate-spin" /> : <XCircle size={12} />} Decline &amp; request resubmission
-        </button>
-        <button type="button" onClick={() => setMode("idle")} className="btn btn-ghost btn-sm">
-          Cancel
-        </button>
+        <button type="submit" className="btn btn-danger btn-sm" disabled={declinePending}>{declinePending ? <Loader2 size={12} className="animate-spin" /> : <XCircle size={12} />} Decline &amp; request resubmission</button>
+        <button type="button" onClick={() => setMode("idle")} className="btn btn-ghost btn-sm">Cancel</button>
       </div>
     </form>
   );
 }
 
-export function DeliveryConfirmation({
+function isDriveFolderUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "drive.google.com" && /^\/drive\/folders\/[A-Za-z0-9_-]+\/?$/.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function DeliveryComposer({
   orderId,
   status,
+  delivery,
   customerEmail,
-  alreadyDeliveredAt,
+  productName,
+  requestKey,
 }: {
   orderId: string;
   status: string;
+  delivery: OrderDelivery | null;
   customerEmail: string;
-  alreadyDeliveredAt: string | null;
+  productName: string;
+  requestKey: string;
 }) {
-  const [confirmed, setConfirmed] = useState(false);
-  const [state, formAction, pending] = useActionState(markDeliveredAction as (s: FormState | undefined, f: FormData) => Promise<FormState>, initialState);
+  const [message, setMessage] = useState(delivery?.message ?? "Your FlowSkill order is ready. Use the download folder below to access your files.");
+  const [driveUrl, setDriveUrl] = useState(delivery?.drive_folder_url ?? "");
+  const [links, setLinks] = useState((delivery?.additional_links ?? []).map((item) => `${item.label} | ${item.url}`).join("\n"));
+  const [state, formAction, pending] = useActionState(
+    sendOrderDeliveryAction as (s: FormState | undefined, f: FormData) => Promise<FormState>,
+    initialState,
+  );
+  const alreadySent = delivery?.email_status === "sent" && status === "delivered";
+  const canCompose = ["verified", "delivered"].includes(status);
+  const safeFolderUrl = isDriveFolderUrl(driveUrl.trim());
+  const previewLinks = links.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+    const split = line.indexOf("|");
+    if (split < 1) return null;
+    const label = line.slice(0, split).trim();
+    const url = line.slice(split + 1).trim();
+    try {
+      if (new URL(url).protocol !== "https:" || !label) return null;
+      return { label, url };
+    } catch {
+      return null;
+    }
+  }).filter((item): item is { label: string; url: string } => Boolean(item));
 
-  if (status === "delivered") {
-    return (
-      <div className="rounded-xl border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.07)] p-4">
-        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-emerald-300">
-          <CheckCircle2 size={14} /> Delivered
-        </p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-emerald-300/80">
-          Marked delivered{alreadyDeliveredAt ? ` on ${new Date(alreadyDeliveredAt).toLocaleString()}` : ""}. The customer was notified to check Inbox, Spam, and Promotions.
-        </p>
-      </div>
-    );
-  }
-
-  if (status !== "verified") {
+  if (!canCompose) {
     return (
       <div className="rounded-xl border border-line bg-ink-2 p-4">
-        <p className="text-[12.5px] font-semibold text-paper">Delivery is locked</p>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
-          Approve the payment first. The delivery confirmation only unlocks after a receipt is verified.
-        </p>
+        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-paper"><Mail size={14} className="text-orange-light" /> Delivery is locked</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-faint">Approve the payment first. Delivery content stays private until payment is approved and an email is sent.</p>
       </div>
     );
   }
@@ -172,54 +124,41 @@ export function DeliveryConfirmation({
   return (
     <form action={formAction} className="rounded-xl border border-[rgba(184,148,62,0.32)] bg-[rgba(184,148,62,0.06)] p-4">
       <input type="hidden" name="orderId" value={orderId} />
-      <p className="flex items-center gap-2 text-[12.5px] font-semibold text-paper">
-        <Mail size={14} className="text-orange-light" /> Manual Gmail delivery
-      </p>
-      <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
-        Send the Claude Skill, bonus Masterprompt, and full video guide from <strong className="text-paper">official.masterlabx@gmail.com</strong> to{" "}
-        <strong className="break-all text-paper">{customerEmail}</strong>. The website does not send private links automatically.
-      </p>
-      <a
-        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent("Your FlowSkill order")}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-secondary btn-sm mt-3"
-      >
-        <ExternalLink size={12} /> Open Gmail compose
-      </a>
+      <input type="hidden" name="requestKey" value={requestKey} />
+      <input type="hidden" name="resend" value={alreadySent ? "on" : ""} />
+      <p className="flex items-center gap-2 text-[12.5px] font-semibold text-paper"><Mail size={14} className="text-orange-light" /> {alreadySent ? "Edit or resend delivery" : "Prepare digital delivery"}</p>
+      <p className="mt-1 break-all text-[11px] leading-relaxed text-muted">To <strong className="text-paper">{customerEmail}</strong> · {productName}</p>
 
-      <label className="mt-4 flex items-start gap-2.5 rounded-lg border border-line-strong bg-card px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
-        <input
-          type="checkbox"
-          name="confirmed"
-          value="on"
-          checked={confirmed}
-          onChange={(event) => setConfirmed(event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8943E]"
-          required
-        />
-        <span>
-          I confirm that I have successfully sent the purchased product and its included bonuses to the customer&apos;s registered Gmail address.
-        </span>
-      </label>
+      <label className="label mt-4" htmlFor="delivery-message">Custom delivery message *</label>
+      <textarea id="delivery-message" name="message" required minLength={10} maxLength={4000} value={message} onChange={(event) => setMessage(event.target.value)} className="field min-h-[110px]! text-[12px]" />
 
-      <div className="mt-3">
-        <label className="label" htmlFor="deliveryNote">Delivery note (optional, internal)</label>
-        <input id="deliveryNote" name="deliveryNote" maxLength={1000} className="field" placeholder="e.g. Sent at 3:40 PM with skill + masterprompt + video" />
-      </div>
+      <label className="label mt-3" htmlFor="drive-folder">Google Drive folder URL *</label>
+      <input id="drive-folder" name="driveFolderUrl" required type="url" value={driveUrl} onChange={(event) => setDriveUrl(event.target.value)} className="field text-[12px]" placeholder="https://drive.google.com/drive/folders/..." />
 
-      {state.message && (
-        <p className={`mt-2 flex items-start gap-1.5 text-[11.5px] ${state.ok ? "text-emerald-300" : "text-red-300"}`} role="status">
-          <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {state.message}
-        </p>
-      )}
+      <label className="label mt-3" htmlFor="additional-links">Additional links <span className="font-normal normal-case tracking-normal text-faint">(optional, one per line: Label | URL)</span></label>
+      <textarea id="additional-links" name="additionalLinks" value={links} onChange={(event) => setLinks(event.target.value)} maxLength={5000} className="field min-h-[78px]! text-[11.5px]" placeholder="Video tutorial | https://..." />
 
-      <button type="submit" className="btn btn-primary btn-sm mt-3 w-full" disabled={!confirmed || pending}>
-        {pending ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle2 size={12} />} Approve &amp; Mark as Delivered
+      <section className="mt-4 rounded-xl border border-line bg-ink-2 p-3.5" aria-label="Customer email preview">
+        <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-orange-light">Customer email preview</p>
+        <p className="mt-2 whitespace-pre-wrap break-words text-[12px] leading-relaxed text-paper">{message || "Your delivery message will appear here."}</p>
+        <p className="mt-3 text-[10.5px] text-faint">Download folder</p>
+        {safeFolderUrl ? (
+          <a href={driveUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1.5 break-all text-[11.5px] font-semibold text-orange-light underline underline-offset-2"><ExternalLink size={11} className="shrink-0" /> {driveUrl}</a>
+        ) : <p className="mt-1 text-[11px] text-faint">Enter a valid Google Drive folder URL to preview the link.</p>}
+        {previewLinks.length > 0 && <ul className="mt-2 space-y-1">{previewLinks.map((link, index) => <li key={`${link.url}-${index}`}><a href={link.url} target="_blank" rel="noopener noreferrer" className="break-all text-[11px] text-orange-light underline underline-offset-2">{link.label}</a></li>)}</ul>}
+      </section>
+
+      {delivery?.email_status === "failed" && <p className="mt-3 rounded-lg border border-red-400/25 bg-red-400/5 px-3 py-2 text-[11px] text-red-200">The last email attempt failed. Your saved delivery information is retained; retry after checking the mail sender configuration.</p>}
+      {state.message && <p className={`mt-3 flex items-start gap-1.5 text-[11.5px] ${state.ok ? "text-emerald-300" : "text-red-300"}`} role="status"><AlertTriangle size={12} className="mt-0.5 shrink-0" /> {state.message}</p>}
+      <button type="submit" className="btn btn-primary btn-sm mt-4 w-full" disabled={pending || !safeFolderUrl}>
+        {pending ? <Loader2 size={12} className="animate-spin" /> : alreadySent ? <Mail size={12} /> : <CheckCircle2 size={12} />}
+        {pending ? "Sending…" : alreadySent ? "Save updates & resend delivery" : delivery?.email_status === "failed" ? "Retry delivery email" : "Send Delivery Email"}
       </button>
-      <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
-        The order, customer, product, admin, and delivery timestamp are recorded in the order history and activity log.
-      </p>
+      <button type="submit" name="manualDelivery" value="yes" className="btn btn-secondary btn-sm mt-2 w-full" disabled={pending || !safeFolderUrl}>
+        {pending ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle2 size={12} />}
+        I sent this through Gmail — mark Delivered
+      </button>
+      <p className="mt-2 text-[10.5px] leading-relaxed text-faint">Use the first action when the configured mail sender is available. Otherwise, send this preview through the existing email account, then confirm manually. The order is marked Delivered only after an email send or explicit admin confirmation.</p>
     </form>
   );
 }

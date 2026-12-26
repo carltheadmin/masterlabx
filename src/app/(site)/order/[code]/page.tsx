@@ -7,6 +7,8 @@ import { getTrackedOrder, PAYMENT_LABELS, publicStatusLabel } from "@/lib/orders
 import { supabaseAdminConfigured } from "@/lib/supabase/admin";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { ReceiptResubmit } from "@/components/account/receipt-resubmit";
+import { OrderDeliveryDetails } from "@/components/account/order-delivery-details";
+import { ProductBanner } from "@/components/site/product-card";
 import { Logo } from "@/components/site/logo";
 
 export const metadata: Metadata = {
@@ -117,6 +119,17 @@ export default async function TrackOrderPage({
             )}
           </div>
 
+          <div className="panel mt-4 flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
+            <div className="relative h-[62px] w-[86px] shrink-0 overflow-hidden rounded-lg border border-line bg-elevated sm:h-[76px] sm:w-[108px]">
+              {order.product_banner_path ? <ProductBanner path={order.product_banner_path} alt={order.product_name} /> : <div className="flex h-full items-center justify-center text-[9px] font-bold uppercase tracking-[0.1em] text-orange-light">FlowSkill</div>}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-faint">{locale === "fil" ? "Produkto" : "Product"}</p>
+              <p className="mt-1 break-words text-[13px] font-semibold leading-snug text-paper">{order.product_name}</p>
+              <p className="mt-1 text-[10.5px] text-muted">{locale === "fil" ? "Bayad" : "Payment"}: {status === "approved" ? (locale === "fil" ? "Na-verify" : "Verified") : publicStatusLabel(status, locale)} · {locale === "fil" ? "Delivery" : "Delivery"}: {order.delivery ? (locale === "fil" ? "Naihatid" : "Delivered") : (locale === "fil" ? "Naghihintay" : "Pending")}</p>
+            </div>
+          </div>
+
           {/* order details */}
           <section className="panel mt-4 p-4 sm:p-5">
             <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-faint">
@@ -174,6 +187,8 @@ export default async function TrackOrderPage({
               </details>
             )}
           </section>
+
+          <OrderDeliveryDetails delivery={order.delivery} locale={locale} />
 
           {/* resubmit after a decline */}
           {status === "declined" && (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Lock, Package, PlayCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock, Package } from "lucide-react";
 import { getAuthContext } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
 import { getDeliveredProducts } from "@/lib/data";
@@ -55,12 +55,8 @@ export default async function MyProductsPage() {
                 {item.order_code} · {formatDate(item.delivered_at, locale)}
               </p>
               <div className="mt-3 space-y-1.5 text-[12px] text-muted">
-                <p className="flex items-center gap-1.5">
-                  <PlayCircle size={12} className="text-orange-bright" /> {locale === "fil" ? "Video guide sa iyong Gmail" : "Video guide in your Gmail"}
-                </p>
-                <p className="flex items-center gap-1.5">
-                  <Lock size={12} className="text-orange-bright" /> {locale === "fil" ? "Personal use na lisensya" : "Personal-use license"}
-                </p>
+                <p className="flex items-center gap-1.5"><Lock size={12} className="text-orange-bright" /> {locale === "fil" ? "Pribadong Claude Skill delivery" : "Private Claude Skill delivery"}</p>
+                <p className="flex items-center gap-1.5">{locale === "fil" ? "Muling buksan mula sa order history." : "Revisit the files from your order history."}</p>
               </div>
               <Link href={`/account/orders/${item.id}`} className="btn btn-secondary btn-sm mt-4 w-full">
                 {locale === "fil" ? "Tingnan ang order" : "View order details"}

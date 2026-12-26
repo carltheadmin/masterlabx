@@ -21,9 +21,7 @@ export default async function TermsPage() {
           </p>
           <h2>1. Mga Produkto</h2>
           <p>
-            Ang FlowSkill ay nagbebenta ng mga digital na Claude Skill, kasama ang bonus Masterprompt at kumpletong video
-            guide sa bawat bayad na order. Ang mga produkto ay para sa personal na paggamit at maaaring mangailangan ng
-            compatible na Claude account. Ang mga requirement ay nakasaad sa product page.
+            Nag-aalok ang FlowSkill ng mga digital na Claude Skill file para sa personal na paggamit. Maaaring mangailangan ang mga ito ng compatible na Claude account; nakasaad sa product page ang mga requirement.
           </p>
           <h2>2. Account</h2>
           <p>
@@ -39,9 +37,7 @@ export default async function TermsPage() {
           </p>
           <h2>4. Delivery</h2>
           <p>
-            Pagkatapos ma-verify ang bayad, manu-manong ipinapadala ang produkto at mga bonus sa rehistradong Gmail
-            address. Hindi garantiya ang instant delivery. Tingnan ang Inbox, Spam, at Promotions. Kung wala pa rin,
-            makipag-ugnayan sa support na may Order ID.
+            Pagkatapos ma-verify ang bayad, manu-manong ihahatid ang Claude Skill file sa email na nakarehistro sa order. Hindi garantiya ang instant delivery. Tingnan ang Inbox, Spam, at Promotions. Kung wala pa rin, makipag-ugnayan sa support na may Order ID.
           </p>
           <h2>5. Lisensya</h2>
           <p>
@@ -85,9 +81,7 @@ export default async function TermsPage() {
           </p>
           <h2>1. Products</h2>
           <p>
-            FlowSkill sells digital Claude Skills. Every paid order includes the Claude Skill, a bonus Masterprompt, and
-            a full video guide. Products are for personal use and may require a compatible Claude account; requirements
-            are stated on each product page.
+            FlowSkill offers digital Claude Skill files for personal use. Products may require a compatible Claude account; requirements are stated on each product page.
           </p>
           <h2>2. Accounts</h2>
           <p>
@@ -102,9 +96,7 @@ export default async function TermsPage() {
           </p>
           <h2>4. Delivery</h2>
           <p>
-            After payment verification, the product and its bonuses are sent manually to your registered Gmail address.
-            Instant delivery is not guaranteed. Check Inbox, Spam, and Promotions; if nothing arrives, contact support
-            with your Order ID.
+            After payment verification, the Claude Skill file is delivered manually to the email address registered with your order. Instant delivery is not guaranteed. Check Inbox, Spam, and Promotions; if nothing arrives, contact support with your Order ID.
           </p>
           <h2>5. License</h2>
           <p>

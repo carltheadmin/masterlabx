@@ -9,6 +9,7 @@ import { isValidSampleVideoUrl } from "@/lib/format";
 import { parseLines } from "@/lib/admin";
 import type { FormState } from "@/lib/actions/auth";
 import { processProductNotificationQueue } from "@/lib/product-notifications";
+import { cleanProductCopy, cleanProductCopyList } from "@/lib/product-copy";
 
 function revalidateStore(slug?: string) {
   for (const path of ["/", "/store", "/admin/products", "/admin/categories", "/admin", slug ? `/product/${slug}` : "/store"]) {
@@ -44,6 +45,7 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     pricePhp: formData.get("pricePhp") ?? "",
     priceUsd: formData.get("priceUsd") ?? "",
     isFree: formData.get("isFree") ?? "false",
+    expectedReleaseDate: formData.get("expectedReleaseDate") ?? "",
     categoryId: formData.get("categoryId"),
     features: formData.get("features") ?? "",
     featuresFil: formData.get("featuresFil") ?? "",
@@ -57,8 +59,6 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     isNew: formData.get("isNew") ?? "false",
     banners: formData.getAll("bannerUpload").filter(Boolean).slice(0, 1),
     skillFiles: formData.getAll("skillUpload").filter(Boolean).slice(0, 1),
-    masterpromptFiles: formData.getAll("masterpromptUpload").filter(Boolean).slice(0, 1),
-    videoGuideFiles: formData.getAll("videoGuideUpload").filter(Boolean).slice(0, 1),
     sampleVideoFiles: formData.getAll("sampleVideoUpload").filter(Boolean).slice(0, 1),
     removeBanner: formData.get("removeBanner") ?? "false",
     // UploadField emits `${hiddenName}Removed` when the admin clears a file.
@@ -69,6 +69,19 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     return { ok: false, message: "Check the highlighted fields.", errors: fieldErrors(parsed.error) };
   }
   const data = parsed.data;
+  const copy = {
+    shortDesc: cleanProductCopy(data.shortDesc),
+    shortDescFil: cleanProductCopy(data.shortDescFil ?? ""),
+    fullDesc: cleanProductCopy(data.fullDesc),
+    fullDescFil: cleanProductCopy(data.fullDescFil ?? ""),
+    features: cleanProductCopyList(parseLines(data.features ?? "")),
+    featuresFil: cleanProductCopyList(parseLines(data.featuresFil ?? "")),
+    benefits: cleanProductCopyList(parseLines(data.benefits ?? "")),
+    benefitsFil: cleanProductCopyList(parseLines(data.benefitsFil ?? "")),
+  };
+  if (data.status === "published" && (copy.shortDesc.length < 20 || copy.fullDesc.length < 40)) {
+    return { ok: false, message: "Describe what the Claude Skill does and remove any legacy bonus-file claims before publishing." };
+  }
   const hasSampleUpload = data.sampleVideoFiles.length > 0;
   if (!hasSampleUpload && data.sampleVideoUrl && !isValidSampleVideoUrl(data.sampleVideoUrl)) {
     return {
@@ -92,20 +105,16 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
 
   const pricePhp = data.pricePhp ? Number(data.pricePhp) : null;
   const priceUsd = data.priceUsd ? Number(data.priceUsd) : 0;
-  if (data.isFree !== "true" && pricePhp === null && priceUsd <= 0) {
+  if (data.status === "published" && data.isFree !== "true" && pricePhp === null && priceUsd <= 0) {
     return { ok: false, message: "Paid products need a PHP or USD price.", errors: { pricePhp: "Add a price." } };
   }
 
   const banners = await consumeUploads(data.banners, auth.context.user.id);
   const skills = await consumeUploads(data.skillFiles, auth.context.user.id);
-  const masterprompts = await consumeUploads(data.masterpromptFiles, auth.context.user.id);
-  const videoGuides = await consumeUploads(data.videoGuideFiles, auth.context.user.id);
   const sampleVideos = await consumeUploads(data.sampleVideoFiles, auth.context.user.id);
 
   const bannerPath = banners[0]?.path ?? (data.removeBanner === "true" ? null : (existing?.banner_path as string | null) ?? null);
   const skillPath = skills[0]?.path ?? (existing?.skill_file_path as string | null) ?? null;
-  const masterpromptPath = masterprompts[0]?.path ?? (existing?.masterprompt_file_path as string | null) ?? null;
-  const videoGuidePath = videoGuides[0]?.path ?? (existing?.video_guide_path as string | null) ?? null;
 
   // The sample video is optional. An upload replaces the stored file (the old
   // object is deleted below); removing it clears both the path and any legacy URL.
@@ -115,11 +124,8 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
   const finalSamplePath = sampleVideoCleared ? null : sampleVideoPath;
   const finalSampleUrl = sampleUpload ? null : sampleVideoCleared ? null : (data.sampleVideoUrl || null);
 
-  if (data.status === "published" && data.isFree !== "true" && (!skillPath || !masterpromptPath || !videoGuidePath)) {
-    return {
-      ok: false,
-      message: "Publishing a paid product requires the Claude Skill file, the bonus Masterprompt, and the Full Video Guide.",
-    };
+  if (data.status === "published" && !skillPath) {
+    return { ok: false, message: "Upload the private Claude Skill file before publishing this product." };
   }
 
   const now = new Date().toISOString();
@@ -132,18 +138,18 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     slug: data.slug,
     name: data.name,
     name_fil: data.nameFil ?? "",
-    short_desc: data.shortDesc,
-    short_desc_fil: data.shortDescFil ?? "",
-    full_desc: data.fullDesc,
-    full_desc_fil: data.fullDescFil ?? "",
+    short_desc: copy.shortDesc,
+    short_desc_fil: copy.shortDescFil,
+    full_desc: copy.fullDesc,
+    full_desc_fil: copy.fullDescFil,
     price_php: pricePhp,
     price_usd: priceUsd,
     is_free: data.isFree === "true",
     category_id: data.categoryId,
-    features: parseLines(data.features ?? ""),
-    features_fil: parseLines(data.featuresFil ?? ""),
-    benefits: parseLines(data.benefits ?? ""),
-    benefits_fil: parseLines(data.benefitsFil ?? ""),
+    features: copy.features,
+    features_fil: copy.featuresFil,
+    benefits: copy.benefits,
+    benefits_fil: copy.benefitsFil,
     sample_video_url: finalSampleUrl,
     sample_video_path: finalSamplePath,
     sample_video_mime: sampleUpload?.mime_type ?? (finalSamplePath ? (existing?.sample_video_mime as string | null) ?? "video/mp4" : null),
@@ -154,11 +160,10 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
     is_new: data.isNew === "true",
     notify_product_updates: formData.get("notifyProductUpdates") === "yes",
     status: data.status,
+    expected_release_date: data.status === "coming_soon" ? data.expectedReleaseDate || null : null,
     published_at: data.status === "published" ? publishedAt ?? now : publishedAt,
     banner_path: bannerPath,
     skill_file_path: skillPath,
-    masterprompt_file_path: masterpromptPath,
-    video_guide_path: videoGuidePath,
     updated_by: auth.context.user.id,
   };
 
@@ -184,7 +189,7 @@ export async function saveProductAction(_prev: FormState | undefined, formData: 
       version: (count ?? 0) + 1,
       snapshot: payload,
     });
-    const consumedIds = [...banners, ...skills, ...masterprompts, ...videoGuides, ...sampleVideos].map((item) => item.id);
+    const consumedIds = [...banners, ...skills, ...sampleVideos].map((item) => item.id);
     if (consumedIds.length) {
       await admin.from("upload_sessions").update({ consumed: true }).in("id", consumedIds);
     }
@@ -223,14 +228,14 @@ export async function setProductStatusAction(formData: FormData) {
   if (!auth.ok) return;
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
-  if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "published", "archived"].includes(status)) return;
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "published", "coming_soon", "archived"].includes(status)) return;
 
   const admin = createSupabaseAdminClient();
-  const { data: product } = await admin.from("products").select("slug,status,published_at,is_free,skill_file_path,masterprompt_file_path,video_guide_path").eq("id", id).maybeSingle();
+  const { data: product } = await admin.from("products").select("slug,status,published_at,is_free,skill_file_path").eq("id", id).maybeSingle();
   if (!product) return;
 
-  if (status === "published" && !product.is_free && (!product.skill_file_path || !product.masterprompt_file_path || !product.video_guide_path)) {
-    redirect(`/admin/products/${id}?error=missing_files`);
+  if (status === "published" && !product.skill_file_path) {
+    redirect(`/admin/products/${id}?error=missing_skill_file`);
   }
 
   const notifySubscribers = formData.get("notifyProductUpdates") === "yes";

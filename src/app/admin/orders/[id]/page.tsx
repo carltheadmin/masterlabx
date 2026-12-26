@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Download, FileText, History, Mail, User } from "lucide-react";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -7,7 +8,8 @@ import { formatDateTime, formatMoney } from "@/lib/format";
 import { getReceiptSignedUrl, PAYMENT_LABELS } from "@/lib/orders";
 import { signedUrl } from "@/lib/uploads";
 import { StatusBadge } from "@/components/account/order-card";
-import { ApproveRejectControls, DeliveryConfirmation } from "@/components/admin/order-review";
+import { ApproveRejectControls, DeliveryComposer } from "@/components/admin/order-review";
+import type { OrderDelivery } from "@/lib/types";
 import { getLocale } from "@/lib/locale";
 
 export const metadata = { title: "Order · Admin" };
@@ -27,9 +29,10 @@ export default async function AdminOrderPage({
   // The order row is read on its own. Embedding receipts is ambiguous (the two
   // tables reference each other) and an optional product row should never be
   // able to hide an order, so both are fetched deliberately.
-  const [{ data: order, error: orderError }, { data: events }] = await Promise.all([
+  const [{ data: order, error: orderError }, { data: events }, { data: deliveryRow }] = await Promise.all([
     admin.from("orders").select("*").eq("id", id).maybeSingle(),
     admin.from("order_events").select("id,event,actor_role,detail,created_at").eq("order_id", id).order("created_at", { ascending: true }),
+    admin.from("order_deliveries").select("id,order_id,message,drive_folder_url,additional_links,email_status,sent_at,last_error").eq("order_id", id).maybeSingle(),
   ]);
 
   // Distinguish "this order does not exist" from "the query failed". A failed
@@ -59,7 +62,7 @@ export default async function AdminOrderPage({
     order.product_id
       ? admin
           .from("products")
-          .select("name,slug,banner_path,skill_file_path,masterprompt_file_path,video_guide_path")
+          .select("name,slug,banner_path,skill_file_path")
           .eq("id", order.product_id)
           .maybeSingle()
       : Promise.resolve({ data: null }),
@@ -73,15 +76,14 @@ export default async function AdminOrderPage({
     (a, b) => (a.created_at < b.created_at ? 1 : -1)
   );
   const currentReceipt = receipts.find((receipt) => receipt.id === order.current_receipt_id) ?? receipts[0] ?? null;
+  const delivery = (deliveryRow as OrderDelivery | null) ?? null;
   const receiptUrls = await Promise.all(receipts.map(async (receipt) => ({ id: receipt.id, url: await getReceiptSignedUrl(receipt.id, { userId: "", isAdmin: true }) })));
-  const product = order.products as { skill_file_path: string | null; masterprompt_file_path: string | null; video_guide_path: string | null } | null;
+  const product = order.products as { skill_file_path: string | null } | null;
   const profile = order.profiles as { full_name: string; email: string; country: string } | null;
 
   const privateFiles = await Promise.all(
     [
       { label: "Claude Skill", path: product?.skill_file_path },
-      { label: "Bonus Masterprompt", path: product?.masterprompt_file_path },
-      { label: "Full video guide", path: product?.video_guide_path },
     ].map(async (file) => ({ ...file, url: file.path ? await signedUrl("product-files", file.path, 900) : null }))
   );
 
@@ -296,13 +298,15 @@ export default async function AdminOrderPage({
             </div>
           </section>
           <section className="card p-4">
-            <h2 className="text-[13.5px] text-paper">Manual delivery</h2>
+            <h2 className="text-[13.5px] text-paper">Digital delivery</h2>
             <div className="mt-3">
-              <DeliveryConfirmation
+              <DeliveryComposer
                 orderId={order.id}
+                requestKey={randomUUID()}
                 status={order.status}
+                delivery={delivery}
                 customerEmail={order.customer_email || profile?.email || ""}
-                alreadyDeliveredAt={order.delivered_at}
+                productName={order.product_name}
               />
             </div>
           </section>

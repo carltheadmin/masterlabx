@@ -15,7 +15,7 @@ export default async function AccountOverviewPage({ searchParams }: { searchPara
   if (!auth) return null;
   const locale = await getLocale();
   const [{ orders, error: ordersError }, notifications] = await Promise.all([
-    getMyOrdersWithStatus(auth.user.id, auth.user.email),
+    getMyOrdersWithStatus(auth.user.id, auth.emailVerified ? auth.user.email : null),
     getMyNotifications(auth.user.id, 5),
   ]);
 

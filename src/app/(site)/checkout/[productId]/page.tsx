@@ -163,15 +163,6 @@ export default async function CheckoutPage({ params }: { params: Promise<{ produ
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-1.5 border-t border-line/70 pt-3 text-[12px] text-muted">
-                  <p className="flex items-center gap-2">
-                    <Gift size={12} className="text-orange-bright" /> {locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt"}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Video size={12} className="text-orange-bright" /> {locale === "fil" ? "Kumpletong video guide" : "Full video guide"}
-                  </p>
-                </div>
-
                 <div className="mt-4 border-t border-line/70 pt-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[12px] text-faint">{t(locale, "common.total")}</span>

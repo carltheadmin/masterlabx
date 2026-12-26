@@ -12,7 +12,7 @@ export default async function OrdersPage() {
   const auth = await getAuthContext();
   if (!auth) return null;
   const locale = await getLocale();
-  const { orders, error } = await getMyOrdersWithStatus(auth.user.id, auth.user.email);
+  const { orders, error } = await getMyOrdersWithStatus(auth.user.id, auth.emailVerified ? auth.user.email : null);
 
   return (
     <div>

@@ -4,14 +4,14 @@ import {
   ArrowRight,
   BadgeCheck,
   Check,
+  Clock3,
   CreditCard,
+  Download,
   FileText,
-  Gift,
   Info,
   PlayCircle,
   ShieldCheck,
   Sparkles,
-  Video,
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
@@ -25,11 +25,13 @@ export function ProductDetail({
   locale,
   related,
   authenticated,
+  ownedOrderId,
 }: {
   product: Product;
   locale: Locale;
   related: Product[];
   authenticated: boolean;
+  ownedOrderId?: string;
 }) {
   const title = locale === "fil" && product.name_fil ? product.name_fil : product.name;
   const shortDesc = locale === "fil" && product.short_desc_fil ? product.short_desc_fil : product.short_desc;
@@ -94,6 +96,7 @@ export function ProductDetail({
               {category && <span className="badge badge-neutral">{category}</span>}
               {product.is_featured && <span className="badge badge-orange">{t(locale, "common.featured")}</span>}
               {product.is_new && <span className="badge badge-neutral">{t(locale, "common.new")}</span>}
+              {product.status === "coming_soon" && <span className="badge badge-warn"><Clock3 size={10} /> Coming Soon</span>}
               {product.is_free && <span className="badge badge-success">{t(locale, "common.free")}</span>}
               {hasVideo && (
                 <span className="badge badge-info">
@@ -104,6 +107,9 @@ export function ProductDetail({
 
             <h1 className="break-token mt-4 text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.038em] text-paper">{title}</h1>
             <p className="break-token mt-4 text-[14.5px] leading-relaxed text-muted">{shortDesc}</p>
+            {product.status === "coming_soon" && product.expected_release_date && (
+              <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-orange/20 bg-orange/8 px-3 py-2 text-[11.5px] text-orange-light"><Clock3 size={13} /> Expected release {new Date(`${product.expected_release_date}T00:00:00`).toLocaleDateString(locale === "fil" ? "fil-PH" : "en-PH", { dateStyle: "medium" })}</p>
+            )}
 
             <div className="prose-mlx break-token mt-8 whitespace-pre-line border-t border-line/70 pt-8">{fullDesc}</div>
 
@@ -148,8 +154,8 @@ export function ProductDetail({
                 </h2>
                 <p className="mt-1.5 text-[12px] text-faint">
                   {locale === "fil"
-                    ? "Isang pampublikong sample lamang kada produkto. Ang kumpletong video guide ay pribadong ipinapadala pagkatapos ng bayad."
-                    : "One public sample per product. The full video guide is delivered privately after purchase."}
+                  ? "Opsyonal na sample lamang ito ng public preview; hindi ito dagdag na produkto sa iyong order."
+                  : "This optional public preview demonstrates the Skill; it is not a separate download included with the order."}
                 </p>
                 <div className="mt-4 w-full overflow-hidden rounded-2xl border border-line bg-black">
                   {directVideo ? (
@@ -180,8 +186,8 @@ export function ProductDetail({
               </h2>
               <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                 {locale === "fil"
-                  ? "Manu-manong sinusuri ng admin ang bayad. Pagkatapos ma-verify, ipinapadala sa iyong rehistradong Gmail ang tatlong file: ang Claude Skill, ang bonus Masterprompt, at ang kumpletong video guide. Tingnan ang Inbox, Spam, at Promotions."
-                  : "The admin reviews your payment manually. After verification, three files are sent to your registered Gmail: the Claude Skill, the bonus Masterprompt, and the full video guide. Check Inbox, Spam, and Promotions."}
+                  ? "Manu-manong sinusuri ng admin ang bayad. Kapag naaprubahan at naipadala ang digital delivery, makikita mo ang custom na message at download link sa iyong pribadong order history at sa email."
+                  : "An admin reviews each receipt manually. After payment approval and delivery, revisit the Skill’s custom message and download link in your private order history and email."}
               </p>
             </section>
           </div>
@@ -198,28 +204,11 @@ export function ProductDetail({
                 </div>
                 <div className="p-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-orange-light">
-                    {product.is_free
-                      ? locale === "fil"
-                        ? "Libreng produkto"
-                        : "Free product"
-                      : locale === "fil"
-                        ? "Kasama sa bayad"
-                        : "Included in every paid order"}
+                    {locale === "fil" ? "Claude AI Skill" : "Claude AI Skill file"}
                   </p>
                   <ul className="mt-3 space-y-2.5">
-                    {[
-                      { icon: FileText, label: locale === "fil" ? "Ang Claude Skill file" : "The Claude Skill file" },
-                      { icon: Gift, label: locale === "fil" ? "Bonus Masterprompt" : "Bonus Masterprompt" },
-                      { icon: Video, label: locale === "fil" ? "Kumpletong video guide" : "Full video guide" },
-                      ...(hasVideo
-                        ? [{ icon: PlayCircle, label: locale === "fil" ? "Isang public sample video" : "One public sample video" }]
-                        : []),
-                    ].map((item) => (
-                      <li key={item.label} className="break-token flex items-start gap-2.5 text-[13px] text-muted">
-                        <item.icon size={14} className="mt-0.5 shrink-0 text-orange-bright" />
-                        {item.label}
-                      </li>
-                    ))}
+                    <li className="break-token flex items-start gap-2.5 text-[13px] text-muted"><FileText size={14} className="mt-0.5 shrink-0 text-orange-bright" /> {locale === "fil" ? "Claude Skill file" : "Claude Skill file"}</li>
+                    {hasVideo && <li className="break-token flex items-start gap-2.5 text-[13px] text-muted"><PlayCircle size={14} className="mt-0.5 shrink-0 text-orange-bright" /> {locale === "fil" ? "Public sample preview" : "Public sample preview"}</li>}
                   </ul>
 
                   {product.requires_skill_note && (
@@ -228,13 +217,16 @@ export function ProductDetail({
                     </p>
                   )}
 
-                  <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-lg mt-5 w-full">
-                    {product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={16} />
-                  </Link>
-                  <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-faint">
-                    <CreditCard size={12} className="shrink-0" />{" "}
-                    {locale === "fil" ? "Walang account na kailangan. Gmail at resibo lang." : "No account needed. Just your Gmail and receipt."}
-                  </p>
+                  {ownedOrderId ? (
+                    <Link href={`/account/orders/${ownedOrderId}`} className="btn btn-secondary btn-lg mt-5 w-full"><Download size={15} /> {locale === "fil" ? "Access Your Files" : "Access Your Files"} <ArrowRight size={14} /></Link>
+                  ) : product.status === "coming_soon" ? (
+                    <span className="btn btn-ghost btn-lg mt-5 w-full cursor-not-allowed opacity-75" aria-disabled="true"><Clock3 size={15} /> {locale === "fil" ? "Paparating" : "Coming Soon"}</span>
+                  ) : (
+                    <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-lg mt-5 w-full">
+                      {product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={16} />
+                    </Link>
+                  )}
+                  {!ownedOrderId && product.status === "published" && <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-faint"><CreditCard size={12} className="shrink-0" /> {locale === "fil" ? "Walang account na kailangan. Gmail at resibo lang." : "No account needed. Just your Gmail and receipt."}</p>}
                   <p className="mt-1 text-center text-[10.5px] text-faint/80">
                     {authenticated
                       ? locale === "fil"
@@ -293,9 +285,13 @@ export function ProductDetail({
               {price}
             </p>
           </div>
-          <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-sm shrink-0 px-4!">
-            {product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={13} />
-          </Link>
+          {ownedOrderId ? (
+            <Link href={`/account/orders/${ownedOrderId}`} className="btn btn-secondary btn-sm shrink-0 px-4!"><Download size={12} /> Access files</Link>
+          ) : product.status === "coming_soon" ? (
+            <span className="btn btn-ghost btn-sm shrink-0 cursor-not-allowed px-4! opacity-75" aria-disabled="true"><Clock3 size={12} /> Coming soon</span>
+          ) : (
+            <Link href={`/checkout/${product.id}`} className="btn btn-primary btn-sm shrink-0 px-4!">{product.is_free ? t(locale, "checkout.claimFree") : t(locale, "common.buyNow")} <ArrowRight size={13} /></Link>
+          )}
         </div>
       </div>
     </div>

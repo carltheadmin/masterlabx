@@ -26,8 +26,8 @@ export default async function SettingsPage() {
         <h2 className="text-[15px] text-paper">{locale === "fil" ? "Impormasyon ng Profile" : "Profile information"}</h2>
         <p className="mt-1 text-[12px] text-faint">
           {locale === "fil"
-            ? "Gamitin ang aktibong Gmail — dito ipinapadala ang biniling produkto at mga bonus."
-            : "Use an active Gmail address — products and bonuses are delivered there."}
+            ? "Gumamit ng aktibong email address — dito ipapadala ang delivery details ng Claude Skill mo."
+            : "Use an active email address — your Claude Skill delivery details are sent there."}
         </p>
         <div className="mt-4">
           <ProfileSettingsForm

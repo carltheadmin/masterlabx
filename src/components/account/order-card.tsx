@@ -4,6 +4,8 @@ import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import type { Order } from "@/lib/types";
 import { formatDate, formatDateTime, formatMoney, orderStatusTone } from "@/lib/format";
+import { ProductBanner } from "@/components/site/product-card";
+import { OrderDeliveryDetails } from "@/components/account/order-delivery-details";
 
 export function StatusBadge({ status, locale }: { status: string; locale: Locale }) {
   const tone = orderStatusTone(status);
@@ -18,6 +20,14 @@ export function StatusBadge({ status, locale }: { status: string; locale: Locale
 
 export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
   const latestReceipt = order.receipts?.[0];
+  const paymentLabel = order.status === "verified" || order.status === "delivered"
+    ? (locale === "fil" ? "Na-verify" : "Verified")
+    : order.status === "rejected"
+      ? (locale === "fil" ? "Tinanggihan" : "Declined")
+      : (locale === "fil" ? "Pending" : "Pending");
+  const deliveryLabel = order.delivery?.sent_at
+    ? (locale === "fil" ? "Naihatid" : "Delivered")
+    : (locale === "fil" ? "Hindi pa naipapadala" : "Not delivered yet");
   return (
     <article className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 bg-white/[0.02] px-5 py-3">
@@ -25,10 +35,22 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
           <span className="font-[family-name:var(--font-display)] text-[12.5px] font-bold tracking-[-0.01em] text-paper">{order.order_code}</span>
           <span className="text-[11px] text-faint">{formatDate(order.created_at, locale)}</span>
         </div>
-        <StatusBadge status={order.status} locale={locale} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="badge badge-neutral">{locale === "fil" ? "Bayad" : "Payment"}: {paymentLabel}</span>
+          <span className={order.delivery?.sent_at ? "badge badge-success" : "badge badge-warn"}>
+            {locale === "fil" ? "Delivery" : "Delivery"}: {deliveryLabel}
+          </span>
+        </div>
       </div>
 
-      <div className="grid-stack gap-5 p-5 sm:grid-cols-[1fr_auto]">
+      <div className="grid-stack gap-4 p-4 sm:grid-cols-[100px_minmax(0,1fr)_auto] sm:gap-5 sm:p-5">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-elevated sm:w-[100px]">
+          {order.products?.banner_path ? (
+            <ProductBanner path={order.products.banner_path} alt={order.product_name || order.products.name || ""} className="!transition-none" />
+          ) : (
+            <div className="flex h-full items-center justify-center text-[9px] font-bold uppercase tracking-[0.1em] text-orange-light">FlowSkill</div>
+          )}
+        </div>
         <div>
           <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-faint">{t(locale, "common.product")}</p>
           <p className="break-token mt-1 text-[15.5px] font-semibold tracking-[-0.02em] text-paper">{order.product_name || order.products?.name || "—"}</p>
@@ -60,12 +82,14 @@ export function OrderCard({ order, locale }: { order: Order; locale: Locale }) {
             </div>
           )}
 
-          {order.status === "delivered" && (
-            <div className="mt-3 flex items-start gap-2 rounded-lg border border-[rgba(52,211,153,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-2.5">
-              <Mail size={14} className="mt-0.5 shrink-0 text-emerald-300" />
-              <p className="text-[12px] leading-relaxed text-emerald-300/85">{t(locale, "order.deliveryInstruction")}</p>
+          {order.status === "delivered" && (order.delivery ? (
+            <OrderDeliveryDetails delivery={order.delivery} locale={locale} />
+          ) : (
+            <div className="mt-3 flex items-start gap-2 rounded-lg border border-line bg-ink-2 px-3 py-2.5">
+              <Mail size={14} className="mt-0.5 shrink-0 text-orange-light" />
+              <p className="text-[12px] leading-relaxed text-muted">{t(locale, "order.deliveryInstruction")}</p>
             </div>
-          )}
+          ))}
 
           {latestReceipt && (
             <p className="mt-3 flex items-center gap-1.5 text-[11.5px] text-faint">

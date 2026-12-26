@@ -16,7 +16,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const params = await searchParams;
   const locale = await getLocale();
   const auth = await getAuthContext();
-  const next = safeNextPath(params.next, "/account");
+  const requestedNext = safeNextPath(params.next, "/");
+  const next = requestedNext === "/admin" ? "/admin" : "/";
   if (auth) redirect(next);
 
   return (

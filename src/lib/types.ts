@@ -1,6 +1,6 @@
 import type { Bilingual } from "@/lib/i18n";
 
-export type ProductStatus = "draft" | "published" | "archived";
+export type ProductStatus = "draft" | "published" | "coming_soon" | "archived";
 export type OrderStatus = "pending" | "receipt_submitted" | "rejected" | "verified" | "delivered" | "cancelled";
 
 export type Category = {
@@ -42,12 +42,11 @@ export type Product = {
   sample_video_size: number | null;
   sample_video_title: string;
   skill_file_path: string | null;
-  masterprompt_file_path: string | null;
-  video_guide_path: string | null;
   is_featured: boolean;
   is_new: boolean;
   notify_product_updates?: boolean;
   status: ProductStatus;
+  expected_release_date: string | null;
   published_at: string | null;
   sales_count: number;
   requires_skill_note: string;
@@ -71,6 +70,16 @@ export type Receipt = {
   admin_note: string | null;
   created_at: string;
   reviewed_at: string | null;
+};
+
+export type OrderDelivery = {
+  id: string;
+  order_id: string;
+  message: string;
+  drive_folder_url: string;
+  additional_links: { label: string; url: string }[];
+  email_status: "draft" | "sending" | "sent" | "failed";
+  sent_at: string | null;
 };
 
 export type Order = {
@@ -103,8 +112,18 @@ export type Order = {
   created_at: string;
   updated_at: string;
   receipts?: Receipt[];
+  delivery?: OrderDelivery | null;
   profiles?: { full_name: string; email: string } | null;
-  products?: { name: string; slug: string; banner_path: string | null; skill_file_path: string | null; masterprompt_file_path: string | null; video_guide_path: string | null } | null;
+  products?: { name: string; slug: string; banner_path: string | null; skill_file_path: string | null } | null;
+};
+
+export type StoreAnnouncement = {
+  id: string;
+  title: string;
+  message: string;
+  category: string;
+  created_at: string;
+  read_at: string | null;
 };
 
 export type Notification = {
