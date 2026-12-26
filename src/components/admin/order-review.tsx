@@ -111,6 +111,14 @@ export function DeliveryComposer({
       return null;
     }
   }).filter((item): item is { label: string; url: string } => Boolean(item));
+  const gmailBody = [
+    message.trim(),
+    "",
+    "Download folder:",
+    driveUrl.trim(),
+    ...previewLinks.map((link) => `${link.label}: ${link.url}`),
+  ].join("\n");
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(customerEmail)}&su=${encodeURIComponent(`Your FlowSkill order: ${productName}`)}&body=${encodeURIComponent(gmailBody)}`;
 
   if (!canCompose) {
     return (
@@ -148,9 +156,12 @@ export function DeliveryComposer({
         {previewLinks.length > 0 && <ul className="mt-2 space-y-1">{previewLinks.map((link, index) => <li key={`${link.url}-${index}`}><a href={link.url} target="_blank" rel="noopener noreferrer" className="break-all text-[11px] text-orange-light underline underline-offset-2">{link.label}</a></li>)}</ul>}
       </section>
 
-      {delivery?.email_status === "failed" && <p className="mt-3 rounded-lg border border-red-400/25 bg-red-400/5 px-3 py-2 text-[11px] text-red-200">The last email attempt failed. Your saved delivery information is retained; retry after checking the mail sender configuration.</p>}
+      {delivery?.email_status === "failed" && <p className="mt-3 rounded-lg border border-red-400/25 bg-red-400/5 px-3 py-2 text-[11px] text-red-200">The last automatic email attempt failed. Your saved delivery information is retained; use Gmail below or retry after the sender is configured.</p>}
       {state.message && <p className={`mt-3 flex items-start gap-1.5 text-[11.5px] ${state.ok ? "text-emerald-300" : "text-red-300"}`} role="status"><AlertTriangle size={12} className="mt-0.5 shrink-0" /> {state.message}</p>}
-      <button type="submit" className="btn btn-primary btn-sm mt-4 w-full" disabled={pending || !safeFolderUrl}>
+      <a href={safeFolderUrl ? gmailComposeUrl : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!safeFolderUrl} className={`btn btn-secondary btn-sm mt-4 w-full ${!safeFolderUrl ? "pointer-events-none opacity-50" : ""}`}>
+        <ExternalLink size={12} /> Open prefilled Gmail email
+      </a>
+      <button type="submit" className="btn btn-primary btn-sm mt-2 w-full" disabled={pending || !safeFolderUrl}>
         {pending ? <Loader2 size={12} className="animate-spin" /> : alreadySent ? <Mail size={12} /> : <CheckCircle2 size={12} />}
         {pending ? "Sending…" : alreadySent ? "Save updates & resend delivery" : delivery?.email_status === "failed" ? "Retry delivery email" : "Send Delivery Email"}
       </button>
@@ -158,7 +169,7 @@ export function DeliveryComposer({
         {pending ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle2 size={12} />}
         I sent this through Gmail — mark Delivered
       </button>
-      <p className="mt-2 text-[10.5px] leading-relaxed text-faint">Use the first action when the configured mail sender is available. Otherwise, send this preview through the existing email account, then confirm manually. The order is marked Delivered only after an email send or explicit admin confirmation.</p>
+      <p className="mt-2 text-[10.5px] leading-relaxed text-faint">Open the prefilled Gmail email, check the recipient and included links, then send it. Return here and confirm it was sent to mark the order Delivered. The email must be sent before confirming.</p>
     </form>
   );
 }
